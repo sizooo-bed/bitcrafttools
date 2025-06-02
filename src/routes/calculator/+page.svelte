@@ -5,34 +5,43 @@
   import TotalMat from '$lib/TotalMat.svelte';
   import type { Recipe } from '$lib/calculator';
 
-  export let data: { recipeData: Record<string, Recipe[]> };
+  export let data: { recipeData: Record<string, Record<string, Recipe[]>> };
 
-  let crafts: { key: string; qty: number; recipeIdx: number }[] = [];
-  let activePanel = "crafting"; // 'crafting' or 'materials'
+  let crafts: { key: string; qty: number; recipeIdx?: number }[] = [];
+  let activePanel = "crafting";
   let searchQuery = "";
 
   // Flatten the nested recipeData structure
-    $: flatRecipeData = (() => {
+  $: flatRecipeData = (() => {
     const flat: Record<string, Recipe[]> = {};
-    for (const [category, items] of Object.entries(data.recipeData)) {
-        for (const [key, recipes] of Object.entries(items as unknown as Record<string, Recipe[]>)) {
+    for (const items of Object.values(data.recipeData)) {
+      for (const [key, recipes] of Object.entries(items as Record<string, Recipe[]>)) {
         flat[key] = recipes;
-        }
+      }
     }
     return flat;
-})();
+  })();
 
-  // Process categories with search filter
+  // Helper: Build singleRecipeData for a craft (use correct variant for the selected craft)
+  function getSingleRecipeDataForCraft(craft: { key: string; qty: number; recipeIdx?: number }) {
+    const data: Record<string, Recipe> = {};
+    for (const [key, arr] of Object.entries(flatRecipeData)) {
+      data[key] = arr[0];
+    }
+    if (flatRecipeData[craft.key] && flatRecipeData[craft.key][craft.recipeIdx ?? 0]) {
+      data[craft.key] = flatRecipeData[craft.key][craft.recipeIdx ?? 0];
+    }
+    return data;
+  }
+
+  // Sidebar categories with search filter
   $: filteredCategories = (() => {
     const cats: Record<string, { key: string, name: string, icon: string }[]> = {};
     for (const [key, recipes] of Object.entries(flatRecipeData)) {
       const rec = recipes[0];
-      if (!rec || !rec.category) continue;
-      
-      // Apply search filter
-      const searchMatch = rec.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+      if (!rec?.category) continue;
+      const searchMatch = rec.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           key.toLowerCase().includes(searchQuery.toLowerCase());
-      
       if (!searchQuery || searchMatch) {
         if (!cats[rec.category]) cats[rec.category] = [];
         cats[rec.category].push({ key, name: rec.name, icon: rec.icon ?? '' });
@@ -41,21 +50,20 @@
     return Object.entries(cats).map(([name, items]) => ({ name, items }));
   })();
 
+  // Build recipe trees for each craft
+  $: recipeTrees = crafts.map(craft =>
+    buildRecipeTree(craft.key, craft.qty, getSingleRecipeDataForCraft(craft))
+  );
+
   // Combine materials for all crafts
-  function combineMaterials(crafts: { key: string; qty: number; recipeIdx: number }[]) {
+  function combineMaterials(crafts: { key: string; qty: number; recipeIdx?: number }[]) {
     const total: Record<string, { required: number, excess: number }> = {};
-    for (const { key, qty, recipeIdx } of crafts) {
-      const recipes = flatRecipeData[key]; // <-- use flatRecipeData
-      const recipe = recipes?.[recipeIdx ?? 0];
-      if (!recipe) continue;
-
-      const singleRecipeData: Record<string, Recipe> = {};
-      for (const [k, v] of Object.entries(flatRecipeData)) { // <-- use flatRecipeData
-        singleRecipeData[k] = Array.isArray(v) ? v[0] : v;
-      }
-      singleRecipeData[key] = recipe;
-
-      const mats = calculateMaterialsWithExcess(key, qty, singleRecipeData);
+    for (const craft of crafts) {
+      const mats = calculateMaterialsWithExcess(
+        craft.key,
+        craft.qty,
+        getSingleRecipeDataForCraft(craft)
+      );
       for (const mat in mats) {
         if (!total[mat]) total[mat] = { required: 0, excess: 0 };
         total[mat].required += mats[mat].required;
@@ -64,30 +72,19 @@
     }
     return total;
   }
-
   $: materials = combineMaterials(crafts);
-  $: recipeTrees = crafts.map(craft => {
-    const recipes = flatRecipeData[craft.key]; // <-- use flatRecipeData
-    const recipe = recipes?.[craft.recipeIdx ?? 0];
-    const singleRecipeData: Record<string, Recipe> = {};
-    for (const [k, v] of Object.entries(flatRecipeData)) { // <-- use flatRecipeData
-      singleRecipeData[k] = Array.isArray(v) ? v[0] : v;
-    }
-    singleRecipeData[craft.key] = recipe;
-    return buildRecipeTree(craft.key, craft.qty, singleRecipeData);
-  });
 
+  // Handle selecting a recipe from the sidebar
   function handleSelect(itemKey: string, qty: number) {
     const idx = crafts.findIndex(c => c.key === itemKey);
-    const recipes = data.recipeData[itemKey];
+    const recipes = flatRecipeData[itemKey];
     const hasVariants = Array.isArray(recipes) && recipes.length > 1;
-    
     if (idx !== -1) {
       crafts[idx].qty = qty;
       if (hasVariants && crafts[idx].recipeIdx === undefined) crafts[idx].recipeIdx = 0;
       crafts = [...crafts];
     } else {
-      crafts = [...crafts, { key: itemKey, qty, recipeIdx: hasVariants ? 0 : 0 }];
+      crafts = [...crafts, { key: itemKey, qty, recipeIdx: hasVariants ? 0 : undefined }];
     }
     activePanel = "crafting";
   }
@@ -103,7 +100,7 @@
 
   function formatIngredients(ingredients: Record<string, number>): string {
     return Object.entries(ingredients)
-      .map(([key, value]) => `${value} ${flatRecipeData[key]?.[0]?.name || key}`) // <-- use flatRecipeData
+      .map(([key, value]) => `${value} ${flatRecipeData[key]?.[0]?.name || key}`)
       .join(' + ');
   }
 
@@ -121,22 +118,21 @@
 
 <!-- Header -->
 <header class="app-header">
-    <div class="header-content">
-        <h1>
-        <img src="/images/Logo.jpg" alt="Logo" class="site-logo" />
-        BitcraftTools <span class="version">v0.1</span>
-        </h1>
-        <div class="header-actions">
-            <a href="/" class="btn secondary">Home</a>
-            <button class="btn secondary disabled">BitcraftTool</button>
-        </div>
+  <div class="header-content">
+    <h1>
+      <img src="/images/Logo.jpg" alt="Logo" class="site-logo" />
+      BitcraftTools <span class="version">v0.1</span>
+    </h1>
+    <div class="header-actions">
+      <a href="/" class="btn secondary">Home</a>
+      <button class="btn secondary disabled" aria-disabled="true">BitcraftTool</button>
     </div>
+  </div>
 </header>
 
 <div class="app-container">
-  <!-- Main Content -->
   <main class="main-content">
-    <!-- Left Sidebar - Categories & Search -->
+    <!-- Sidebar -->
     <aside class="sidebar-section">
       <div class="search-box">
         <input 
@@ -144,6 +140,7 @@
           placeholder="Search items..." 
           bind:value={searchQuery}
           class="search-input"
+          aria-label="Search items"
         />
         <button class="search-btn" aria-label="Search">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -152,9 +149,8 @@
           </svg>
         </button>
       </div>
-      
       <Sidebar 
-        categories={filteredCategories} 
+        categories={filteredCategories}
         onSelect={handleSelect} 
       />
     </aside>
@@ -179,39 +175,7 @@
       <!-- Crafting Panel -->
       {#if activePanel === 'crafting'}
         <div class="crafting-container">
-          {#each crafts as craft, idx}
-            <div class="craft-item">
-              {#if Array.isArray(data.recipeData[craft.key]) && data.recipeData[craft.key].length > 1}
-                <div class="recipe-variant">
-                  <select
-                    bind:value={craft.recipeIdx}
-                    on:change={e => updateRecipeIdx(idx, +(e.target as HTMLSelectElement).value)}
-                  >
-                    {#each data.recipeData[craft.key] as recipe, ridx}
-                      <option value={ridx}>
-                        {formatIngredients(recipe.ingredients)}
-                      </option>
-                    {/each}
-                  </select>
-                </div>
-              {/if}
-              
-              {#if recipeTrees[idx]}
-                <RecipeCard
-                  node={recipeTrees[idx]}
-                  isRoot={true}
-                  onQtyChange={(qty) => updateCraftQty(idx, qty)}
-                />
-              {/if}
-              
-              <button class="remove-btn" on:click={() => removeCraft(idx)} aria-label="Remove recipe">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="18" y1="6" x2="6" y2="18"></line>
-                  <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-              </button>
-            </div>
-          {:else}
+          {#if crafts.length === 0}
             <div class="empty-state">
               <div class="empty-icon">
                 <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -223,9 +187,71 @@
               <h3>No Recipes Selected</h3>
               <p>Select items from the sidebar to start crafting</p>
             </div>
-          {/each}
+          {:else}
+            {#each crafts as craft, idx (craft.key)}
+              <div class="craft-item">
+                {#if recipeTrees[idx]}
+                  <div class="qty-row">
+                    <img
+                      class="qty-root-icon"
+                      src={recipeTrees[idx]?.icon || '/images/default.png'}
+                      alt={recipeTrees[idx]?.name}
+                    />
+                    <span class="qty-root-name">{recipeTrees[idx]?.name}</span>
+                    <input
+                      id="qty-input-{idx}"
+                      type="number"
+                      min="1"
+                      class="qty-input"
+                      value={craft.qty}
+                      on:input={(e) => updateCraftQty(idx, +(e.target as HTMLInputElement).value)}
+                      aria-label="Quantity"
+                    />
+                    {#if Array.isArray(flatRecipeData[craft.key]) && ((flatRecipeData[craft.key]?.length ?? 0) > 1)}
+                      <select
+                        id="variant-select-{idx}"
+                        class="variant-select"
+                        bind:value={craft.recipeIdx}
+                        on:change={e => updateRecipeIdx(idx, +(e.target as HTMLSelectElement).value)}
+                        aria-label="Select recipe variant"
+                      >
+                        {#each flatRecipeData[craft.key] as recipe, ridx}
+                          <option value={ridx}>
+                            {formatIngredients(recipe.ingredients)}
+                          </option>
+                        {/each}
+                      </select>
+                    {/if}
+                  </div>
+                  <RecipeCard
+                    node={recipeTrees[idx]}
+                    isRoot={true}
+                  />
+                {/if}
+                <button
+                  class="remove-btn"
+                  on:click={() => removeCraft(idx)}
+                  aria-label="Remove recipe"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
+            {/each}
+          {/if}
         </div>
-      <!-- Materials Panel -->
       {:else}
         <div class="materials-container">
           <TotalMat {materials} recipeData={totalMatRecipeData} />
@@ -415,19 +441,6 @@
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   }
   
-  .recipe-variant {
-    margin-bottom: 1rem;
-  }
-  
-  .recipe-variant select {
-    width: 100%;
-    padding: 0.7rem;
-    background-color: #34353d;
-    border: 1px solid #3d3e48;
-    border-radius: 6px;
-    color: #e0e0e0;
-  }
-  
   .remove-btn {
     position: absolute;
     top: 1rem;
@@ -560,9 +573,58 @@
   display: inline-block;
   border-radius: 10px;
 }
-  
-  /* Responsive Design */
-  @media (max-width: 900px) {
+    .qty-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.qty-root-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background: #18191c;
+  object-fit: contain;
+  border: 1px solid #35344a;
+  flex-shrink: 0;
+}
+.qty-root-name {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #e0e0e0;
+  margin-right: 8px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  /* Remove flex: 1; */
+}
+.qty-input {
+  width: 70px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #34353d;
+  background: #1e1f25;
+  color: #7ed957;
+  font-weight: 600;
+  font-size: 1rem;
+}
+.variant-select {
+  min-width: 0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #3d3e48;
+  background-color: #34353d;
+  color: #e0e0e0;
+  font-size: 1rem;
+  max-width: 350px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
     .main-content {
       grid-template-columns: 1fr;
     }
@@ -591,5 +653,15 @@
     .crafting-container {
       padding: 1rem;
     }
+    .qty-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .qty-root-name {
+    font-size: 1rem;
+  }
+  .qty-input, .variant-select {
+    font-size: 0.97rem;
+  }
   }
 </style>

@@ -69,9 +69,20 @@ export function buildRecipeTree(
   item: string,
   qty: number,
   recipeData: RecipeData
-): RecipeNode | null {
+): RecipeNode {
   const recipe = recipeData[item];
-  if (!recipe) return null;
+
+  // If no recipe, treat as a base resource node
+  if (!recipe) {
+    return {
+      name: item.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
+      quantity: qty,
+      rounded: qty,
+      excess: 0,
+      icon: '/images/default.png',
+      children: []
+    };
+  }
 
   // How many crafts are needed (rounded up)
   const craftsNeeded = qty / recipe.output;
@@ -79,21 +90,20 @@ export function buildRecipeTree(
   const totalProduced = roundedCrafts * recipe.output;
   const excess = totalProduced - qty;
 
-  const children = Object.entries(recipe.ingredients).map(([ingredient, amount]) => {
-    // Each craft uses 'amount' of ingredient
-    return buildRecipeTree(
+  const children = Object.entries(recipe.ingredients).map(([ingredient, amount]) =>
+    buildRecipeTree(
       ingredient,
       roundedCrafts * amount,
       recipeData
-    );
-  }).filter(child => child !== null) as RecipeNode[];
+    )
+  );
 
   return {
-    name: item,
+    name: recipe.name,
     quantity: qty,
     rounded: totalProduced,
     excess,
-    icon: (recipe as any).icon || '/images/default.png', // <-- add this line
+    icon: recipe.icon || '/images/default.png',
     children
   };
 }

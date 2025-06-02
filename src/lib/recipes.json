@@ -906,9 +906,7 @@
     "basic_embergrain_seeds": [
       {
         "output": 1,
-        "ingredients": {
-          "basic_embergrain_plant": 1
-        },
+        "ingredients": {},
         "icon": "/images/materials/basic_embergrain_seeds.png",
         "category": "Farming",
         "name": "Basic Embergrain Seeds"
@@ -995,9 +993,7 @@
     "basic_starbulb_seeds": [
       {
         "output": 1,
-        "ingredients": {
-          "basic_starbulb_plant": 1
-        },
+        "ingredients": {},
         "icon": "/images/materials/basic_starbulb_seeds.png",
         "category": "Farming",
         "name": "Basic Starbulb Seeds"
@@ -1028,9 +1024,7 @@
     "basic_wispweave_seeds": [
       {
         "output": 1,
-        "ingredients": {
-          "basic_wispweave_plant": 1
-        },
+        "ingredients": {},
         "icon": "/images/materials/basic_wispweave_seeds.png",
         "category": "Farming",
         "name": "Basic Wispweave Seeds"

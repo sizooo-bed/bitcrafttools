@@ -41,8 +41,8 @@
     }
   ];
   
-  let supporterCount = 0;
-  let donationProgress = 0;
+  let supporterCount = 2;
+  let donationProgress = 100;
   
   /*onMount(() => {
     // Simulate supporter count animation
@@ -157,7 +157,7 @@
     <div class="donation-goal">
       <div class="goal-info">
         <div class="goal-text">
-          <span class="highlight">{donationProgress}%</span> of monthly goal (0/$10)
+          <span class="highlight">{donationProgress}%</span> of monthly goal ($30/$10)
         </div>
         <div class="supporters">
           <span class="highlight">{supporterCount}</span> supporters
