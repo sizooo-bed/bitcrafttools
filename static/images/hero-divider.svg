@@ -1,0 +1,14 @@
+<svg
+ xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 1.35 600 22.34">
+<g opacity="0.2">
+<mask id="mask0_76_5676" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="25">
+<circle cx="595" cy="12.522" r="5" fill="black"/>
+<circle cx="5" cy="12.522" r="5" fill="black"/>
+<path d="M290.828 12.522L300 3.3504L309.172 12.522L300 21.6935L290.828 12.522Z" stroke="black" stroke-width="4"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M586 10.522H309V14.522H586V10.522ZM291 14.522H14V10.522H291V14.522Z" fill="black"/>
+</mask>
+<g mask="url(#mask0_76_5676)">
+<rect y="0.521973" width="600" height="24" fill="#15567E"/>
+</g>
+</g>
+</svg>
