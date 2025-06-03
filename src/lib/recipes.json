@@ -9,7 +9,8 @@
         },
         "icon": "/images/materials/campfire_kit.png",
         "category": "Carpentry",
-        "name": "Campfire Kit"
+        "name": "Campfire Kit",
+        "buiding" : "Carpentry Station"
       }
     ],
     "deed_cart": [
@@ -21,7 +22,8 @@
         },
         "icon": "/images/materials/deed_cart.png",
         "category": "Carpentry",
-        "name": "Deed Cart"
+        "name": "Deed Cart",
+        "buiding" : "Carpentry Station"
       }
     ],
     "empty_bucket": [
@@ -32,7 +34,8 @@
         },
         "icon": "/images/materials/empty_bucket.png",
         "category": "Carpentry",
-        "name": "Empty Bucket"
+        "name": "Empty Bucket",
+        "buiding" : "Carpentry Station"
       }
     ],
     "flint_axe": [
@@ -44,7 +47,8 @@
         },
         "icon": "/images/materials/flint_axe.png",
         "category": "Carpentry",
-        "name": "Flint Axe"
+        "name": "Flint Axe",
+        "buiding" : "Workbench"
       }
     ],
     "flint_bow": [
@@ -56,7 +60,8 @@
         },
         "icon": "/images/materials/flint_bow.png",
         "category": "Carpentry",
-        "name": "Flint Bow"
+        "name": "Flint Bow",
+        "buiding" : "Workbench"
       }
     ],
     "flint_chisel": [
@@ -68,7 +73,8 @@
         },
         "icon": "/images/materials/flint_chisel.png",
         "category": "Carpentry",
-        "name": "Flint Chisel"
+        "name": "Flint Chisel",
+        "buiding" : "Workbench"
       }
     ],
     "flint_hammer": [
@@ -80,7 +86,8 @@
         },
         "icon": "/images/materials/flint_hammer.png",
         "category": "Carpentry",
-        "name": "Flint Hammer"
+        "name": "Flint Hammer",
+        "buiding" : "Workbench"
       }
     ],
     "flint_hoe": [
@@ -92,7 +99,8 @@
         },
         "icon": "/images/materials/flint_hoe.png",
         "category": "Carpentry",
-        "name": "Flint Hoe"
+        "name": "Flint Hoe",
+        "buiding" : "Workbench"
       }
     ],
     "flint_knife": [
@@ -104,7 +112,8 @@
         },
         "icon": "/images/materials/flint_knife.png",
         "category": "Carpentry",
-        "name": "Flint Knife"
+        "name": "Flint Knife",
+        "buiding" : "Workbench"
       }
     ],
     "flint_machete": [
@@ -116,7 +125,8 @@
         },
         "icon": "/images/materials/flint_machete.png",
         "category": "Carpentry",
-        "name": "Flint Machete"
+        "name": "Flint Machete",
+        "buiding" : "Workbench"
       }
     ],
     "flint_pickaxe": [
@@ -128,7 +138,8 @@
         },
         "icon": "/images/materials/flint_pickaxe.png",
         "category": "Carpentry",
-        "name": "Flint Pickaxe"
+        "name": "Flint Pickaxe",
+        "buiding" : "Workbench"
       }
     ],
     "flint_quill": [
@@ -140,7 +151,8 @@
         },
         "icon": "/images/materials/flint_quill.png",
         "category": "Carpentry",
-        "name": "Flint Quill"
+        "name": "Flint Quill",
+        "buiding" : "Workbench"
       }
     ],
     "flint_rod": [
@@ -152,7 +164,8 @@
         },
         "icon": "/images/materials/flint_rod.png",
         "category": "Carpentry",
-        "name": "Flint Rod"
+        "name": "Flint Rod",
+        "buiding" : "Workbench"
       }
     ],
     "flint_saw": [
@@ -164,7 +177,8 @@
         },
         "icon": "/images/materials/flint_saw.png",
         "category": "Carpentry",
-        "name": "Flint Saw"
+        "name": "Flint Saw",
+        "buiding" : "Workbench"
       }
     ],
     "flint_scissors": [
@@ -176,7 +190,8 @@
         },
         "icon": "/images/materials/flint_scissors.png",
         "category": "Carpentry",
-        "name": "Flint Scissors"
+        "name": "Flint Scissors",
+        "buiding" : "Workbench"
       }
     ],
     "flint_tool_bundle": [
@@ -188,7 +203,8 @@
         },
         "icon": "/images/materials/flint_tool_bundle.png",
         "category": "Carpentry",
-        "name": "Flint Tool Bundle"
+        "name": "Flint Tool Bundle",
+        "buiding" : "Workbench"
       }
     ],
     "flint_tool_bundle_II": [
@@ -197,7 +213,8 @@
         "ingredients": {},
         "icon": "/images/materials/flint_tool_bundle_II.png",
         "category": "Carpentry",
-        "name": "Flint Tool Bundle II"
+        "name": "Flint Tool Bundle II",
+        "buiding" : "Workbench"
       }
     ],
     "refined_rough_plank": [
@@ -209,7 +226,8 @@
         },
         "icon": "/images/materials/refined_rough_plank.png",
         "category": "Carpentry",
-        "name": "Refined Rough Plank"
+        "name": "Refined Rough Plank",
+        "buiding" : "Carpentry Station"
       }
     ],
     "rough_plank": [
@@ -220,7 +238,8 @@
         },
         "icon": "/images/materials/rough_plank.png",
         "category": "Carpentry",
-        "name": "Rough Plank"
+        "name": "Rough Plank",
+        "buiding" : "Carpentry Station"
       }
     ],
     "rough_stripped_wood": [
@@ -231,7 +250,8 @@
         },
         "icon": "/images/materials/rough_stripped_wood.png",
         "category": "Carpentry",
-        "name": "Rough Stripped Wood"
+        "name": "Rough Stripped Wood",
+        "buiding" : "Carpentry Station"
       }
     ],
     "training_shortsword": [
@@ -242,7 +262,8 @@
         },
         "icon": "/images/materials/training_shortsword.png",
         "category": "Carpentry",
-        "name": "Training Shortsword"
+        "name": "Training Shortsword",
+        "buiding" : "Workbench"
       }
     ]
   },
@@ -863,7 +884,7 @@
       {
         "output": 1,
         "ingredients": {
-          "basic_starbulb": 1
+          "basic_starbulb_plant": 1
         },
         "icon": "/images/materials/basic_crop_oil.png",
         "category": "Farming",
@@ -1044,7 +1065,7 @@
     "rough_forester_s_pot": [
       {
         "output": 1,
-        "ingredients": {},
+        "ingredients": {"rough_unfired_forester_s_pot": 1, "rough_wood_log": 1},
         "icon": "/images/materials/rough_forester_s_pot.png",
         "category": "Farming",
         "name": "Rough Forester_s Pot"
@@ -1459,20 +1480,20 @@
       {
         "output": 100,
         "ingredients": {
-          "rough_plant_root": 1
+          "rough_plant_roots": 1
         },
         "icon": "/images/materials/rough_plant_fiber.png",
         "category": "Foraging",
         "name": "Rough Plant Fiber"
       }
     ],
-    "rough_plant_root": [
+    "rough_plant_roots": [
       {
         "output": 1,
         "ingredients": {},
-        "icon": "/images/materials/rough_plant_root.png",
+        "icon": "/images/materials/rough_plant_roots.png",
         "category": "Foraging",
-        "name": "Rough Plant Root"
+        "name": "Rough Plant Roots"
       }
     ],
     "simple_clay_lump": [
@@ -3049,7 +3070,7 @@
     "rough_glass_vial": [
       {
         "output": 1,
-        "ingredients": {},
+        "ingredients": {"rough_glass" : 1},
         "icon": "/images/materials/rough_glass_vial.png",
         "category": "Smithing",
         "name": "Rough Glass Vial"

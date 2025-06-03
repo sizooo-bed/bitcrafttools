@@ -1,8 +1,7 @@
 <script lang="ts">
   import { calculateMaterialsWithExcess, buildRecipeTree } from '$lib/calculator';
-  import RecipeCard from '$lib/RecipeCard.svelte';
   import Sidebar from '$lib/Sidebar.svelte';
-  import TotalMat from '$lib/TotalMat.svelte';
+  import ShoppingList from '$lib/ShoppingList.svelte';
   import type { Recipe } from '$lib/calculator';
 
   export let data: { recipeData: Record<string, Record<string, Recipe[]>> };
@@ -10,6 +9,7 @@
   let crafts: { key: string; qty: number; recipeIdx?: number }[] = [];
   let activePanel = "crafting";
   let searchQuery = "";
+  let sidebarOpen = false;
 
   // Flatten the nested recipeData structure
   $: flatRecipeData = (() => {
@@ -104,15 +104,85 @@
       .join(' + ');
   }
 
-  $: totalMatRecipeData = Object.fromEntries(
-    Object.entries(flatRecipeData).map(([key, recipes]) => [
-      key, { icon: recipes[0]?.icon, name: recipes[0]?.name }
-    ])
-  );
-
   function updateCraftQty(idx: number, qty: number) {
     crafts[idx].qty = Math.max(1, qty);
     crafts = [...crafts];
+  }
+
+  function openSidebar() { sidebarOpen = true; }
+  function closeSidebar() { sidebarOpen = false; }
+  $: sidebarWidth = sidebarOpen ? 832 : 0;
+
+  // --- MERGED SHOPPING LIST AND CHECKLIST HELPERS ---
+  // Merge all recipe trees into a single shopping list
+  function getMergedBaseMaterials(recipeTrees: any[]) {
+    const mats: Record<string, { key: string, name: string, icon?: string; quantity: number }> = {};
+    for (const tree of recipeTrees) {
+      if (!tree) continue;
+      function walk(n: any) {
+        if (!n.children || n.children.length === 0) {
+          if (!mats[n.name]) mats[n.name] = { key: n.name, name: n.name, icon: n.icon, quantity: 0 };
+          mats[n.name].quantity += n.rounded;
+        } else {
+          n.children.forEach(walk);
+        }
+      }
+      walk(tree);
+    }
+    return Object.values(mats);
+  }
+
+  // Merge all recipe trees into a single topologically sorted checklist (no duplicate steps)
+  function getMergedChecklist(recipeTrees: any[]) {
+    const steps: any[] = [];
+    const seen = new Map<string, number>(); // key -> total quantity
+    function walk(n: any) {
+      if (!n.children || n.children.length === 0) return;
+      for (const child of n.children) walk(child);
+      if (n.children.length > 0) {
+        if (!seen.has(n.name)) {
+          seen.set(n.name, n.rounded);
+          steps.push({
+            key: n.name,
+            name: n.name,
+            icon: n.icon,
+            quantity: n.rounded,
+            ingredients: n.children.map((child: any) => ({
+              key: child.name,
+              name: child.name,
+              icon: child.icon,
+              quantity: child.rounded
+            }))
+          });
+        } else {
+          // If already seen, just add to quantity
+          const idx = steps.findIndex(s => s.key === n.name);
+          if (idx !== -1) steps[idx].quantity += n.rounded;
+        }
+      }
+    }
+    for (const tree of recipeTrees) {
+      if (tree) walk(tree);
+    }
+    // Topological order: as collected
+    return steps;
+  }
+
+  // Track checked state for each step by key
+  let checkedSteps: Record<string, boolean> = {};
+
+  // --- FIX: Move steps and mid to reactive statements ---
+  $: steps = getMergedChecklist(recipeTrees);
+  $: mid = Math.ceil(steps.length / 2);
+
+  // Clear all recipes
+  function clearAllRecipes() {
+    crafts = [];
+  }
+
+  // Reset all checklist steps
+  function resetAllSteps() {
+    checkedSteps = {};
   }
 </script>
 
@@ -121,7 +191,7 @@
   <div class="header-content">
     <h1>
       <img src="/images/Logo.jpg" alt="Logo" class="site-logo" />
-      BitcraftTools <span class="version">v0.1</span>
+      BitcraftTools <span class="version">v0.2</span>
     </h1>
     <div class="header-actions">
       <a href="/" class="btn secondary">Home</a>
@@ -130,31 +200,24 @@
   </div>
 </header>
 
-<div class="app-container">
-  <main class="main-content">
-    <!-- Sidebar -->
-    <aside class="sidebar-section">
-      <div class="search-box">
-        <input 
-          type="text" 
-          placeholder="Search items..." 
-          bind:value={searchQuery}
-          class="search-input"
-          aria-label="Search items"
-        />
-        <button class="search-btn" aria-label="Search">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-        </button>
-      </div>
-      <Sidebar 
-        categories={filteredCategories}
-        onSelect={handleSelect} 
-      />
-    </aside>
+<div class="kofi-header-widget">
+  <a href="https://ko-fi.com/sizooo" target="_blank" rel="noopener" class="kofi-btn" title="Support me on Ko-fi">
+    <img src="https://storage.ko-fi.com/cdn/cup-border.png" alt="Buy Me a Coffee at ko-fi.com" class="kofi-cup" />
+    <span>Support me</span>
+  </a>
+  <a href="https://discord.gg/TwHEMQNdX8" target="_blank" rel="noopener" class="discord-btn" title="Join our Discord">
+    <img src="/images/discord.png" alt="Discord" class="discord-icon" />
+    <span>Discord</span>
+  </a>
+</div>
 
+<div class="app-container">
+  <div class="sidebar-toggle-container">
+    {#if !sidebarOpen}
+        <button class="sidebar-close-btn sidebar-open-btn" on:click={() => sidebarOpen = true} aria-label="Open sidebar"></button>
+    {/if}
+  </div>
+  <main class="main-panel">
     <!-- Main Panel -->
     <section class="main-panel">
       <div class="panel-tabs">
@@ -163,12 +226,6 @@
           on:click={() => activePanel = 'crafting'}
         >
           Crafting Tree
-        </button>
-        <button 
-          class:active={activePanel === 'materials'}
-          on:click={() => activePanel = 'materials'}
-        >
-          Total Materials
         </button>
       </div>
 
@@ -188,91 +245,146 @@
               <p>Select items from the sidebar to start crafting</p>
             </div>
           {:else}
-            {#each crafts as craft, idx (craft.key)}
-              <div class="craft-item">
-                {#if recipeTrees[idx]}
-                  <div class="qty-row">
-                    <img
-                      class="qty-root-icon"
-                      src={recipeTrees[idx]?.icon || '/images/default.png'}
-                      alt={recipeTrees[idx]?.name}
-                    />
-                    <span class="qty-root-name">{recipeTrees[idx]?.name}</span>
-                    <input
-                      id="qty-input-{idx}"
-                      type="number"
-                      min="1"
-                      class="qty-input"
-                      value={craft.qty}
-                      on:input={(e) => updateCraftQty(idx, +(e.target as HTMLInputElement).value)}
-                      aria-label="Quantity"
-                    />
-                    {#if Array.isArray(flatRecipeData[craft.key]) && ((flatRecipeData[craft.key]?.length ?? 0) > 1)}
-                      <select
-                        id="variant-select-{idx}"
-                        class="variant-select"
-                        bind:value={craft.recipeIdx}
-                        on:change={e => updateRecipeIdx(idx, +(e.target as HTMLSelectElement).value)}
-                        aria-label="Select recipe variant"
-                      >
-                        {#each flatRecipeData[craft.key] as recipe, ridx}
-                          <option value={ridx}>
-                            {formatIngredients(recipe.ingredients)}
-                          </option>
-                        {/each}
-                      </select>
-                    {/if}
-                  </div>
-                  <RecipeCard
-                    node={recipeTrees[idx]}
-                    isRoot={true}
+            <!-- Recipe cards row -->
+            <div class="recipe-cards-row">
+              {#each crafts as craft, idx (craft.key)}
+                <div class="recipe-card">
+                  <img
+                    class="recipe-card-icon"
+                    src={recipeTrees[idx]?.icon || '/images/default.png'}
+                    alt={recipeTrees[idx]?.name}
                   />
-                {/if}
-                <button
-                  class="remove-btn"
-                  on:click={() => removeCraft(idx)}
-                  aria-label="Remove recipe"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
+                  <span class="recipe-card-name">{recipeTrees[idx]?.name}</span>
+                  <input
+                    id="qty-input-{idx}"
+                    type="number"
+                    min="1"
+                    class="recipe-card-qty-input"
+                    value={craft.qty}
+                    on:input={(e) => updateCraftQty(idx, +(e.target as HTMLInputElement).value)}
+                    aria-label="Quantity"
+                  />
+                  {#if Array.isArray(flatRecipeData[craft.key]) && ((flatRecipeData[craft.key]?.length ?? 0) > 1)}
+                    <select
+                      id="variant-select-{idx}"
+                      class="recipe-card-variant-select"
+                      bind:value={craft.recipeIdx}
+                      on:change={e => updateRecipeIdx(idx, +(e.target as HTMLSelectElement).value)}
+                      aria-label="Select recipe variant"
+                    >
+                      {#each flatRecipeData[craft.key] as recipe, ridx}
+                        <option value={ridx}>
+                          {formatIngredients(recipe.ingredients)}
+                        </option>
+                      {/each}
+                    </select>
+                  {/if}
+                  <button
+                    class="recipe-card-remove-btn"
+                    on:click={() => removeCraft(idx)}
+                    aria-label="Remove recipe"
                   >
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                  </svg>
-                </button>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                  </button>
+                </div>
+              {/each}
+              {#if crafts.length > 0}
+                <button class="btn clear-btn" on:click={clearAllRecipes} aria-label="Clear all recipes">Clear Recipes</button>
+              {/if}
+            </div>
+            <!-- Merged Shopping List -->
+            <ShoppingList materials={getMergedBaseMaterials(recipeTrees)} />
+            <!-- Merged Step-by-Step Checklist -->
+            <div class="steps-panel">
+              <div class="steps-header-row">
+                <h2 class="steps-title">Step-by-Step Crafting Checklist</h2>
+                {#if steps.length > 0}
+                  <button class="btn reset-btn" on:click={resetAllSteps} aria-label="Reset all steps">Reset Steps</button>
+                {/if}
               </div>
-            {/each}
+              {#if steps.length > 0}
+                <div class="steps-columns">
+                  <ul class="steps-list">
+                    {#each steps.slice(0, mid) as step (step.key)}
+                      <li class="step-item {checkedSteps[step.key] ? 'checked' : ''}">
+                        <label class="step-label">
+                          <input type="checkbox"
+                            bind:checked={checkedSteps[step.key]}
+                            aria-label="Mark step as complete"
+                          />
+                          <img class="step-icon" src={step.icon || '/images/default.png'} alt={step.name} />
+                          <span class="step-name">{step.name}</span>
+                          <span class="step-qty">x{step.quantity}</span>
+                        </label>
+                        {#if !checkedSteps[step.key]}
+                          <div class="step-ingredients">
+                            {#each step.ingredients as ing}
+                              <span class="ingredient">
+                                <img class="ingredient-icon" src={ing.icon || '/images/default.png'} alt={ing.name} />
+                                {ing.name} <span class="ingredient-qty">x{ing.quantity}</span>
+                              </span>
+                            {/each}
+                          </div>
+                        {/if}
+                      </li>
+                    {/each}
+                  </ul>
+                  <ul class="steps-list">
+                    {#each steps.slice(mid) as step (step.key)}
+                      <li class="step-item {checkedSteps[step.key] ? 'checked' : ''}">
+                        <label class="step-label">
+                          <input type="checkbox"
+                            bind:checked={checkedSteps[step.key]}
+                            aria-label="Mark step as complete"
+                          />
+                          <img class="step-icon" src={step.icon || '/images/default.png'} alt={step.name} />
+                          <span class="step-name">{step.name}</span>
+                          <span class="step-qty">x{step.quantity}</span>
+                        </label>
+                        {#if !checkedSteps[step.key]}
+                          <div class="step-ingredients">
+                            {#each step.ingredients as ing}
+                              <span class="ingredient">
+                                <img class="ingredient-icon" src={ing.icon || '/images/default.png'} alt={ing.name} />
+                                {ing.name} <span class="ingredient-qty">x{ing.quantity}</span>
+                              </span>
+                            {/each}
+                          </div>
+                        {/if}
+                      </li>
+                    {/each}
+                  </ul>
+                </div>
+              {/if}
+            </div>
           {/if}
-        </div>
-      {:else}
-        <div class="materials-container">
-          <TotalMat {materials} recipeData={totalMatRecipeData} />
         </div>
       {/if}
     </section>
   </main>
-
-  <!-- Footer -->
-  <footer class="app-footer">
-    <div class="footer-content">
-      <div class="credits">
-        Made by Sizooo with Svelte, Vercel & Copilot
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/">GitHub</a>
-        <a href="https://github.com/">Feedback</a>
-        <a href="https://github.com/">Donate</a>
-      </div>
-    </div>
-  </footer>
+  {#if sidebarOpen}
+    <div class="sidebar-backdrop" on:click={closeSidebar} tabindex="-1" role="presentation"></div>
+    <aside class="sidebar-section sidebar-overlay-panel">
+      <Sidebar 
+        categories={filteredCategories}
+        onSelect={handleSelect} 
+      />
+    </aside>
+    <button class="sidebar-close-btn" on:click={closeSidebar} aria-label="Close sidebar"></button>
+  {/if}
 </div>
 
 <style>
@@ -323,69 +435,25 @@
     pointer-events: none;
     border: none;
   }
-  
-  /* Main Content Layout */
-  .main-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-    padding: 1.5rem;
-    flex: 1;
-    /*max-width: 1400px;*/
-    margin: 0 auto;
-    width: 100%;
-  }
-  
   /* Sidebar Styles */
   .sidebar-section {
     display: flex;
     flex-direction: column;
     gap: 1rem;
   }
-  
-  .search-box {
-    display: flex;
-    background-color: #25262e;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-  }
-  
-  .search-input {
-    flex: 1;
-    padding: 0.8rem 1rem;
-    background: transparent;
-    border: none;
-    color: #e0e0e0;
-    font-size: 1rem;
-  }
-  
-  .search-input:focus {
-    outline: none;
-  }
-  
-  .search-input::placeholder {
-    color: #8a8a9a;
-  }
-  
-  .search-btn {
-    background-color: #3182ce;
-    color: white;
-    border: none;
-    padding: 0 1.2rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  
+
   /* Main Panel */
   .main-panel {
-    background-color: #25262e;
-    border-radius: 10px;
-    max-width: 1048px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
-    overflow: hidden;
+    width: 100%;
+    max-width: 100%;
+    min-height: 600px;
+    background: #181a22;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px 0 #000a;
+    margin: 0 auto;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
   }
   
   .panel-tabs {
@@ -432,36 +500,6 @@
     overflow-y: auto;
   }
   
-  .craft-item {
-    position: relative;
-    margin-bottom: 1.5rem;
-    padding: 1rem;
-    background-color: #2d2e38;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-  }
-  
-  .remove-btn {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    background: #e74c3c;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-  
-  .remove-btn:hover {
-    background: #c0392b;
-  }
-  
   .empty-state {
     display: flex;
     flex-direction: column;
@@ -482,47 +520,7 @@
     margin-bottom: 0.5rem;
     color: #e0e0e0;
   }
-  
-  /* Materials Container */
-  .materials-container {
-    padding: 1.5rem;
-  }
-  
-  /* Footer Styles */
-  .app-footer {
-    background-color: #1c1d24;
-    border-top: 1px solid #2d2e38;
-    padding: 1.5rem 2rem;
-    margin-top: auto;
-  }
-  
-  .footer-content {
-    max-width: 1400px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  
-  .credits {
-    color: #8a8a9a;
-    font-size: 0.9rem;
-  }
-  
-  .footer-links {
-    display: flex;
-    gap: 1.5rem;
-  }
-  
-  .footer-links a {
-    color: #8a8a9a;
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  
-  .footer-links a:hover {
-    color: #3182ce;
-  }
+
   /* Header Styles */
   .app-header {
     background: linear-gradient(135deg, #2c5282, #3182ce);
@@ -533,7 +531,6 @@
   
   .header-content {
     max-width: 1400px;
-    margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -573,62 +570,133 @@
   display: inline-block;
   border-radius: 10px;
 }
-    .qty-row {
+.steps-panel {
+  background: #23242a;
+  border-radius: 8px;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.13);
+  padding: 1rem 1.2rem 0.7rem 1.2rem;
+}
+.steps-title {
+  color: #e9dfc4;
+  font-size: 1.18rem;
+  font-weight: 700;
+  margin-bottom: 0.7rem;
+}
+.steps-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.step-item {
+  background: #292a31;
+  border-radius: 6px;
+  margin-bottom: 0.7rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  padding: 0.5rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.step-label {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 1.18rem;
+  color: #e0e0e0;
+  font-weight: 500;
 }
-.qty-root-icon {
-  width: 36px;
-  height: 36px;
+.step-icon {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
   border-radius: 6px;
   background: #18191c;
   object-fit: contain;
-  border: 1px solid #35344a;
-  flex-shrink: 0;
+  border: 1.5px solid #35344a;
 }
-.qty-root-name {
-  font-size: 1.08rem;
-  font-weight: 600;
-  color: #e0e0e0;
-  margin-right: 8px;
+.step-name {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  /* Remove flex: 1; */
+  font-size: 1.18rem;
 }
-.qty-input {
-  width: 70px;
-  padding: 6px 10px;
-  border-radius: 6px;
-  border: 1px solid #34353d;
-  background: #1e1f25;
+.step-qty {
+  font-size: 1.13rem;
   color: #7ed957;
   font-weight: 600;
-  font-size: 1rem;
+  margin-left: 0.3rem;
 }
-.variant-select {
-  min-width: 0;
-  padding: 6px 10px;
+.step-ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.2rem;
+  margin-left: 2.2rem;
+  margin-top: 0.1rem;
+}
+.ingredient {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #23242a;
+  border-radius: 4px;
+  padding: 0.28rem 0.9rem;
+  font-size: 1.08rem;
+  color: #b0b0c0;
+}
+.ingredient-icon {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
   border-radius: 6px;
-  border: 1px solid #3d3e48;
-  background-color: #34353d;
-  color: #e0e0e0;
-  font-size: 1rem;
-  max-width: 350px;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  background: #18191c;
+  object-fit: contain;
+  border: 1.5px solid #35344a;
 }
-
-/* Responsive Design */
+.ingredient-qty {
+  color: #7ed957;
+  font-weight: 600;
+  margin-left: 0.2rem;
+  font-size: 1.08rem;
+}
+@media (max-width: 600px) {
+  .steps-panel {
+    padding: 0.7rem 0.5rem 0.5rem 0.5rem;
+  }
+  .step-item {
+    padding: 0.4rem 0.5rem;
+  }
+  .step-icon {
+    width: 22px;
+    height: 22px;
+  }
+  .step-name {
+    font-size: 1.01rem;
+  }
+  .step-qty {
+    font-size: 1.01rem;
+  }
+  .step-ingredients {
+    margin-left: 1.2rem;
+    gap: 0.4rem 0.7rem;
+  }
+  .ingredient {
+    font-size: 1.01rem;
+    padding: 0.15rem 0.4rem;
+  }
+  .ingredient-icon {
+    width: 22px;
+    height: 22px;
+  }
+}
 @media (max-width: 900px) {
-    .main-content {
-      grid-template-columns: 1fr;
+    .main-panel {
+      min-width: 0;
+      padding: 0;
     }
-    
     .app-header h1 {
       font-size: 1.4rem;
     }
@@ -653,15 +721,420 @@
     .crafting-container {
       padding: 1rem;
     }
-    .qty-row {
-    flex-wrap: wrap;
-    gap: 8px;
   }
-  .qty-root-name {
+
+.sidebar-close-btn {
+  position: fixed;
+  top: 50%;
+  left: 866px;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 100px;
+  background: linear-gradient(135deg, #2c5282, #3182ce);
+  color: #fff;
+  border: none;
+  border-radius: 0 10px 10px 0;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.18);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  transition: background 0.2s;
+  z-index: 1300;
+}
+.sidebar-close-btn:after {
+  content: '<';
+  font-size: 1rem;
+  color: #fff;
+}
+.sidebar-overlay-panel {
+  position: fixed;
+  top: 72px; /* below header */
+  left: 0;
+  width: 832px;
+  height: calc(100vh - 72px);
+  background: #1e1f25;
+  z-index: 1202;
+  box-shadow: 4px 0 24px rgba(0,0,0,0.35);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  animation: sidebar-slide-in 0.22s cubic-bezier(.4,1.3,.6,1) 1;
+}
+.sidebar-backdrop {
+  position: fixed;
+  top: 72px; /* below header */
+  left: 0;
+  width: 100vw;
+  height: calc(100vh - 72px);
+  background: rgba(20,22,30,0.35);
+  z-index: 1200;
+}
+@media (max-width: 900px) {
+  .sidebar-overlay-panel {
+    width: 98vw;
+    min-width: 0;
+    max-width: 100vw;
+    top: 56px;
+    height: calc(100vh - 56px);
+  }
+  .sidebar-close-btn {
+    left: 98vw;
+    top: calc(56px + 50%);
+  }
+}
+@media (max-width: 600px) {
+  .sidebar-overlay-panel {
+    width: 98vw;
+    min-width: 0;
+    max-width: 100vw;
+    top: 48px;
+    height: calc(100vh - 48px);
+  }
+  .sidebar-close-btn {
+    height: 48px;
+    width: 32px;
+    font-size: 1.5rem;
+    left: 98vw;
+    top: calc(48px + 50%);
+  }
+}
+.sidebar-toggle-container {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    z-index: 1201;
+    pointer-events: none;
+}
+.sidebar-open-btn {
+    pointer-events: auto;
+    /* Use the same styles as .sidebar-close-btn, but flip the arrow */
+    position: fixed;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 100px;
+    background: linear-gradient(135deg, #2c5282, #3182ce);
+    color: #fff;
+    border: none;
+    border-radius: 0 10px 10px 0;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.18);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    transition: background 0.2s;
+    z-index: 1300;
+}
+.sidebar-open-btn:after {
+    content: '>';
     font-size: 1rem;
+    color: #fff;
+}
+@media (max-width: 900px) {
+    .sidebar-open-btn {
+        height: 48px;
+        width: 32px;
+        font-size: 1.5rem;
+        top: 70px;
+    }
+}
+@media (max-width: 600px) {
+    .sidebar-open-btn {
+        height: 48px;
+        width: 32px;
+        font-size: 1.5rem;
+        top: 70px;
+    }
+}
+/* Add styles for recipe cards row */
+.recipe-cards-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.recipe-card {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #23242a;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+  padding: 0.5rem 1rem;
+  position: relative;
+}
+.recipe-card-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: #18191c;
+  object-fit: contain;
+  border: 1px solid #35344a;
+}
+.recipe-card-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #e0e0e0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.recipe-card-qty-input {
+  width: 54px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #34353d;
+  background: #1e1f25;
+  color: #7ed957;
+  font-weight: 600;
+  font-size: 1rem;
+}
+.recipe-card-variant-select {
+  min-width: 0;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #3d3e48;
+  background-color: #34353d;
+  color: #e0e0e0;
+  font-size: 1rem;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.recipe-card-remove-btn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-left: 0.2rem;
+}
+.recipe-card-remove-btn:hover {
+  background: #c0392b;
+}
+/* Custom styled checkboxes for checklist */
+.step-label input[type="checkbox"] {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #7ed957;
+  border-radius: 5px;
+  background: #23242a;
+  margin-right: 0.5rem;
+  display: inline-block;
+  vertical-align: middle;
+  position: relative;
+  transition: border-color 0.2s, background 0.2s;
+  cursor: pointer;
+}
+.step-label input[type="checkbox"]:checked {
+  background: linear-gradient(135deg, #7ed957 60%, #3182ce 100%);
+  border-color: #3182ce;
+}
+.step-label input[type="checkbox"]:focus {
+  outline: 2px solid #3182ce;
+  outline-offset: 2px;
+}
+/* Remove checkmark symbol */
+.step-label input[type="checkbox"]:checked::after {
+  display: none;
+}
+/* Collapse and grey out completed steps */
+.step-item.checked {
+  background: #23242a;
+  opacity: 0.55;
+  filter: grayscale(0.7);
+  transition: opacity 0.2s, filter 0.2s;
+  min-height: 0;
+  max-height: 38px;
+  overflow: hidden;
+  padding-bottom: 0.1rem;
+}
+.step-item.checked .step-label {
+  color: #b0b0b0;
+}
+.clear-btn, .reset-btn {
+    margin-left: 1rem;
+    background: #34353d;
+    color: #e0e0e0;
+    border: 1.5px solid #7ed957;
+    font-size: 0.98rem;
+    padding: 0.4rem 1.1rem;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.18s, border-color 0.18s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
   }
-  .qty-input, .variant-select {
-    font-size: 0.97rem;
+  .clear-btn:hover, .reset-btn:hover {
+    background: #23242a;
+    border-color: #3182ce;
+    color: #7ed957;
   }
+  .steps-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.3rem;
+    gap: 1rem;
   }
+  .kofi-header-widget {
+    position: absolute;
+    top: 1.2rem;
+    right: 2.2rem;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .kofi-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #f45d22;
+    color: #fff;
+    border-radius: 6px;
+    padding: 0.38rem 1.1rem 0.38rem 0.7rem;
+    font-weight: 600;
+    font-size: 1.01rem;
+    text-decoration: none;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+    border: none;
+    transition: background 0.18s, color 0.18s;
+  }
+  .kofi-btn:hover {
+    background: #d94c1a;
+    color: #fff;
+  }
+  .kofi-cup {
+    width: 22px;
+    height: 22px;
+    display: inline-block;
+    vertical-align: middle;
+  }
+  .discord-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #5865F2;
+    color: #fff;
+    border-radius: 6px;
+    padding: 0.38rem 1.1rem 0.38rem 0.7rem;
+    font-weight: 600;
+    font-size: 1.01rem;
+    text-decoration: none;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+    border: none;
+    transition: background 0.18s, color 0.18s;
+  }
+  .discord-btn:hover {
+    background: #404eed;
+    color: #fff;
+  }
+  .discord-icon {
+    width: 22px;
+    height: 22px;
+    display: inline-block;
+    vertical-align: middle;
+  }
+  @media (max-width: 900px) {
+    .kofi-header-widget {
+      top: 0.7rem;
+      right: 0.7rem;
+    }
+  }
+  @media (max-width: 600px) {
+    .kofi-header-widget {
+      top: 0.3rem;
+      right: 0.3rem;
+    }
+    .kofi-btn, .discord-btn {
+      font-size: 0.93rem;
+      padding: 0.28rem 0.7rem 0.28rem 0.5rem;
+    }
+    .kofi-cup, .discord-icon {
+      width: 16px;
+      height: 16px;
+    }
+  }
+  /* Steps two-column layout */
+.steps-columns {
+  display: flex;
+  gap: 2.5rem;
+  align-items: flex-start;
+}
+.steps-list {
+  flex: 1 1 0;
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .steps-columns {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+/* Shopping List and Checklist - Make images, names, and text bigger */
+.step-icon, .ingredient-icon {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 6px;
+  background: #18191c;
+  object-fit: contain;
+  border: 1.5px solid #35344a;
+}
+.step-label {
+  font-size: 1.18rem;
+  gap: 1rem;
+}
+.step-name {
+  font-size: 1.18rem;
+}
+.step-qty {
+  font-size: 1.13rem;
+}
+.ingredient {
+  font-size: 1.08rem;
+  padding: 0.28rem 0.9rem;
+  gap: 0.5rem;
+}
+.ingredient-qty {
+  font-size: 1.08rem;
+}
+/* ShoppingList styles (if not already present) */
+@media (max-width: 600px) {
+  .step-label, .step-name, .step-qty, .ingredient, .ingredient-qty{
+    font-size: 1.01rem !important;
+  }
+  .step-icon, .ingredient-icon {
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px;
+    min-height: 22px;
+  }
+}
 </style>
+
+{#if sidebarOpen}
+  <div class="sidebar-backdrop" on:click={closeSidebar} tabindex="-1" role="presentation"></div>
+  <aside class="sidebar-section sidebar-overlay-panel">
+    <Sidebar 
+      categories={filteredCategories}
+      onSelect={handleSelect} 
+    />
+  </aside>
+  <button class="sidebar-close-btn" on:click={closeSidebar} aria-label="Close sidebar"></button>
+{/if}

@@ -43,18 +43,7 @@
   
   let supporterCount = 2;
   let donationProgress = 100;
-  
-  /*onMount(() => {
-    // Simulate supporter count animation
-    const interval = setInterval(() => {
-      if (donationProgress < 65) {
-        donationProgress += 1;
-        supporterCount += 1;
-      }
-    }, 100);
-    
-    return () => clearInterval(interval);
-  });*/
+
 </script>
 
 <!-- Header -->
@@ -62,7 +51,7 @@
   <div class="header-content">
     <h1>
       <img src="/images/Logo.jpg" alt="Logo" class="site-logo" />
-      BitcraftTools <span class="version">v0.1</span>
+      BitcraftTools <span class="version">v0.2</span>
     </h1>
     <div class="header-actions">
         <button class="btn secondary disabled">Home</button>
@@ -70,6 +59,17 @@
     </div>
   </div>
 </header>
+
+<div class="kofi-header-widget">
+  <a href="https://ko-fi.com/sizooo" target="_blank" rel="noopener" class="kofi-btn" title="Support me on Ko-fi">
+    <img src="https://storage.ko-fi.com/cdn/cup-border.png" alt="Buy Me a Coffee at ko-fi.com" class="kofi-cup" />
+    <span>Support me</span>
+  </a>
+  <a href="https://discord.gg/TwHEMQNdX8" target="_blank" rel="noopener" class="discord-btn" title="Join our Discord">
+    <img src="/images/discord.png" alt="Discord" class="discord-icon" />
+    <span>Discord</span>
+  </a>
+</div>
 
 <div class="home-container">
   <!-- Hero Section -->
@@ -738,7 +738,6 @@
   
   .header-content {
     max-width: 1400px;
-    margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -810,6 +809,65 @@
   display: inline-block;
   border-radius: 10px;
 }
+.kofi-header-widget {
+    position: absolute;
+    top: 1.2rem;
+    right: 2.2rem;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .kofi-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #f45d22;
+    color: #fff;
+    border-radius: 6px;
+    padding: 0.38rem 1.1rem 0.38rem 0.7rem;
+    font-weight: 600;
+    font-size: 1.01rem;
+    text-decoration: none;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+    border: none;
+    transition: background 0.18s, color 0.18s;
+  }
+  .kofi-btn:hover {
+    background: #d94c1a;
+    color: #fff;
+  }
+  .kofi-cup {
+    width: 22px;
+    height: 22px;
+    display: inline-block;
+    vertical-align: middle;
+  }
+  .discord-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #5865F2;
+    color: #fff;
+    border-radius: 6px;
+    padding: 0.38rem 1.1rem 0.38rem 0.7rem;
+    font-weight: 600;
+    font-size: 1.01rem;
+    text-decoration: none;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+    border: none;
+    transition: background 0.18s, color 0.18s;
+  }
+  .discord-btn:hover {
+    background: #404eed;
+    color: #fff;
+  }
+  .discord-icon {
+    width: 22px;
+    height: 22px;
+    display: inline-block;
+    vertical-align: middle;
+  }
   
   /* Responsive Design */
   @media (max-width: 900px) {

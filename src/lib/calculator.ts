@@ -90,6 +90,7 @@ export function buildRecipeTree(
   const totalProduced = roundedCrafts * recipe.output;
   const excess = totalProduced - qty;
 
+  // Show the required quantity (not total produced) in the tree
   const children = Object.entries(recipe.ingredients).map(([ingredient, amount]) =>
     buildRecipeTree(
       ingredient,
@@ -100,8 +101,8 @@ export function buildRecipeTree(
 
   return {
     name: recipe.name,
-    quantity: qty,
-    rounded: totalProduced,
+    quantity: qty, // <-- this is the required amount, not total produced
+    rounded: qty,  // <-- change this to show required, not total produced
     excess,
     icon: recipe.icon || '/images/default.png',
     children

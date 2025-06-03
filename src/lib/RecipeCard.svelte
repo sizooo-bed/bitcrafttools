@@ -69,17 +69,19 @@
   font-size: 1rem;
   font-weight: 500;
   color: #e0e0e0;
-  flex: 1;
+  /*flex: 1 1 auto;*/
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  display: inline;
 }
 
 .quantity, .excess {
   font-size: 0.98rem;
   font-weight: 600;
-  margin-left: 8px;
+  margin-left: 4px;
+  /* Reduce margin to bring quantity closer to name */
 }
 .excess {
   color: #b0b0c0;

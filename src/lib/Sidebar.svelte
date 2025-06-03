@@ -4,9 +4,18 @@
   let search = '';
   let selectedCategory: string | null = null;
 </script>
-
-<div class="sidebar-container">
-  <!-- Category Navigation -->
+<div class="sidebar-horizontal">
+  <!-- Search Bar: always visible at the top -->
+  <div class="sidebar-search-bar">
+    <input
+      type="text"
+      placeholder="Search items..."
+      bind:value={search}
+      class="search-input"
+      aria-label="Search items"
+    />
+  </div>
+  <!-- Category Navigation and Item Browser -->
   <div class="category-navigation">
     <button
       class:selected={selectedCategory === null}
@@ -23,19 +32,15 @@
       </button>
     {/each}
   </div>
-
-  <!-- Item Browser -->
-  <div class="item-browser">
-
-    <div class="items-container">
+  <div class="item-browser-horizontal">
+    <div class="items-container-horizontal">
       {#each categories.filter(c => !selectedCategory || c.name === selectedCategory) as category}
         {#if category.items.filter(item => item.name.toLowerCase().includes(search.toLowerCase())).length > 0}
-          <div class="category-header">
+          <div class="category-header-horizontal">
             <div class="category-title">{category.name}</div>
             <div class="item-count">{category.items.length} items</div>
           </div>
-          
-          <div class="item-grid">
+          <div class="item-grid-horizontal">
             {#each category.items.filter(item => item.name.toLowerCase().includes(search.toLowerCase())) as item}
               <button
                 type="button"
@@ -63,23 +68,49 @@
 </div>
 
 <style>
-  .sidebar-container {
+  .sidebar-horizontal {
     display: flex;
     flex-direction: row;
-    background: #1e1f25;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     height: 100%;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sidebar-search-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    background: #23242b;
+    padding: 12px 16px 8px 16px;
+    border-bottom: 1px solid #23242b;
+    height: 56px;
+    box-sizing: border-box;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #34353d;
+    background: #18191c;
+    color: #e0e0e0;
+    font-size: 1rem;
   }
 
   /* Category Navigation */
   .category-navigation {
-    display: flex;
-    flex-direction: column;
-    width: 180px;
+    flex: 0 0 180px;
     background: #25262e;
     padding: 16px 0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+    border-right: 1px solid #23242b;
+    margin-top: 56px; /* height of search bar */
   }
 
   .category-navigation button {
@@ -116,20 +147,37 @@
   }
 
   /* Item Browser */
-  .item-browser {
-    flex: 1;
+  .item-browser-horizontal {
+    flex: 1 1 0;
     display: flex;
     flex-direction: column;
-    background: #1e1f25;
+    height: 100%;
+    overflow: hidden;
   }
   
-  .items-container {
+  .items-container-horizontal {
     flex: 1;
     overflow-y: auto;
-    padding: 0 16px 16px;
+    padding: 0 16px 16px 16px;
+    height: 100%;
+    margin-top: 56px; /* height of search bar */
+    scrollbar-width: thin;
+    scrollbar-color: #23242b #18191c;
+  }
+  .items-container-horizontal::-webkit-scrollbar {
+    width: 8px;
+    background: #18191c;
+  }
+  .items-container-horizontal::-webkit-scrollbar-thumb {
+    background: #23242b;
+    border-radius: 6px;
+    border: 2px solid #18191c;
+  }
+  .items-container-horizontal::-webkit-scrollbar-thumb:hover {
+    background: #3182ce;
   }
 
-  .category-header {
+  .category-header-horizontal {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -152,13 +200,17 @@
     border-radius: 12px;
   }
 
-  .item-grid {
+  .item-grid-horizontal {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    grid-template-columns: repeat(6, 100px);
     gap: 12px;
+    justify-content: start;
   }
 
   .item-card {
+    width: 100px;
+    min-width: 100px;
+    max-width: 100px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -168,6 +220,7 @@
     cursor: pointer;
     transition: all 0.2s;
     border: 1px solid transparent;
+    box-sizing: border-box;
   }
 
   .item-card:hover {
@@ -193,6 +246,7 @@
     border-radius: 4px;
     background: #18191c;
     padding: 4px;
+    display: block;
   }
 
   .item-name {
@@ -202,22 +256,28 @@
     line-height: 1.3;
   }
 
-  /* Responsive */
-  @media (max-width: 768px) {
-    .sidebar-container {
-      flex-direction: column;
+  /* Make sidebar wide enough for 6x100px cards + gaps + nav */
+  :global(.sidebar-overlay-panel) {
+    width: 866px !important;
+    min-width: 740px !important;
+    max-width: 98vw;
+  }
+  @media (max-width: 900px) {
+    .item-grid-horizontal {
+      grid-template-columns: repeat(3, 100px);
     }
-    
-    .category-navigation {
-      width: 100%;
-      flex-direction: row;
-      overflow-x: auto;
-      padding: 8px;
+    :global(.sidebar-overlay-panel) {
+      width: 380px !important;
+      min-width: 380px !important;
     }
-    
-    .category-navigation button {
-      padding: 8px 12px;
-      white-space: nowrap;
+  }
+  @media (max-width: 600px) {
+    .item-grid-horizontal {
+      grid-template-columns: repeat(2, 100px);
+    }
+    :global(.sidebar-overlay-panel) {
+      width: 260px !important;
+      min-width: 260px !important;
     }
   }
 </style>
