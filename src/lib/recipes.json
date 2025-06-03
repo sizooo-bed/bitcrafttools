@@ -2596,7 +2596,7 @@
         "output": 1,
         "ingredients": {},
         "icon": "/images/materials/beginner_s_stone_carvings.png",
-        "category": "Smithing",
+        "category": "Scholar",
         "name": "Beginner_s Stone Carvings"
       }
     ],
@@ -2605,8 +2605,20 @@
         "output": 1,
         "ingredients": {},
         "icon": "/images/materials/beginner_s_stone_diagrams.png",
-        "category": "Smithing",
+        "category": "Scholar",
         "name": "Beginner_s Stone Diagrams"
+      }
+    ],
+    "beginner_s_stone_research": [
+      {
+        "output": 1,
+        "ingredients": {
+          "refined_rough_brick": 1,
+          "rough_parchment": 1
+        },
+        "icon": "/images/materials/beginner_s_stone_research.png",
+        "category": "Scholar",
+        "name": "Beginner's Stone Research"
       }
     ],
     "cart_logistics_training": [
@@ -2632,7 +2644,7 @@
         "output": 1,
         "ingredients": {},
         "icon": "/images/materials/exquisite_glass_vial.png",
-        "category": "Smithing",
+        "category": "Masonry",
         "name": "Exquisite Glass Vial"
       }
     ],
@@ -2964,7 +2976,7 @@
         "output": 1,
         "ingredients": {},
         "icon": "/images/materials/fine_glass_vial.png",
-        "category": "Smithing",
+        "category": "Masonry",
         "name": "Fine Glass Vial"
       }
     ],
@@ -2973,7 +2985,7 @@
         "output": 1,
         "ingredients": {},
         "icon": "/images/materials/flawless_glass_vial.png",
-        "category": "Smithing",
+        "category": "Masonry",
         "name": "Flawless Glass Vial"
       }
     ],
@@ -2982,7 +2994,7 @@
         "output": 1,
         "ingredients": {},
         "icon": "/images/materials/magnificent_glass_vial.png",
-        "category": "Smithing",
+        "category": "Masonry",
         "name": "Magnificent Glass Vial"
       }
     ],
@@ -3012,7 +3024,7 @@
         "output": 1,
         "ingredients": {},
         "icon": "/images/materials/ornate_glass_vial.png",
-        "category": "Smithing",
+        "category": "Masonry",
         "name": "Ornate Glass Vial"
       }
     ],
@@ -3021,7 +3033,7 @@
         "output": 1,
         "ingredients": {},
         "icon": "/images/materials/peerless_glass_vial.png",
-        "category": "Smithing",
+        "category": "Masonry",
         "name": "Peerless Glass Vial"
       }
     ],
@@ -3030,7 +3042,7 @@
         "output": 1,
         "ingredients": {},
         "icon": "/images/materials/pristine_glass_vial.png",
-        "category": "Smithing",
+        "category": "Masonry",
         "name": "Pristine Glass Vial"
       }
     ],
@@ -3072,7 +3084,7 @@
         "output": 1,
         "ingredients": {"rough_glass" : 1},
         "icon": "/images/materials/rough_glass_vial.png",
-        "category": "Smithing",
+        "category": "Masonry",
         "name": "Rough Glass Vial"
       }
     ],
@@ -3128,7 +3140,7 @@
         "output": 1,
         "ingredients": {},
         "icon": "/images/materials/simple_glass_vial.png",
-        "category": "Smithing",
+        "category": "Masonry",
         "name": "Simple Glass Vial"
       }
     ],
@@ -3146,7 +3158,7 @@
         "output": 1,
         "ingredients": {},
         "icon": "/images/materials/sturdy_glass_vial.png",
-        "category": "Smithing",
+        "category": "Masonry",
         "name": "Sturdy Glass Vial"
       }
     ]
@@ -3273,6 +3285,69 @@
         "icon": "/images/materials/rough_woven_shorts.png",
         "category": "Tailoring",
         "name": "Rough Woven Shorts"
+      }
+    ],
+    "beginner_s_codex": [
+      {
+        "output": 1,
+        "ingredients": {
+          "beginner_s_stone_research": 1,
+          "beginner_s_wood_research": 1,
+          "beginner_s_metal_research": 1,
+          "beginner_s_leather_research": 1,
+          "beginner_s_cloth_research": 1
+        },
+        "icon": "/images/materials/beginner_s_codex.png",
+        "category": "Scholar",
+        "name": "Beginner's Codex"
+      }
+    ],
+    "beginner_s_wood_research": [
+      {
+        "output": 1,
+        "ingredients": {
+          "refined_rough_plank": 1,
+          "rough_parchment": 1
+        },
+        "icon": "/images/materials/beginner_s_wood_research.png",
+        "category": "Scholar",
+        "name": "Beginner's Wood Research"
+      }
+    ],
+    "beginner_s_metal_research": [
+      {
+        "output": 1,
+        "ingredients": {
+          "refined_ferralith_ingot": 1,
+          "rough_parchment": 1
+        },
+        "icon": "/images/materials/beginner_s_metal_research.png",
+        "category": "Scholar",
+        "name": "Beginner's Metal Research"
+      }
+    ],
+    "beginner_s_leather_research": [
+      {
+        "output": 1,
+        "ingredients": {
+          "refined_rough_leather": 1,
+          "rough_parchment": 1
+        },
+        "icon": "/images/materials/beginner_s_leather_research.png",
+        "category": "Scholar",
+        "name": "Beginner's Leather Research"
+      }
+    ],
+    "beginner_s_cloth_research": [
+      {
+        "output": 1,
+        "ingredients": {
+          "refined_rough_cloth": 1,
+          "rough_parchment": 1
+        },
+        "icon": "/images/materials/beginner_s_cloth_research.png",
+        "category": "Scholar",
+        "name": "Beginner's Cloth Research"
       }
     ]
   }
