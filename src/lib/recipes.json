@@ -593,6 +593,17 @@
           "Tier": "Tier 2"
         }
       ],
+      "simple_fertilizer": [
+        {
+          "output": 1,
+          "ingredients": {},
+          "icon": "/images/materials/simple_fertilizer.png",
+          "category": "Farming",
+          "name": "Simple Fertilizer",
+          "building": "Farming Station",
+          "Tier": "Tier 2"
+        }
+      ],
       "simple_starbulb_plant": [
         {
           "output": 1,
@@ -1581,6 +1592,19 @@
           "Tier": "Tier 1"
         }
       ]
+    },
+    "Tier 2":{
+      "simple_leather": [
+        {
+          "output": 1,
+          "ingredients": {},
+          "icon": "/images/materials/simple_leather.png",
+          "category": "Leatherworking",
+          "name": "Simple Leather",
+          "building": "Leatherworking Station",
+          "Tier": "Tier 2"
+        }
+      ]
     }
   },
   "Masonry": {
@@ -1610,6 +1634,20 @@
           "category": "Masonry",
           "name": "Refined Rough Brick",
           "building": "Masonry Station",
+          "Tier": "Tier 1"
+        }
+      ],
+      "rough_brick": [
+        {
+          "output": 1,
+          "ingredients": {
+            "unfired_rough_brick": 1,
+            "rough_wood_log": 1
+          },
+          "icon": "/images/materials/rough_brick.png",
+          "category": "Masonry",
+          "name": "Rough Brick",
+          "building": "Kiln",
           "Tier": "Tier 1"
         }
       ],
@@ -1728,6 +1766,19 @@
           "icon": "/images/materials/rough_gem_encrusted_ring.png",
           "category": "Masonry",
           "name": "Rough Gem Encrusted Ring",
+          "building": "Masonry Station",
+          "Tier": "Tier 1"
+        }
+      ],
+      "rough_glass_vial": [
+        {
+          "output": 1,
+          "ingredients": {
+            "rough_glass": 1
+          },
+          "icon": "/images/materials/rough_glass_vial.png",
+          "category": "Masonry",
+          "name": "Rough Glass Vial",
           "building": "Masonry Station",
           "Tier": "Tier 1"
         }
@@ -1942,6 +1993,30 @@
           "Tier": "Tier 1"
         }
       ]
+    },
+    "Tier 2":{
+      "simple_brick": [
+        {
+          "output": 1,
+          "ingredients": {},
+          "icon": "/images/materials/simple_brick.png",
+          "category": "Masonry",
+          "name": "Simple Brick",
+          "building": "Kiln",
+          "Tier": "Tier 2"
+        }
+      ],
+      "simple_glass_vial": [
+        {
+          "output": 1,
+          "ingredients": {},
+          "icon": "/images/materials/simple_glass_vial.png",
+          "category": "Masonry",
+          "name": "Simple Glass Vial",
+          "building": "Masonry Station",
+          "Tier": "Tier 2"
+        }
+      ]
     }
   },
   "Mining": {
@@ -2053,6 +2128,30 @@
       ]
     },
     "Tier 2": {
+      "pyrelite_ore_chunk": [
+        {
+          "output": 1,
+          "ingredients": {},
+          "icon": "/images/materials/pyrelite_ore_chunk.png",
+          "category": "Mining",
+          "name": "Pyrelite Ore Chunk",
+          "building": "Pyrelite Vein",
+          "Tier": "Tier 2"
+        }
+      ],
+      "pyrelite_ore_piece": [
+        {
+          "output": 4,
+          "ingredients": {
+            "pyrelite_ore_chunk": 1
+          },
+          "icon": "/images/materials/pyrelite_ore_piece.png",
+          "category": "Mining",
+          "name": "Pyrelite Ore Piece",
+          "building": "Mining Station",
+          "Tier": "Tier 2"
+        }
+      ],
       "simple_pebbles": [
         {
           "output": 1,
@@ -2062,6 +2161,121 @@
           "name": "Simple Pebbles",
           "building": "Mining Station",
           "Tier": "Tier 2"
+        }
+      ]
+    },
+    "Tier 3": {
+      "sturdy_glass_vial": [
+        {
+          "output": 1,
+          "ingredients": {},
+          "icon": "/images/materials/sturdy_glass_vial.png",
+          "category": "Masonry",
+          "name": "Sturdy Glass Vial",
+          "building": "Masonry Station",
+          "Tier": "Tier 3"
+        }
+      ]
+    },
+    "Tier 4": {
+      "fine_glass_vial": [
+        {
+          "output": 1,
+          "ingredients": {},
+          "icon": "/images/materials/fine_glass_vial.png",
+          "category": "Masonry",
+          "name": "Fine Glass Vial",
+          "building": "Masonry Station",
+          "Tier": "Tier 4"
+        }
+      ]
+    },
+    "Tier 5": {
+      "exquisite_brick": [
+        {
+          "output": 1,
+          "ingredients": {},
+          "icon": "/images/materials/exquisite_brick.png",
+          "category": "Masonry",
+          "name": "Exquisite Brick",
+          "building": "Kiln",
+          "Tier": "Tier 5"
+        }
+      ],
+      "exquisite_glass_vial": [
+        {
+          "output": 1,
+          "ingredients": {},
+          "icon": "/images/materials/exquisite_glass_vial.png",
+          "category": "Masonry",
+          "name": "Exquisite Glass Vial",
+          "building": "Masonry Station",
+          "Tier": "Tier 5"
+        }
+      ]
+    },
+    "Tier 6": {
+      "peerless_glass_vial": [
+        {
+          "output": 1,
+          "ingredients": {},
+          "icon": "/images/materials/peerless_glass_vial.png",
+          "category": "Masonry",
+          "name": "Peerless Glass Vial",
+          "building": "Masonry Station",
+          "Tier": "Tier 6"
+        }
+      ]
+    },
+    "Tier 7": {
+      "ornate_glass_vial": [
+        {
+          "output": 1,
+          "ingredients": {},
+          "icon": "/images/materials/ornate_glass_vial.png",
+          "category": "Masonry",
+          "name": "Ornate Glass Vial",
+          "building": "Masonry Station",
+          "Tier": "Tier 7"
+        }
+      ]
+    },
+    "Tier 8": {
+      "pristine_glass_vial": [
+        {
+          "output": 1,
+          "ingredients": {},
+          "icon": "/images/materials/pristine_glass_vial.png",
+          "category": "Masonry",
+          "name": "Pristine Glass Vial",
+          "building": "Masonry Station",
+          "Tier": "Tier 8"
+        }
+      ]
+    },
+    "Tier 9": {
+      "magnificent_glass_vial": [
+        {
+          "output": 1,
+          "ingredients": {},
+          "icon": "/images/materials/magnificent_glass_vial.png",
+          "category": "Masonry",
+          "name": "Magnificent Glass Vial",
+          "building": "Masonry Station",
+          "Tier": "Tier 9"
+        }
+      ]
+    },
+    "Tier 10": {
+      "flawless_glass_vial": [
+        {
+          "output": 1,
+          "ingredients": {},
+          "icon": "/images/materials/flawless_glass_vial.png",
+          "category": "Masonry",
+          "name": "Flawless Glass Vial",
+          "building": "Masonry Station",
+          "Tier": "Tier 10"
         }
       ]
     }
@@ -2574,6 +2788,19 @@
           "Tier": "Tier 1"
         }
       ],
+      "ferralith_frames": [
+        {
+          "output": 1,
+          "ingredients": {
+            "ferralith_ingot": 10
+          },
+          "icon": "/images/materials/ferralith_frames.png",
+          "category": "Smithing",
+          "name": "Ferralith Frames",
+          "building": "Smithing Station",
+          "Tier": "Tier 1"
+        }
+      ],
       "ferralith_hammer": [
         {
           "output": 1,
@@ -2615,6 +2842,19 @@
           "icon": "/images/materials/ferralith_ingot.png",
           "category": "Smithing",
           "name": "Ferralith Ingot",
+          "building": "Smithing Station",
+          "Tier": "Tier 1"
+        }
+      ],
+      "ferralith_ingot_package": [
+        {
+          "output": 1,
+          "ingredients": {
+            "ferralith_ingot": 100
+          },
+          "icon": "/images/materials/ferralith_ingot_package.png",
+          "category": "Smithing",
+          "name": "Ferralith Ingot Package",
           "building": "Smithing Station",
           "Tier": "Tier 1"
         }
@@ -2922,33 +3162,6 @@
           "Tier": "Tier 1"
         }
       ],
-      "rough_brick": [
-        {
-          "output": 1,
-          "ingredients": {
-            "unfired_rough_brick": 1,
-            "rough_wood_log": 1
-          },
-          "icon": "/images/materials/rough_brick.png",
-          "category": "Masonry",
-          "name": "Rough Brick",
-          "building": "Kiln",
-          "Tier": "Tier 1"
-        }
-      ],
-      "rough_glass_vial": [
-        {
-          "output": 1,
-          "ingredients": {
-            "rough_glass": 1
-          },
-          "icon": "/images/materials/rough_glass_vial.png",
-          "category": "Masonry",
-          "name": "Rough Glass Vial",
-          "building": "Masonry Station",
-          "Tier": "Tier 1"
-        }
-      ],
       "rusty_shortsword": [
         {
           "output": 1,
@@ -2975,6 +3188,212 @@
       ]
     },
     "Tier 2": {
+      "molten_pyrelite": [
+        {
+          "output": 1,
+          "ingredients": {
+            "pyrelite_ore_concentrate": 1,
+            "simple_wood_log": 1
+          },
+          "icon": "/images/materials/molten_pyrelite.png",
+          "category": "Smithing",
+          "name": "Molten Pyrelite",
+          "building": "Smelter",
+          "Tier": "Tier 2"
+        }
+      ],
+      "pyrelite_axe": [
+        {
+          "output": 1,
+          "ingredients": {
+            "ferralith_axe": 1,
+            "pyrelite_ingot": 4,
+            "simple_rope": 2,
+            "simple_plank": 2,
+            "simple_leather": 2
+          },
+          "icon": "/images/materials/pyrelite_axe.png",
+          "category": "Smithing",
+          "name": "Pyrelite Axe",
+          "building": "Smithing Station",
+          "Tier": "Tier 2"
+        }
+      ],
+      "pyrelite_bow": [
+        {
+          "output": 1,
+          "ingredients": {
+            "ferralith_bow": 1,
+            "pyrelite_ingot": 4,
+            "simple_rope": 2,
+            "simple_plank": 2,
+            "simple_leather": 2
+          },
+          "icon": "/images/materials/pyrelite_bow.png",
+          "category": "Smithing",
+          "name": "Pyrelite Bow",
+          "building": "Smithing Station",
+          "Tier": "Tier 2"
+        }
+      ],
+      "pyrelite_chisel":[
+        {
+          "output": 1,
+          "ingredients": {
+            "ferralith_chisel": 1,
+            "pyrelite_ingot": 4,
+            "simple_rope": 2,
+            "simple_plank": 2,
+            "simple_leather": 2
+          },
+          "icon": "/images/materials/pyrelite_chisel.png",
+          "category": "Smithing",
+          "name": "Pyrelite Chisel",
+          "building": "Smithing Station",
+          "Tier": "Tier 2"
+        }
+      ],
+      "pyrelite_claymore": [
+        {
+          "output": 1,
+          "ingredients": {
+            "ferralith_claymore": 1,
+            "pyrelite_ingot": 5,
+            "simple_rope": 1,
+            "simple_plank": 1,
+            "simple_leather": 1
+          },
+          "icon": "/images/materials/pyrelite_claymore.png",
+          "category": "Smithing",
+          "name": "Pyrelite Claymore",
+          "building": "Smithing Station",
+          "Tier": "Tier 2"
+        }
+      ],
+      "pyrelite_frames": [
+        {
+          "output": 1,
+          "ingredients": {
+            "pyrelite_ingot": 10
+          },
+          "icon": "/images/materials/pyrelite_frames.png",
+          "category": "Smithing",
+          "name": "Pyrelite Frames",
+          "building": "Smithing Station",
+          "Tier": "Tier 2"
+        }
+      ],
+      "pyrelite_hammer": [
+        {
+          "output": 1,
+          "ingredients": {
+            "ferralith_hammer": 1,
+            "pyrelite_ingot": 4,
+            "simple_rope": 2,
+            "simple_plank": 2,
+            "simple_leather": 2
+          },
+          "icon": "/images/materials/pyrelite_hammer.png",
+          "category": "Smithing",
+          "name": "Pyrelite Hammer",
+          "building": "Smithing Station",
+          "Tier": "Tier 2"
+        }
+      ],
+      "pyrelite_hoe": [
+        {
+          "output": 1,
+          "ingredients": {
+            "ferralith_hoe": 1,
+            "pyrelite_ingot": 4,
+            "simple_rope": 2,
+            "simple_plank": 2,
+            "simple_leather": 2
+          },
+          "icon": "/images/materials/pyrelite_hoe.png",
+          "category": "Smithing",
+          "name": "Pyrelite Hoe",
+          "building": "Smithing Station",
+          "Tier": "Tier 2"
+        }
+      ],
+      "pyrelite_ingot": [
+        {
+          "output": 1,
+          "ingredients": {
+            "molten_pyrelite": 1
+          },
+          "icon": "/images/materials/pyrelite_ingot.png",
+          "category": "Smithing",
+          "name": "Pyrelite Ingot",
+          "building": "Smithing Station",
+          "Tier": "Tier 2"
+        }
+      ],
+      "pyrelite_ingot_package": [
+        {
+          "output": 1,
+          "ingredients": {
+            "pyrelite_ingot": 100
+          },
+          "icon": "/images/materials/pyrelite_ingot_package.png",
+          "category": "Smithing",
+          "name": "Pyrelite Ingot Package",
+          "building": "Smithing Station",
+          "Tier": "Tier 2"
+        }
+      ],
+      "pyrelite_knife": [
+        {
+          "output": 1,
+          "ingredients": {
+            "ferralith_knife": 1,
+            "pyrelite_ingot": 4,
+            "simple_rope": 2,
+            "simple_plank": 2,
+            "simple_leather": 2
+          },
+          "icon": "/images/materials/pyrelite_knife.png",
+          "category": "Smithing",
+          "name": "Pyrelite Knife",
+          "building": "Smithing Station",
+          "Tier": "Tier 2"
+        }
+      ],
+      "pyrelite_mace": [
+        {
+          "output": 1,
+          "ingredients": {
+            "ferralith_mace": 1,
+            "pyrelite_ingot": 2,
+            "simple_rope": 1,
+            "simple_plank": 1,
+            "simple_leather": 1
+          },
+          "icon": "/images/materials/pyrelite_mace.png",
+          "category": "Smithing",
+          "name": "Pyrelite Mace",
+          "building": "Smithing Station",
+          "Tier": "Tier 2"
+        }
+      ],
+      "pyrelite_machete": [
+        {
+          "output": 1,
+          "ingredients": {
+            "ferralith_machete": 1,
+            "pyrelite_ingot": 4,
+            "simple_rope": 2,
+            "simple_plank": 2,
+            "simple_leather": 2
+          },
+          "icon": "/images/materials/pyrelite_machete.png",
+          "category": "Smithing",
+          "name": "Pyrelite Machete",
+          "building": "Smithing Station",
+          "Tier": "Tier 2"
+        }
+      ],
       "pyrelite_nails": [
         {
           "output": 1,
@@ -2986,152 +3405,136 @@
           "Tier": "Tier 2"
         }
       ],
-      "simple_brick": [
+      "pyrelite_ore_concentrate": [
         {
           "output": 1,
-          "ingredients": {},
-          "icon": "/images/materials/simple_brick.png",
-          "category": "Masonry",
-          "name": "Simple Brick",
-          "building": "Kiln",
+          "ingredients": {
+            "pyrelite_ore_piece": 2
+          },
+          "icon": "/images/materials/pyrelite_ore_concentrate.png",
+          "category": "Smithing",
+          "name": "Pyrelite Concentrate Ore",
+          "building": "Smithing Station",
           "Tier": "Tier 2"
         }
       ],
-      "simple_fertilizer": [
+      "pyrelite_pickaxe": [
         {
           "output": 1,
-          "ingredients": {},
-          "icon": "/images/materials/simple_fertilizer.png",
-          "category": "Farming",
-          "name": "Simple Fertilizer",
-          "building": "Farming Station",
+          "ingredients": {
+            "ferralith_pickaxe": 1,
+            "pyrelite_ingot": 4,
+            "simple_rope": 2,
+            "simple_plank": 2,
+            "simple_leather": 2
+          },
+          "icon": "/images/materials/pyrelite_pickaxe.png",
+          "category": "Smithing",
+          "name": "Pyrelite Pickaxe",
+          "building": "Smithing Station",
           "Tier": "Tier 2"
         }
       ],
-      "simple_glass_vial": [
+      "pyrelite_quill": [
         {
           "output": 1,
-          "ingredients": {},
-          "icon": "/images/materials/simple_glass_vial.png",
-          "category": "Masonry",
-          "name": "Simple Glass Vial",
-          "building": "Masonry Station",
+          "ingredients": {
+            "ferralith_quill": 1,
+            "pyrelite_ingot": 4,
+            "simple_rope": 2,
+            "simple_plank": 2,
+            "simple_leather": 2
+          },
+          "icon": "/images/materials/pyrelite_quill.png",
+          "category": "Smithing",
+          "name": "Pyrelite Quill",
+          "building": "Smithing Station",
           "Tier": "Tier 2"
         }
-      ]
-    },
-    "Tier 3": {
-      "sturdy_glass_vial": [
+      ],
+      "pyrelite_rod": [
         {
           "output": 1,
-          "ingredients": {},
-          "icon": "/images/materials/sturdy_glass_vial.png",
-          "category": "Masonry",
-          "name": "Sturdy Glass Vial",
-          "building": "Masonry Station",
-          "Tier": "Tier 3"
-        }
-      ]
-    },
-    "Tier 4": {
-      "fine_glass_vial": [
-        {
-          "output": 1,
-          "ingredients": {},
-          "icon": "/images/materials/fine_glass_vial.png",
-          "category": "Masonry",
-          "name": "Fine Glass Vial",
-          "building": "Masonry Station",
-          "Tier": "Tier 4"
-        }
-      ]
-    },
-    "Tier 5": {
-      "exquisite_brick": [
-        {
-          "output": 1,
-          "ingredients": {},
-          "icon": "/images/materials/exquisite_brick.png",
-          "category": "Masonry",
-          "name": "Exquisite Brick",
-          "building": "Kiln",
-          "Tier": "Tier 5"
+          "ingredients": {
+            "ferralith_rod": 1,
+            "pyrelite_ingot": 4,
+            "simple_rope": 2,
+            "simple_plank": 2,
+            "simple_leather": 2
+          },
+          "icon": "/images/materials/pyrelite_rod.png",
+          "category": "Smithing",
+          "name": "Pyrelite Rod",
+          "building": "Smithing Station",
+          "Tier": "Tier 2"
         }
       ],
-      "exquisite_glass_vial": [
+      "pyrelite_saw": [
         {
           "output": 1,
-          "ingredients": {},
-          "icon": "/images/materials/exquisite_glass_vial.png",
-          "category": "Masonry",
-          "name": "Exquisite Glass Vial",
-          "building": "Masonry Station",
-          "Tier": "Tier 5"
+          "ingredients": {
+            "ferralith_saw": 1,
+            "pyrelite_ingot": 4,
+            "simple_rope": 2,
+            "simple_plank": 2,
+            "simple_leather": 2
+          },
+          "icon": "/images/materials/pyrelite_saw.png",
+          "category": "Smithing",
+          "name": "Pyrelite Saw",
+          "building": "Smithing Station",
+          "Tier": "Tier 2"
         }
-      ]
-    },
-    "Tier 6": {
-      "peerless_glass_vial": [
+      ],
+      "pyrelite_scissors": [
         {
           "output": 1,
-          "ingredients": {},
-          "icon": "/images/materials/peerless_glass_vial.png",
-          "category": "Masonry",
-          "name": "Peerless Glass Vial",
-          "building": "Masonry Station",
-          "Tier": "Tier 6"
+          "ingredients": {
+            "ferralith_scissors": 1,
+            "pyrelite_ingot": 4,
+            "simple_rope": 2,
+            "simple_plank": 2,
+            "simple_leather": 2
+          },
+          "icon": "/images/materials/pyrelite_scissors.png",
+          "category": "Smithing",
+          "name": "Pyrelite Scissors",
+          "building": "Smithing Station",
+          "Tier": "Tier 2"
         }
-      ]
-    },
-    "Tier 7": {
-      "ornate_glass_vial": [
+      ],
+      "pyrelite_shortsword": [
         {
           "output": 1,
-          "ingredients": {},
-          "icon": "/images/materials/ornate_glass_vial.png",
-          "category": "Masonry",
-          "name": "Ornate Glass Vial",
-          "building": "Masonry Station",
-          "Tier": "Tier 7"
+          "ingredients": {
+            "ferralith_shortsword": 1,
+            "pyrelite_ingot": 5,
+            "simple_rope": 1,
+            "simple_plank": 1,
+            "simple_leather": 1
+          },
+          "icon": "/images/materials/pyrelite_shortsword.png",
+          "category": "Smithing",
+          "name": "Pyrelite Shortsword",
+          "building": "Smithing Station",
+          "Tier": "Tier 2"
         }
-      ]
-    },
-    "Tier 8": {
-      "pristine_glass_vial": [
+      ],
+      "pyrelite_spear_and_shield": [
         {
           "output": 1,
-          "ingredients": {},
-          "icon": "/images/materials/pristine_glass_vial.png",
-          "category": "Masonry",
-          "name": "Pristine Glass Vial",
-          "building": "Masonry Station",
-          "Tier": "Tier 8"
-        }
-      ]
-    },
-    "Tier 9": {
-      "magnificent_glass_vial": [
-        {
-          "output": 1,
-          "ingredients": {},
-          "icon": "/images/materials/magnificent_glass_vial.png",
-          "category": "Masonry",
-          "name": "Magnificent Glass Vial",
-          "building": "Masonry Station",
-          "Tier": "Tier 9"
-        }
-      ]
-    },
-    "Tier 10": {
-      "flawless_glass_vial": [
-        {
-          "output": 1,
-          "ingredients": {},
-          "icon": "/images/materials/flawless_glass_vial.png",
-          "category": "Masonry",
-          "name": "Flawless Glass Vial",
-          "building": "Masonry Station",
-          "Tier": "Tier 10"
+          "ingredients": {
+            "ferralith_spear_and_shield": 1,
+            "pyrelite_ingot": 5,
+            "simple_rope": 1,
+            "simple_plank": 1,
+            "simple_leather": 1
+          },
+          "icon": "/images/materials/pyrelite_spear_and_shield.png",
+          "category": "Smithing",
+          "name": "Pyrelite Spear and Shield",
+          "building": "Smithing Station",
+          "Tier": "Tier 2"
         }
       ]
     }
@@ -3413,6 +3816,17 @@
           "Tier": "Tier 1"
         }
       ],
+      "plain_bulb_rolls": [
+        {
+          "output": 1,
+          "ingredients": {},
+          "icon": "/images/materials/plain_bulb_rolls.png",
+          "category": "Cooking",
+          "name": "Plain Bulb Rolls",
+          "building": "Cooking Station",
+          "Tier": "Tier 1"
+        }
+      ],
       "plain_bread": [
         {
           "output": 1,
@@ -3460,6 +3874,22 @@
           "icon": "/images/materials/plain_cooked_berries.png",
           "category": "Cooking",
           "name": "Plain Cooked Berries",
+          "building": "Cooking Station",
+          "Tier": "Tier 1"
+        }
+      ],
+      "plain_deluxe_bulb_rolls": [
+        {
+          "output": 1,
+          "ingredients": {
+            "plain_bulb_rolls": 1,
+            "plain_mashed_bulbs": 1,
+            "basic_embergrain_dough": 1,
+            "salt": 1
+          },
+          "icon": "/images/materials/plain_deluxe_bulb_rolls.png",
+          "category": "Cooking",
+          "name": "Plain Deluxe Bulb Rolls",
           "building": "Cooking Station",
           "Tier": "Tier 1"
         }
