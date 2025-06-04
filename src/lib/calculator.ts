@@ -16,6 +16,7 @@ export type RecipeNode = {
   rounded: number;       // how many crafts (rounded up)
   excess: number;        // excess produced at this step
   icon?: string;         // <-- add this line
+  building?: string;     // <-- add this line for building support
   children?: RecipeNode[];
 };
 
@@ -105,6 +106,7 @@ export function buildRecipeTree(
     rounded: qty,  // <-- change this to show required, not total produced
     excess,
     icon: recipe.icon || '/images/default.png',
+    building: recipe.building, // <-- add this line
     children
   };
 }

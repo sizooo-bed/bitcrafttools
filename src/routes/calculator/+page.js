@@ -1,19 +1,21 @@
 import recipes from '$lib/recipes.json' assert { type: 'json' };
 
 /**
- * @param {Record<string, Record<string, Array<{ name: string, icon: string }>>>} recipes
+ * @param {any} recipes
  */
 function getSidebarCategories(recipes) {
-  return Object.entries(recipes).map(([category, itemsObj]) => ({
+  return Object.entries(recipes).map(([category, tiersObj]) => ({
     name: category,
-    items: Object.entries(itemsObj).map(([key, arr]) => {
-      const recipe = arr[0];
-      return {
-        key,
-        name: recipe.name,
-        icon: recipe.icon
-      };
-    })
+    items: Object.values(tiersObj).flatMap(tierObj =>
+      Object.entries(tierObj).map(([key, arr]) => {
+        const recipe = Array.isArray(arr) ? arr[0] : arr;
+        return {
+          key,
+          name: recipe.name,
+          icon: recipe.icon
+        };
+      })
+    )
   }));
 }
 

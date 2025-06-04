@@ -1,8 +1,18 @@
 <script lang="ts">
-  export let categories: { name: string, items: { key: string, name: string, icon?: string }[] }[] = [];
+  export let categories: { name: string, items: { key: string, name: string, icon?: string, Tier?: string }[] }[] = [];
   export let onSelect: (item: string, qty: number) => void;
   let search = '';
   let selectedCategory: string | null = null;
+  let selectedTier: string = '';
+
+  // Ensure each item has a Tier property (for tier filtering)
+  $: categoriesWithTier = categories.map(category => ({
+    ...category,
+    items: category.items.map(item => ({
+      ...item,
+      Tier: item.Tier || undefined
+    }))
+  }));
 </script>
 <div class="sidebar-horizontal">
   <!-- Search Bar: always visible at the top -->
@@ -14,6 +24,19 @@
       class="search-input"
       aria-label="Search items"
     />
+    <select class="tier-filter" bind:value={selectedTier} aria-label="Filter by tier">
+      <option value="">All Tiers</option>
+      <option value="Tier 1">Tier 1</option>
+      <option value="Tier 2">Tier 2</option>
+      <option value="Tier 3">Tier 3</option>
+      <option value="Tier 4" disabled style="color: #888; background: #23242b;">Tier 4</option>
+      <option value="Tier 5" disabled style="color: #888; background: #23242b;">Tier 5</option>
+      <option value="Tier 6" disabled style="color: #888; background: #23242b;">Tier 6</option>
+      <option value="Tier 7" disabled style="color: #888; background: #23242b;">Tier 7</option>
+      <option value="Tier 8" disabled style="color: #888; background: #23242b;">Tier 8</option>
+      <option value="Tier 9" disabled style="color: #888; background: #23242b;">Tier 9</option>
+      <option value="Tier 10" disabled style="color: #888; background: #23242b;">Tier 10</option>
+    </select>
   </div>
   <!-- Category Navigation and Item Browser -->
   <div class="category-navigation">
@@ -34,18 +57,20 @@
   </div>
   <div class="item-browser-horizontal">
     <div class="items-container-horizontal">
-      {#each categories.filter(c => !selectedCategory || c.name === selectedCategory) as category}
-        {#if category.items.filter(item => item.name.toLowerCase().includes(search.toLowerCase())).length > 0}
+      {#each categoriesWithTier.filter(c => !selectedCategory || c.name === selectedCategory) as category}
+        {#if category.items.filter(item => item.name.toLowerCase().includes(search.toLowerCase()) && (!selectedTier || item.Tier === selectedTier)).length > 0}
           <div class="category-header-horizontal">
             <div class="category-title">{category.name}</div>
             <div class="item-count">{category.items.length} items</div>
           </div>
           <div class="item-grid-horizontal">
-            {#each category.items.filter(item => item.name.toLowerCase().includes(search.toLowerCase())) as item}
+            {#each category.items.filter(item => item.name.toLowerCase().includes(search.toLowerCase()) && (!selectedTier || item.Tier === selectedTier)) as item}
               <button
                 type="button"
-                class="item-card"
-                on:click={() => onSelect(item.key, 1)}
+                class="item-card {item.Tier && parseInt(item.Tier.replace('Tier ', '')) > 3 ? 'item-card-disabled' : ''}"
+                on:click={() => item.Tier && parseInt(item.Tier.replace('Tier ', '')) <= 3 && onSelect(item.key, 1)}
+                disabled={!!(item.Tier && parseInt((item.Tier || '').replace(/[^\d]/g, '')) > 3)}
+                tabindex={item.Tier && parseInt(item.Tier.replace('Tier ', '')) > 3 ? -1 : 0}
               >
                 <div class="item-icon">
                   <img
@@ -88,16 +113,35 @@
     border-bottom: 1px solid #23242b;
     height: 56px;
     box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
   }
 
   .search-input {
     width: 100%;
+    max-width: 340px;
+    flex: 1 1 0;
     padding: 0.7rem 1rem;
     border-radius: 8px;
     border: 1px solid #34353d;
     background: #18191c;
     color: #e0e0e0;
     font-size: 1rem;
+  }
+
+  .tier-filter {
+    margin-left: 0;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #34353d;
+    background: #18191c;
+    color: #e0e0e0;
+    font-size: 1rem;
+    outline: none;
+    min-width: 110px;
+    flex: 0 0 auto;
   }
 
   /* Category Navigation */
@@ -254,6 +298,15 @@
     text-align: center;
     color: #e0e0e0;
     line-height: 1.3;
+  }
+
+  .item-card-disabled {
+    opacity: 0.45;
+    filter: grayscale(0.7);
+    pointer-events: none;
+    cursor: not-allowed;
+    background: #23242b !important;
+    border-color: #34353d !important;
   }
 
   /* Make sidebar wide enough for 6x100px cards + gaps + nav */

@@ -4,7 +4,12 @@
   import ShoppingList from '$lib/ShoppingList.svelte';
   import type { Recipe } from '$lib/calculator';
 
-  export let data: { recipeData: Record<string, Record<string, Recipe[]>> };
+  // Extend Recipe type locally to include Tier
+  interface RecipeWithTier extends Recipe {
+    Tier?: string;
+  }
+
+  export let data: { recipeData: Record<string, Record<string, RecipeWithTier[]>> };
 
   let crafts: { key: string; qty: number; recipeIdx?: number }[] = [];
   let activePanel = "crafting";
@@ -14,9 +19,11 @@
   // Flatten the nested recipeData structure
   $: flatRecipeData = (() => {
     const flat: Record<string, Recipe[]> = {};
-    for (const items of Object.values(data.recipeData)) {
-      for (const [key, recipes] of Object.entries(items as Record<string, Recipe[]>)) {
-        flat[key] = recipes;
+    for (const categoryObj of Object.values(data.recipeData)) {
+      for (const tierObj of Object.values(categoryObj)) {
+        for (const [key, recipes] of Object.entries(tierObj)) {
+          flat[key] = Array.isArray(recipes) ? recipes : [recipes];
+        }
       }
     }
     return flat;
@@ -36,15 +43,15 @@
 
   // Sidebar categories with search filter
   $: filteredCategories = (() => {
-    const cats: Record<string, { key: string, name: string, icon: string }[]> = {};
+    const cats: Record<string, { key: string, name: string, icon: string, Tier?: string }[]> = {};
     for (const [key, recipes] of Object.entries(flatRecipeData)) {
-      const rec = recipes[0];
+      const rec = recipes[0] as RecipeWithTier;
       if (!rec?.category) continue;
       const searchMatch = rec.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           key.toLowerCase().includes(searchQuery.toLowerCase());
       if (!searchQuery || searchMatch) {
         if (!cats[rec.category]) cats[rec.category] = [];
-        cats[rec.category].push({ key, name: rec.name, icon: rec.icon ?? '' });
+        cats[rec.category].push({ key, name: rec.name, icon: rec.icon ?? '', Tier: rec.Tier });
       }
     }
     return Object.entries(cats).map(([name, items]) => ({ name, items }));
@@ -135,29 +142,47 @@
   // Merge all recipe trees into a single topologically sorted checklist (no duplicate steps)
   function getMergedChecklist(recipeTrees: any[]) {
     const steps: any[] = [];
-    const seen = new Map<string, number>(); // key -> total quantity
+    const seen = new Map<string, { quantity: number, ingredients: Record<string, any> }>();
     function walk(n: any) {
       if (!n.children || n.children.length === 0) return;
       for (const child of n.children) walk(child);
       if (n.children.length > 0) {
         if (!seen.has(n.name)) {
-          seen.set(n.name, n.rounded);
+          // First time: sum ingredients for this node only
+          const ingredientMap: Record<string, any> = {};
+          for (const child of n.children) {
+            if (!ingredientMap[child.name]) {
+              ingredientMap[child.name] = { ...child, quantity: 0 };
+            }
+            ingredientMap[child.name].quantity += child.rounded;
+          }
+          seen.set(n.name, { quantity: n.rounded, ingredients: ingredientMap });
           steps.push({
             key: n.name,
             name: n.name,
             icon: n.icon,
             quantity: n.rounded,
-            ingredients: n.children.map((child: any) => ({
-              key: child.name,
-              name: child.name,
-              icon: child.icon,
-              quantity: child.rounded
-            }))
+            ingredients: Object.values(ingredientMap),
+            building: n.building
           });
         } else {
-          // If already seen, just add to quantity
+          // If already seen, sum quantity and sum ingredients proportionally
           const idx = steps.findIndex(s => s.key === n.name);
-          if (idx !== -1) steps[idx].quantity += n.rounded;
+          if (idx !== -1) {
+            steps[idx].quantity += n.rounded;
+            // Proportionally add this node's ingredients
+            const ingredientMap = { ...seen.get(n.name)!.ingredients };
+            for (const child of n.children) {
+              if (!ingredientMap[child.name]) {
+                ingredientMap[child.name] = { ...child, quantity: 0 };
+              }
+              ingredientMap[child.name].quantity += child.rounded;
+            }
+            seen.get(n.name)!.quantity += n.rounded;
+            seen.get(n.name)!.ingredients = ingredientMap;
+            steps[idx].ingredients = Object.values(ingredientMap);
+            steps[idx].building = n.building; // <-- Ensure building is updated on merge
+          }
         }
       }
     }
@@ -328,6 +353,7 @@
                           <img class="step-icon" src={step.icon || '/images/default.png'} alt={step.name} />
                           <span class="step-name">{step.name}</span>
                           <span class="step-qty">x{step.quantity}</span>
+                          <span class="step-building">{typeof step.building === 'string' && step.building.trim() ? step.building : 'missing building'}</span>
                         </label>
                         {#if !checkedSteps[step.key]}
                           <div class="step-ingredients">
@@ -353,6 +379,7 @@
                           <img class="step-icon" src={step.icon || '/images/default.png'} alt={step.name} />
                           <span class="step-name">{step.name}</span>
                           <span class="step-qty">x{step.quantity}</span>
+                          <span class="step-building">{typeof step.building === 'string' && step.building.trim() ? step.building : 'missing building'}</span>
                         </label>
                         {#if !checkedSteps[step.key]}
                           <div class="step-ingredients">
@@ -629,6 +656,15 @@
   font-weight: 600;
   margin-left: 0.3rem;
 }
+.step-building {
+  font-size: 1.01rem;
+  font-weight: 400;
+  color: #b0b0b0;
+  margin-left: 0.5rem;
+  font-family: inherit;
+  font-style: italic;
+  opacity: 0.7;
+}
 .step-ingredients {
   display: flex;
   flex-wrap: wrap;
@@ -678,6 +714,9 @@
   }
   .step-qty {
     font-size: 1.01rem;
+  }
+  .step-building {
+    font-size: 0.93rem;
   }
   .step-ingredients {
     margin-left: 1.2rem;
