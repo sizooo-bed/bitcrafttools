@@ -51,7 +51,7 @@
   <div class="header-content">
     <h1>
       <img src="/images/Logo.jpg" alt="Logo" class="site-logo" />
-      BitcraftTools <span class="version">v0.2</span>
+      BitcraftTools <span class="version">v0.2.2</span>
     </h1>
     <div class="header-actions">
         <button class="btn secondary disabled">Home</button>
