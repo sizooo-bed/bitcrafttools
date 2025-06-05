@@ -41,7 +41,7 @@
     }
   ];
   
-  let supporterCount = 2;
+  let supporterCount = 3;
   let donationProgress = 100;
 
 </script>

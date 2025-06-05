@@ -125,7 +125,7 @@
   }
   $: materials = combineMaterials(crafts);
 
-  // Handle selecting a recipe from the sidebar
+  // Handle selecting a recipe from the sidebar and it works
   function handleSelect(itemKey: string, qty: number) {
     const recipes = flatRecipeData[itemKey];
     const recipe = Array.isArray(recipes) ? recipes[0] : recipes;
