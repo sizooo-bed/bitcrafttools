@@ -2,36 +2,34 @@
   import { calculateMaterialsWithExcess, buildRecipeTree } from '$lib/calculator';
   import Sidebar from '$lib/Sidebar.svelte';
   import ShoppingList from '$lib/ShoppingList.svelte';
-  import type { Recipe } from '$lib/calculator';
+  import { writable } from 'svelte/store';
 
-  // Extend Recipe type locally to include Tier
-  interface RecipeWithTier extends Recipe {
-    Tier?: string;
+  // Recipe type for new structure
+  interface RecipeVariant {
+    key: string;
+    name: string;
+    category: string;
+    tier: string;
+    icon?: string;
+    building?: string;
+    output_min: number;
+    output_max: number;
+    ingredients: Record<string, number>;
   }
 
-  export let data: { recipeData: Record<string, Record<string, RecipeWithTier[]>> };
+  export let data: { recipeData: Record<string, RecipeVariant[]> };
 
   let crafts: { key: string; qty: number; recipeIdx?: number }[] = [];
   let activePanel = "crafting";
   let searchQuery = "";
   let sidebarOpen = false;
 
-  // Flatten the nested recipeData structure
-  $: flatRecipeData = (() => {
-    const flat: Record<string, Recipe[]> = {};
-    for (const categoryObj of Object.values(data.recipeData)) {
-      for (const tierObj of Object.values(categoryObj)) {
-        for (const [key, recipes] of Object.entries(tierObj)) {
-          flat[key] = Array.isArray(recipes) ? recipes : [recipes];
-        }
-      }
-    }
-    return flat;
-  })();
+  // flatRecipeData is now just data.recipeData
+  $: flatRecipeData = data.recipeData;
 
   // Helper: Build singleRecipeData for a craft (use correct variant for the selected craft)
   function getSingleRecipeDataForCraft(craft: { key: string; qty: number; recipeIdx?: number }) {
-    const data: Record<string, Recipe> = {};
+    const data: Record<string, RecipeVariant> = {};
     for (const [key, arr] of Object.entries(flatRecipeData)) {
       data[key] = arr[0];
     }
@@ -42,25 +40,71 @@
   }
 
   // Sidebar categories with search filter
+  function tierOrder(tier?: string) {
+    const match = /Tier (\d+)/i.exec(tier || '');
+    return match ? parseInt(match[1], 10) : 99;
+  }
+
   $: filteredCategories = (() => {
-    const cats: Record<string, { key: string, name: string, icon: string, Tier?: string }[]> = {};
+    const cats: Record<string, { key: string, name: string, icon: string, tier?: string }[]> = {};
     for (const [key, recipes] of Object.entries(flatRecipeData)) {
-      const rec = recipes[0] as RecipeWithTier;
+      const rec = recipes[0];
       if (!rec?.category) continue;
       const searchMatch = rec.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           key.toLowerCase().includes(searchQuery.toLowerCase());
       if (!searchQuery || searchMatch) {
         if (!cats[rec.category]) cats[rec.category] = [];
-        cats[rec.category].push({ key, name: rec.name, icon: rec.icon ?? '', Tier: rec.Tier });
+        cats[rec.category].push({ key, name: rec.name, icon: rec.icon ?? '', tier: rec.tier });
       }
     }
-    return Object.entries(cats).map(([name, items]) => ({ name, items }));
+    // Sort items in each category by tier (asc) then name (A-Z)
+    return Object.entries(cats).map(([name, items]) => ({
+      name,
+      items: items.slice().sort((a, b) => {
+        const tierDiff = tierOrder(a.tier) - tierOrder(b.tier);
+        if (tierDiff !== 0) return tierDiff;
+        return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+      })
+    }));
   })();
 
-  // Build recipe trees for each craft
-  $: recipeTrees = crafts.map(craft =>
-    buildRecipeTree(craft.key, craft.qty, getSingleRecipeDataForCraft(craft))
-  );
+  // --- Track selected variants for each step (by step key) ---
+  let stepVariantsObj: Record<string, number> = {};
+  const stepVariantsStore = writable(stepVariantsObj);
+  let stepVariants: Record<string, number>;
+  stepVariantsStore.subscribe(val => { stepVariants = val; });
+
+  function setStepVariant(key: string, value: number) {
+    // Update to a new object reference to trigger Svelte reactivity
+    stepVariants = { ...stepVariants, [key]: value };
+  }
+
+  // Helper: Get the correct variant index for a step
+  function getStepVariantIdx(stepKey: string, defaultIdx = 0) {
+    return stepVariants?.[stepKey] ?? defaultIdx;
+  }
+
+  // Helper: Get recipe data for checklist with per-step variants
+  function getRecipeDataWithStepVariants(craft: { key: string; qty: number; recipeIdx?: number }) {
+    const data: Record<string, RecipeVariant> = {};
+    for (const [key, arr] of Object.entries(flatRecipeData)) {
+      // Use stepVariants if set, else default to first variant
+      data[key] = arr[getStepVariantIdx(key, 0)];
+    }
+    // For the root craft, use the selected variant from crafts
+    if (flatRecipeData[craft.key] && flatRecipeData[craft.key][craft.recipeIdx ?? 0]) {
+      data[craft.key] = flatRecipeData[craft.key][craft.recipeIdx ?? 0];
+    }
+    return data;
+  }
+
+  // Build recipe trees for each craft, using per-step variants
+  $: recipeTrees = (() => {
+    stepVariants; // ensure reactivity
+    return crafts.map(craft =>
+      buildRecipeTree(craft.key, craft.qty, getRecipeDataWithStepVariants(craft))
+    );
+  })();
 
   // Combine materials for all crafts
   function combineMaterials(crafts: { key: string; qty: number; recipeIdx?: number }[]) {
@@ -83,15 +127,18 @@
 
   // Handle selecting a recipe from the sidebar
   function handleSelect(itemKey: string, qty: number) {
-    const idx = crafts.findIndex(c => c.key === itemKey);
     const recipes = flatRecipeData[itemKey];
+    const recipe = Array.isArray(recipes) ? recipes[0] : recipes;
+    const minQty = recipe?.output_min && recipe.output_min > 1 ? recipe.output_min : 1;
+    console.log('handleSelect called:', { itemKey, qty, exists: !!flatRecipeData[itemKey], variants: flatRecipeData[itemKey]?.length, minQty });
+    const idx = crafts.findIndex(c => c.key === itemKey);
     const hasVariants = Array.isArray(recipes) && recipes.length > 1;
     if (idx !== -1) {
-      crafts[idx].qty = qty;
+      crafts[idx].qty = minQty;
       if (hasVariants && crafts[idx].recipeIdx === undefined) crafts[idx].recipeIdx = 0;
       crafts = [...crafts];
     } else {
-      crafts = [...crafts, { key: itemKey, qty, recipeIdx: hasVariants ? 0 : undefined }];
+      crafts = [...crafts, { key: itemKey, qty: minQty, recipeIdx: hasVariants ? 0 : undefined }];
     }
     activePanel = "crafting";
   }
@@ -111,6 +158,12 @@
       .join(' + ');
   }
 
+  function formatOutput(recipe: RecipeVariant): string {
+    return recipe.output_min === recipe.output_max
+      ? `${recipe.output_min}`
+      : `${recipe.output_min}–${recipe.output_max}`;
+  }
+
   function updateCraftQty(idx: number, qty: number) {
     crafts[idx].qty = Math.max(1, qty);
     crafts = [...crafts];
@@ -123,18 +176,25 @@
   // --- MERGED SHOPPING LIST AND CHECKLIST HELPERS ---
   // Merge all recipe trees into a single shopping list
   function getMergedBaseMaterials(recipeTrees: any[]) {
-    const mats: Record<string, { key: string, name: string, icon?: string; quantity: number }> = {};
-    for (const tree of recipeTrees) {
-      if (!tree) continue;
-      function walk(n: any) {
-        if (!n.children || n.children.length === 0) {
-          if (!mats[n.name]) mats[n.name] = { key: n.name, name: n.name, icon: n.icon, quantity: 0 };
-          mats[n.name].quantity += n.rounded;
-        } else {
-          n.children.forEach(walk);
+    const mats: Record<string, { key: string, name: string, icon?: string; quantity: number; output_min?: number; output_max?: number; parentQty?: number; parentOutputMin?: number; parentOutputMax?: number }> = {};
+    function walk(n: any, parentQty?: number, parentOutputMin?: number, parentOutputMax?: number) {
+      if (!n.children || n.children.length === 0) {
+        if (!mats[n.name]) mats[n.name] = { key: n.name, name: n.name, icon: n.icon, quantity: 0, output_min: n.output_min, output_max: n.output_max };
+        // For base mats, store parent recipe info for range calculation
+        if (parentQty && parentOutputMin && parentOutputMax && parentOutputMin !== parentOutputMax) {
+          mats[n.name].parentQty = parentQty;
+          mats[n.name].parentOutputMin = parentOutputMin;
+          mats[n.name].parentOutputMax = parentOutputMax;
+        }
+        mats[n.name].quantity += n.rounded;
+      } else {
+        for (const child of n.children) {
+          walk(child, n.quantity, n.output_min, n.output_max);
         }
       }
-      walk(tree);
+    }
+    for (const tree of recipeTrees) {
+      if (tree) walk(tree);
     }
     return Object.values(mats);
   }
@@ -148,20 +208,21 @@
       for (const child of n.children) walk(child);
       if (n.children.length > 0) {
         if (!seen.has(n.name)) {
-          // First time: sum ingredients for this node only
           const ingredientMap: Record<string, any> = {};
           for (const child of n.children) {
-            if (!ingredientMap[child.name]) {
-              ingredientMap[child.name] = { ...child, quantity: 0 };
-            }
+            ingredientMap[child.name] = { ...child, quantity: 0, key: child.key || child.name };
             ingredientMap[child.name].quantity += child.rounded;
           }
           seen.set(n.name, { quantity: n.rounded, ingredients: ingredientMap });
           steps.push({
             key: n.name,
+            recipeKey: n.key || n.name, // Use .key if present, else .name
             name: n.name,
             icon: n.icon,
             quantity: n.rounded,
+            displayQuantity: n.displayQuantity, // propagate displayQuantity
+            output_min: n.output_min,
+            output_max: n.output_max,
             ingredients: Object.values(ingredientMap),
             building: n.building
           });
@@ -174,7 +235,7 @@
             const ingredientMap = { ...seen.get(n.name)!.ingredients };
             for (const child of n.children) {
               if (!ingredientMap[child.name]) {
-                ingredientMap[child.name] = { ...child, quantity: 0 };
+                ingredientMap[child.name] = { ...child, quantity: 0, key: child.key || child.name };
               }
               ingredientMap[child.name].quantity += child.rounded;
             }
@@ -208,6 +269,45 @@
   // Reset all checklist steps
   function resetAllSteps() {
     checkedSteps = {};
+  }
+
+  // --- RANGE HELPERS FOR RANDOM OUTPUT RECIPES ---
+  function getCraftRangeForOutput(qty: number, output_min: number, output_max: number) {
+    const minCrafts = Math.ceil(qty / output_max);
+    const maxCrafts = Math.ceil(qty / output_min);
+    return { minCrafts, maxCrafts };
+  }
+
+  function getOutputRange(qty: number, output_min: number, output_max: number) {
+    if (output_min === output_max) return `x${qty}`;
+    // Always show the recipe's output range for a single craft, not the requested qty
+    return `x${output_min}\u2013x${output_max}`;
+  }
+
+  function getIngredientRange(qty: number, output_min: number, output_max: number, ingredientPerCraft: number) {
+    if (output_min === output_max) return `x${Math.ceil(qty / output_min) * ingredientPerCraft}`;
+    const { minCrafts, maxCrafts } = getCraftRangeForOutput(qty, output_min, output_max);
+    if (minCrafts === maxCrafts) return `x${minCrafts}`;
+    return `x${minCrafts}–x${maxCrafts}`;
+  }
+
+  function getIngredientIcon(ing: any) {
+    // Try to get icon from flatRecipeData, fallback to ing.icon, then default
+    return flatRecipeData[ing.key]?.[0]?.icon || ing.icon || '/images/default.png';
+  }
+
+  function getOutputRangeTotal(qty: number, output_min: number, output_max: number) {
+    if (output_min === output_max) return `x${qty}`;
+    const { minCrafts, maxCrafts } = getCraftRangeForOutput(qty, output_min, output_max);
+    const minOutput = minCrafts * output_min;
+    const maxOutput = maxCrafts * output_max;
+    return `x${minOutput}–x${maxOutput}`;
+  }
+
+  // --- Checklist UI: Add variant selector to each step with multiple variants ---
+  // Helper: Check if a step has multiple variants in flatRecipeData
+  function hasStepVariants(stepKey: string) {
+    return Array.isArray(flatRecipeData[stepKey]) && flatRecipeData[stepKey].length > 1;
   }
 </script>
 
@@ -280,15 +380,28 @@
                     alt={recipeTrees[idx]?.name}
                   />
                   <span class="recipe-card-name">{recipeTrees[idx]?.name}</span>
-                  <input
-                    id="qty-input-{idx}"
-                    type="number"
-                    min="1"
-                    class="recipe-card-qty-input"
-                    value={craft.qty}
-                    on:input={(e) => updateCraftQty(idx, +(e.target as HTMLInputElement).value)}
-                    aria-label="Quantity"
-                  />
+                  {#if flatRecipeData[craft.key]?.[craft.recipeIdx ?? 0]?.output_min > 1}
+                    <input
+                      id="qty-input-{idx}"
+                      type="number"
+                      min={flatRecipeData[craft.key][craft.recipeIdx ?? 0].output_min}
+                      class="recipe-card-qty-input"
+                      value={craft.qty}
+                      on:input={(e) => updateCraftQty(idx, Math.max(flatRecipeData[craft.key][craft.recipeIdx ?? 0].output_min, +(e.target as HTMLInputElement).value))}
+                      aria-label="Quantity"
+                    />
+                    <div class="min-craft-note">Minimum craft: {flatRecipeData[craft.key][craft.recipeIdx ?? 0].output_min}</div>
+                  {:else}
+                    <input
+                      id="qty-input-{idx}"
+                      type="number"
+                      min="1"
+                      class="recipe-card-qty-input"
+                      value={craft.qty}
+                      on:input={(e) => updateCraftQty(idx, +(e.target as HTMLInputElement).value)}
+                      aria-label="Quantity"
+                    />
+                  {/if}
                   {#if Array.isArray(flatRecipeData[craft.key]) && ((flatRecipeData[craft.key]?.length ?? 0) > 1)}
                     <select
                       id="variant-select-{idx}"
@@ -346,25 +459,43 @@
                     {#each steps.slice(0, mid) as step (step.key)}
                       <li class="step-item {checkedSteps[step.key] ? 'checked' : ''}">
                         <label class="step-label">
-                          <input type="checkbox"
-                            bind:checked={checkedSteps[step.key]}
-                            aria-label="Mark step as complete"
-                          />
+                          <input type="checkbox" bind:checked={checkedSteps[step.key]} />
                           <img class="step-icon" src={step.icon || '/images/default.png'} alt={step.name} />
                           <span class="step-name">{step.name}</span>
-                          <span class="step-qty">x{step.quantity}</span>
-                          <span class="step-building">{typeof step.building === 'string' && step.building.trim() ? step.building : 'missing building'}</span>
+                          {#if step.output_min && step.output_max && step.output_min !== step.output_max}
+                            <span class="step-qty">{getOutputRangeTotal(step.quantity, step.output_min, step.output_max)}</span>
+                          {:else}
+                            <span class="step-qty">x{step.quantity}</span>
+                          {/if}
+                          {#if step.building}
+                            <span class="step-building">{step.building}</span>
+                          {/if}
+                          {#if hasStepVariants(step.recipeKey)}
+                            <select
+                              class="recipe-card-variant-select"
+                              bind:value={stepVariants[step.recipeKey]}
+                              on:change={e => setStepVariant(step.recipeKey, +(e.target as HTMLSelectElement).value)}
+                              aria-label="Select recipe variant for step"
+                            >
+                              {#each flatRecipeData[step.recipeKey] as recipe, ridx}
+                                <option value={ridx}>{formatIngredients(recipe.ingredients)}</option>
+                              {/each}
+                            </select>
+                          {/if}
                         </label>
-                        {#if !checkedSteps[step.key]}
-                          <div class="step-ingredients">
-                            {#each step.ingredients as ing}
-                              <span class="ingredient">
-                                <img class="ingredient-icon" src={ing.icon || '/images/default.png'} alt={ing.name} />
-                                {ing.name} <span class="ingredient-qty">x{ing.quantity}</span>
-                              </span>
-                            {/each}
-                          </div>
-                        {/if}
+                        <div class="step-ingredients">
+                          {#each step.ingredients as ing}
+                            <span class="ingredient">
+                              <img class="ingredient-icon" src={getIngredientIcon(ing)} alt={flatRecipeData[ing.key]?.[0]?.name || ing.name} />
+                              <span>{flatRecipeData[ing.key]?.[0]?.name || ing.name}</span>
+                              {#if step.output_min && step.output_max && step.output_min !== step.output_max}
+                                <span class="ingredient-qty">{getIngredientRange(step.quantity, step.output_min, step.output_max, ing.quantity)}</span>
+                              {:else}
+                                <span class="ingredient-qty">x{ing.quantity}</span>
+                              {/if}
+                            </span>
+                          {/each}
+                        </div>
                       </li>
                     {/each}
                   </ul>
@@ -372,25 +503,43 @@
                     {#each steps.slice(mid) as step (step.key)}
                       <li class="step-item {checkedSteps[step.key] ? 'checked' : ''}">
                         <label class="step-label">
-                          <input type="checkbox"
-                            bind:checked={checkedSteps[step.key]}
-                            aria-label="Mark step as complete"
-                          />
+                          <input type="checkbox" bind:checked={checkedSteps[step.key]} />
                           <img class="step-icon" src={step.icon || '/images/default.png'} alt={step.name} />
                           <span class="step-name">{step.name}</span>
-                          <span class="step-qty">x{step.quantity}</span>
-                          <span class="step-building">{typeof step.building === 'string' && step.building.trim() ? step.building : 'missing building'}</span>
+                          {#if step.output_min && step.output_max && step.output_min !== step.output_max}
+                            <span class="step-qty">{getOutputRangeTotal(step.quantity, step.output_min, step.output_max)}</span>
+                          {:else}
+                            <span class="step-qty">x{step.quantity}</span>
+                          {/if}
+                          {#if step.building}
+                            <span class="step-building">{step.building}</span>
+                          {/if}
+                          {#if hasStepVariants(step.recipeKey)}
+                            <select
+                              class="recipe-card-variant-select"
+                              bind:value={stepVariants[step.recipeKey]}
+                              on:change={e => setStepVariant(step.recipeKey, +(e.target as HTMLSelectElement).value)}
+                              aria-label="Select recipe variant for step"
+                            >
+                              {#each flatRecipeData[step.recipeKey] as recipe, ridx}
+                                <option value={ridx}>{formatIngredients(recipe.ingredients)}</option>
+                              {/each}
+                            </select>
+                          {/if}
                         </label>
-                        {#if !checkedSteps[step.key]}
-                          <div class="step-ingredients">
-                            {#each step.ingredients as ing}
-                              <span class="ingredient">
-                                <img class="ingredient-icon" src={ing.icon || '/images/default.png'} alt={ing.name} />
-                                {ing.name} <span class="ingredient-qty">x{ing.quantity}</span>
-                              </span>
-                            {/each}
-                          </div>
-                        {/if}
+                        <div class="step-ingredients">
+                          {#each step.ingredients as ing}
+                            <span class="ingredient">
+                              <img class="ingredient-icon" src={getIngredientIcon(ing)} alt={flatRecipeData[ing.key]?.[0]?.name || ing.name} />
+                              <span>{flatRecipeData[ing.key]?.[0]?.name || ing.name}</span>
+                              {#if step.output_min && step.output_max && step.output_min !== step.output_max}
+                                <span class="ingredient-qty">{getIngredientRange(step.quantity, step.output_min, step.output_max, ing.quantity)}</span>
+                              {:else}
+                                <span class="ingredient-qty">x{ing.quantity}</span>
+                              {/if}
+                            </span>
+                          {/each}
+                        </div>
                       </li>
                     {/each}
                   </ul>
@@ -639,9 +788,7 @@
   min-width: 32px;
   min-height: 32px;
   border-radius: 6px;
-  background: #18191c;
   object-fit: contain;
-  border: 1.5px solid #35344a;
 }
 .step-name {
   min-width: 0;
@@ -688,9 +835,7 @@
   min-width: 32px;
   min-height: 32px;
   border-radius: 6px;
-  background: #18191c;
   object-fit: contain;
-  border: 1.5px solid #35344a;
 }
 .ingredient-qty {
   color: #7ed957;
@@ -908,12 +1053,10 @@
   position: relative;
 }
 .recipe-card-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
-  background: #18191c;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
   object-fit: contain;
-  border: 1px solid #35344a;
 }
 .recipe-card-name {
   font-size: 1.05rem;
@@ -1131,9 +1274,7 @@
   min-width: 32px;
   min-height: 32px;
   border-radius: 6px;
-  background: #18191c;
   object-fit: contain;
-  border: 1.5px solid #35344a;
 }
 .step-label {
   font-size: 1.18rem;
@@ -1164,6 +1305,12 @@
     min-width: 22px;
     min-height: 22px;
   }
+}
+.min-craft-note {
+  font-size: 0.92rem;
+  color: #e0a957;
+  margin-top: 2px;
+  margin-bottom: 2px;
 }
 </style>
 

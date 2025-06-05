@@ -1,18 +1,9 @@
 <script lang="ts">
-  export let categories: { name: string, items: { key: string, name: string, icon?: string, Tier?: string }[] }[] = [];
+  export let categories: { name: string, items: { key: string, name: string, icon?: string, tier?: string }[] }[] = [];
   export let onSelect: (item: string, qty: number) => void;
   let search = '';
   let selectedCategory: string | null = null;
   let selectedTier: string = '';
-
-  // Ensure each item has a Tier property (for tier filtering)
-  $: categoriesWithTier = categories.map(category => ({
-    ...category,
-    items: category.items.map(item => ({
-      ...item,
-      Tier: item.Tier || undefined
-    }))
-  }));
 </script>
 <div class="sidebar-horizontal">
   <!-- Search Bar: always visible at the top -->
@@ -57,20 +48,20 @@
   </div>
   <div class="item-browser-horizontal">
     <div class="items-container-horizontal">
-      {#each categoriesWithTier.filter(c => !selectedCategory || c.name === selectedCategory) as category}
-        {#if category.items.filter(item => item.name.toLowerCase().includes(search.toLowerCase()) && (!selectedTier || item.Tier === selectedTier)).length > 0}
+      {#each categories.filter(c => !selectedCategory || c.name === selectedCategory) as category}
+        {#if category.items.filter(item => item.name.toLowerCase().includes(search.toLowerCase()) && (!selectedTier || item.tier === selectedTier)).length > 0}
           <div class="category-header-horizontal">
             <div class="category-title">{category.name}</div>
             <div class="item-count">{category.items.length} items</div>
           </div>
           <div class="item-grid-horizontal">
-            {#each category.items.filter(item => item.name.toLowerCase().includes(search.toLowerCase()) && (!selectedTier || item.Tier === selectedTier)) as item}
+            {#each category.items.filter(item => item.name.toLowerCase().includes(search.toLowerCase()) && (!selectedTier || (item.tier && item.tier === selectedTier))) as item}
               <button
                 type="button"
-                class="item-card {item.Tier && parseInt(item.Tier.replace('Tier ', '')) > 3 ? 'item-card-disabled' : ''}"
-                on:click={() => item.Tier && parseInt(item.Tier.replace('Tier ', '')) <= 3 && onSelect(item.key, 1)}
-                disabled={!!(item.Tier && parseInt((item.Tier || '').replace(/[^\d]/g, '')) > 3)}
-                tabindex={item.Tier && parseInt(item.Tier.replace('Tier ', '')) > 3 ? -1 : 0}
+                class="item-card {item.tier && parseInt(item.tier.replace('Tier ', '')) > 3 ? 'item-card-disabled' : ''}"
+                on:click={() => (!item.tier || parseInt(item.tier.replace('Tier ', '')) <= 3) ? onSelect(item.key, 1) : null}
+                disabled={!!(item.tier && parseInt((item.tier || '').replace(/[^\d]/g, '')) > 3)}
+                tabindex={item.tier && parseInt(item.tier.replace('Tier ', '')) > 3 ? -1 : 0}
               >
                 <div class="item-icon">
                   <img
@@ -287,8 +278,7 @@
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
-    border-radius: 4px;
-    background: #18191c;
+    border-radius: 16px;
     padding: 4px;
     display: block;
   }

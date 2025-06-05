@@ -4,6 +4,11 @@
     name: string;
     icon?: string;
     quantity: number;
+    output_min?: number;
+    output_max?: number;
+    parentQty?: number;
+    parentOutputMin?: number;
+    parentOutputMax?: number;
   }> = [];
 
   // Visual-only checked state for each item (not persisted, not exported)
@@ -12,6 +17,15 @@
 
   let collapsed = false;
   function toggleCollapse() { collapsed = !collapsed; }
+
+  // --- Ingredient range helper (same as checklist) ---
+  function getIngredientRange(qty: number, output_min?: number, output_max?: number) {
+    if (!output_min || !output_max || output_min === output_max) return `x${qty}`;
+    const minCrafts = Math.ceil(qty / output_max);
+    const maxCrafts = Math.ceil(qty / output_min);
+    if (minCrafts === maxCrafts) return `x${minCrafts}`;
+    return `x${minCrafts}–x${maxCrafts}`;
+  }
 </script>
 
 <div class="shopping-list-panel">
@@ -32,7 +46,11 @@
             </span>
             <img class="shopping-list-icon" src={mat.icon || '/images/default.png'} alt={mat.name} />
             <span class="shopping-list-name">{mat.name}</span>
-            <span class="shopping-list-qty">x{mat.quantity}</span>
+            {#if mat.parentQty && mat.parentOutputMin && mat.parentOutputMax && mat.parentOutputMin !== mat.parentOutputMax}
+              <span class="shopping-list-qty">{getIngredientRange(mat.parentQty, mat.parentOutputMin, mat.parentOutputMax)}</span>
+            {:else}
+              <span class="shopping-list-qty">x{mat.quantity}</span>
+            {/if}
           </label>
         </li>
       {/each}
@@ -88,12 +106,10 @@
   position: relative;
 }
 .shopping-list-icon {
-  width: 24px;
-  height: 24px;
-  border-radius: 4px;
-  background: #18191c;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
   object-fit: contain;
-  border: 1px solid #35344a;
 }
 .shopping-list-name {
   min-width: 0;

@@ -11,12 +11,16 @@ export type Recipe = {
 export type RecipeData = Record<string, Recipe>;
 
 export type RecipeNode = {
+  key: string; // <-- add this line
   name: string;
   quantity: number;      // requested amount
   rounded: number;       // how many crafts (rounded up)
   excess: number;        // excess produced at this step
-  icon?: string;         // <-- add this line
-  building?: string;     // <-- add this line for building support
+  icon?: string;
+  building?: string;
+  output_min?: number;
+  output_max?: number;
+  displayQuantity?: string; // <-- add this line
   children?: RecipeNode[];
 };
 
@@ -28,19 +32,23 @@ export type MaterialResult = {
 // --- Calculate total base materials needed ---
 /**
  * Recursively calculates the total base materials needed to craft a given quantity of an item.
+ * Accepts RecipeVariant[] structure (array per key)
  */
 export function calculateMaterialsWithExcess(
   item: string,
   qty: number,
-  recipeData: RecipeData,
-  acc: Record<string, { required: number, excess: number }> = {}
+  recipeData: Record<string, any>,
+  acc: Record<string, { required: number, excess: number }> = {},
+  variantIdx: number = 0
 ) {
-  const recipe = recipeData[item];
+  const recipeArr = recipeData[item];
+  const recipe = Array.isArray(recipeArr) ? recipeArr[variantIdx] : recipeArr;
   if (!recipe) return acc;
 
-  const craftsNeeded = qty / recipe.output;
+  // Use min output for conservative calculation
+  const craftsNeeded = qty / recipe.output_min;
   const roundedCrafts = Math.ceil(craftsNeeded);
-  const totalProduced = roundedCrafts * recipe.output;
+  const totalProduced = roundedCrafts * recipe.output_min;
   const excess = totalProduced - qty;
 
   if (!recipe.ingredients || Object.keys(recipe.ingredients).length === 0) {
@@ -53,7 +61,7 @@ export function calculateMaterialsWithExcess(
   for (const [ingredient, amount] of Object.entries(recipe.ingredients)) {
     calculateMaterialsWithExcess(
       ingredient,
-      roundedCrafts * amount,
+      roundedCrafts * (amount as number),
       recipeData,
       acc
     );
@@ -65,48 +73,65 @@ export function calculateMaterialsWithExcess(
 // --- Build a full recipe tree (including intermediates) ---
 /**
  * Builds a recipe tree structure for visualization.
+ * Accepts RecipeVariant[] structure (array per key)
  */
 export function buildRecipeTree(
   item: string,
   qty: number,
-  recipeData: RecipeData
+  recipeData: Record<string, any>,
+  variantIdx: number = 0
 ): RecipeNode {
-  const recipe = recipeData[item];
+  const recipeArr = recipeData[item];
+  const recipe = Array.isArray(recipeArr) ? recipeArr[variantIdx] : recipeArr;
 
-  // If no recipe, treat as a base resource node
+  // If no recipe, treat as a base resource node, but try to get icon from recipeData if possible
   if (!recipe) {
+    const fallback = Array.isArray(recipeArr) ? recipeArr[0] : recipeArr;
     return {
+      key: item, // <-- add this line for the actual recipe key
       name: item.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
       quantity: qty,
       rounded: qty,
       excess: 0,
-      icon: '/images/default.png',
+      icon: fallback?.icon || '/images/default.png',
+      building: fallback?.building,
+      output_min: fallback?.output_min,
+      output_max: fallback?.output_max,
       children: []
     };
   }
 
-  // How many crafts are needed (rounded up)
-  const craftsNeeded = qty / recipe.output;
+  // Use min output for tree calculation
+  const craftsNeeded = qty / recipe.output_min;
   const roundedCrafts = Math.ceil(craftsNeeded);
-  const totalProduced = roundedCrafts * recipe.output;
+  const totalProduced = roundedCrafts * recipe.output_min;
   const excess = totalProduced - qty;
 
-  // Show the required quantity (not total produced) in the tree
   const children = Object.entries(recipe.ingredients).map(([ingredient, amount]) =>
     buildRecipeTree(
       ingredient,
-      roundedCrafts * amount,
+      roundedCrafts * (amount as number),
       recipeData
     )
   );
 
+  // If random output, set displayQuantity to output range string for display
+  let displayQuantity: string | undefined = undefined;
+  if (recipe.output_min !== recipe.output_max) {
+    displayQuantity = `${recipe.output_min}\u2013${recipe.output_max}`;
+  }
+
   return {
+    key: item, // <-- add this line for the actual recipe key
     name: recipe.name,
-    quantity: qty, // <-- this is the required amount, not total produced
-    rounded: qty,  // <-- change this to show required, not total produced
+    quantity: qty,
+    rounded: qty,
     excess,
     icon: recipe.icon || '/images/default.png',
-    building: recipe.building, // <-- add this line
+    building: recipe.building,
+    output_min: recipe.output_min,
+    output_max: recipe.output_max,
+    displayQuantity, // <-- add this line
     children
   };
 }
