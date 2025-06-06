@@ -54,7 +54,13 @@
                           key.toLowerCase().includes(searchQuery.toLowerCase());
       if (!searchQuery || searchMatch) {
         if (!cats[rec.category]) cats[rec.category] = [];
-        cats[rec.category].push({ key, name: rec.name, icon: rec.icon ?? '', tier: rec.tier });
+        // Use Supabase image URL as fallback if icon is missing
+        cats[rec.category].push({
+          key,
+          name: rec.name,
+          icon: rec.icon || `https://igfaekrfrdwfnehuqlkd.supabase.co/storage/v1/object/public/recipe-images/${key}.png`,
+          tier: rec.tier
+        });
       }
     }
     // Sort items in each category by tier (asc) then name (A-Z)
@@ -312,6 +318,8 @@
 
   // Helper: Get image URL from recipe key
   function getRecipeImageUrl(key: string) {
+    if (!key) return "/images/default.png";
+    // Ensure only one slash between bucket and filename
     return `https://igfaekrfrdwfnehuqlkd.supabase.co/storage/v1/object/public/recipe-images/${key}.png`;
   }
 </script>

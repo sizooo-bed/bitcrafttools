@@ -127,7 +127,7 @@ export function buildRecipeTree(
     quantity: qty,
     rounded: qty,
     excess,
-    icon: recipe.icon || '/images/default.png',
+    icon: recipe.icon || `https://igfaekrfrdwfnehuqlkd.supabase.co/storage/v1/object/public/recipe-images/${item}.png`,
     building: recipe.building,
     output_min: recipe.output_min,
     output_max: recipe.output_max,
