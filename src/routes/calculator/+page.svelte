@@ -125,7 +125,7 @@
   }
   $: materials = combineMaterials(crafts);
 
-  // Handle selecting a recipe from the sidebar and it works
+  // Handle selecting a recipe from the sidebar
   function handleSelect(itemKey: string, qty: number) {
     const recipes = flatRecipeData[itemKey];
     const recipe = Array.isArray(recipes) ? recipes[0] : recipes;
@@ -309,6 +309,11 @@
   function hasStepVariants(stepKey: string) {
     return Array.isArray(flatRecipeData[stepKey]) && flatRecipeData[stepKey].length > 1;
   }
+
+  // Helper: Get image URL from recipe key
+  function getRecipeImageUrl(key: string) {
+    return `https://igfaekrfrdwfnehuqlkd.supabase.co/storage/v1/object/public/recipe-images/${key}.png`;
+  }
 </script>
 
 <!-- Header -->
@@ -376,7 +381,7 @@
                 <div class="recipe-card">
                   <img
                     class="recipe-card-icon"
-                    src={recipeTrees[idx]?.icon || '/images/default.png'}
+                    src={recipeTrees[idx]?.icon || getRecipeImageUrl(recipeTrees[idx]?.key)}
                     alt={recipeTrees[idx]?.name}
                   />
                   <span class="recipe-card-name">{recipeTrees[idx]?.name}</span>
@@ -460,7 +465,7 @@
                       <li class="step-item {checkedSteps[step.key] ? 'checked' : ''}">
                         <label class="step-label">
                           <input type="checkbox" bind:checked={checkedSteps[step.key]} />
-                          <img class="step-icon" src={step.icon || '/images/default.png'} alt={step.name} />
+                          <img class="step-icon" src={step.icon || getRecipeImageUrl(step.key)} alt={step.name} />
                           <span class="step-name">{step.name}</span>
                           {#if step.output_min && step.output_max && step.output_min !== step.output_max}
                             <span class="step-qty">{getOutputRangeTotal(step.quantity, step.output_min, step.output_max)}</span>
@@ -486,7 +491,7 @@
                         <div class="step-ingredients">
                           {#each step.ingredients as ing}
                             <span class="ingredient">
-                              <img class="ingredient-icon" src={getIngredientIcon(ing)} alt={flatRecipeData[ing.key]?.[0]?.name || ing.name} />
+                              <img class="ingredient-icon" src={getIngredientIcon(ing) || getRecipeImageUrl(ing.key)} alt={flatRecipeData[ing.key]?.[0]?.name || ing.name} />
                               <span>{flatRecipeData[ing.key]?.[0]?.name || ing.name}</span>
                               {#if step.output_min && step.output_max && step.output_min !== step.output_max}
                                 <span class="ingredient-qty">{getIngredientRange(step.quantity, step.output_min, step.output_max, ing.quantity)}</span>
@@ -504,7 +509,7 @@
                       <li class="step-item {checkedSteps[step.key] ? 'checked' : ''}">
                         <label class="step-label">
                           <input type="checkbox" bind:checked={checkedSteps[step.key]} />
-                          <img class="step-icon" src={step.icon || '/images/default.png'} alt={step.name} />
+                          <img class="step-icon" src={step.icon || getRecipeImageUrl(step.key)} alt={step.name} />
                           <span class="step-name">{step.name}</span>
                           {#if step.output_min && step.output_max && step.output_min !== step.output_max}
                             <span class="step-qty">{getOutputRangeTotal(step.quantity, step.output_min, step.output_max)}</span>
@@ -530,7 +535,7 @@
                         <div class="step-ingredients">
                           {#each step.ingredients as ing}
                             <span class="ingredient">
-                              <img class="ingredient-icon" src={getIngredientIcon(ing)} alt={flatRecipeData[ing.key]?.[0]?.name || ing.name} />
+                              <img class="ingredient-icon" src={getIngredientIcon(ing) || getRecipeImageUrl(ing.key)} alt={flatRecipeData[ing.key]?.[0]?.name || ing.name} />
                               <span>{flatRecipeData[ing.key]?.[0]?.name || ing.name}</span>
                               {#if step.output_min && step.output_max && step.output_min !== step.output_max}
                                 <span class="ingredient-qty">{getIngredientRange(step.quantity, step.output_min, step.output_max, ing.quantity)}</span>
