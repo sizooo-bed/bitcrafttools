@@ -300,11 +300,11 @@
   }
 
   /* Make sidebar wide enough for 6x100px cards + gaps + nav */
-  :global(.sidebar-overlay-panel) {
+  /*:global(.sidebar-overlay-panel) {
     width: 866px !important;
     min-width: 740px !important;
     max-width: 98vw;
-  }
+  }*/
   @media (max-width: 900px) {
     .item-grid-horizontal {
       grid-template-columns: repeat(3, 100px);

@@ -2,6 +2,7 @@
   import { calculateMaterialsWithExcess, buildRecipeTree } from '$lib/calculator';
   import Sidebar from '$lib/Sidebar.svelte';
   import ShoppingList from '$lib/ShoppingList.svelte';
+  import RightSidebar from '$lib/RightSidebar.svelte';
   import { writable } from 'svelte/store';
 
   // Recipe type for new structure
@@ -23,6 +24,7 @@
   let activePanel = "crafting";
   let searchQuery = "";
   let sidebarOpen = false;
+  let rightSidebarOpen = false;
 
   // flatRecipeData is now just data.recipeData
   $: flatRecipeData = data.recipeData;
@@ -355,6 +357,11 @@
         <button class="sidebar-close-btn sidebar-open-btn" on:click={() => sidebarOpen = true} aria-label="Open sidebar"></button>
     {/if}
   </div>
+  <div class="right-sidebar-toggle-container">
+    {#if !rightSidebarOpen}
+      <button class="right-sidebar-open-btn" on:click={() => rightSidebarOpen = true} aria-label="Open experience sidebar">&lt;</button>
+    {/if}
+  </div>
   <main class="main-panel">
     <!-- Main Panel -->
     <section class="main-panel">
@@ -380,7 +387,7 @@
                 </svg>
               </div>
               <h3>No Recipes Selected</h3>
-              <p>Select items from the sidebar to start crafting</p>
+              <p>👈 Select items from the left sidebar to start crafting</p>
             </div>
           {:else}
             <!-- Recipe cards row -->
@@ -575,6 +582,7 @@
     </aside>
     <button class="sidebar-close-btn" on:click={closeSidebar} aria-label="Close sidebar"></button>
   {/if}
+  <RightSidebar open={rightSidebarOpen} onClose={() => rightSidebarOpen = false} />
 </div>
 
 <footer class="site-footer">
@@ -952,14 +960,15 @@
 }
 .sidebar-close-btn:after {
   content: '<';
-  font-size: 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
   color: #fff;
 }
 .sidebar-overlay-panel {
   position: fixed;
   top: 72px; /* below header */
   left: 0;
-  width: 832px;
+  width: 866px;
   height: calc(100vh - 72px);
   background: #1e1f25;
   z-index: 1202;
@@ -1008,7 +1017,7 @@
   }
 }
 .sidebar-toggle-container {
-    position: absolute;
+    position: fixed;
     top: 50%;
     left: 0;
     transform: translateY(-50%);
@@ -1039,7 +1048,8 @@
 }
 .sidebar-open-btn:after {
     content: '>';
-    font-size: 1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
     color: #fff;
 }
 @media (max-width: 900px) {
@@ -1354,6 +1364,45 @@
 }
 @media (max-width: 600px) {
   .site-footer { font-size: 0.93rem; padding: 18px 0 14px 0; }
+}
+
+/* Right Sidebar Toggle Button */
+.right-sidebar-toggle-container {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  z-index: 120;
+  transform: translateY(-50%);
+}
+.right-sidebar-open-btn {
+  background: linear-gradient(135deg, #2c5282, #3182ce);
+  color: #fff;
+  border: none;
+  border-radius: 8px 0 0 8px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  width: 36px;
+  height: 100px;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.13);
+  cursor: pointer;
+  outline: none;
+  transition: background 0.18s, color 0.18s;
+}
+.right-sidebar-open-btn:hover {
+  background: #3182ce;
+}
+@media (max-width: 600px) {
+  .right-sidebar-toggle-container {
+    top: auto;
+    bottom: 1.2rem;
+    right: 0.5rem;
+    transform: none;
+  }
+  .right-sidebar-open-btn {
+    width: 32px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
 }
 </style>
 
