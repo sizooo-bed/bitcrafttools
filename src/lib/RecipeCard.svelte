@@ -23,7 +23,7 @@
 >
   {#if !isRoot}
     <div class="main-info">
-      <img class="item-icon" src={node.icon || '/images/default.png'} alt={node.name} />
+      <img class="item-icon" src={node.icon} alt={node.name} on:error={(e) => { const img = e.target as HTMLImageElement; if (img) img.src = '/images/default.png'; }} />
       <span class="item-name">{node.name}</span>
       <span class="quantity">x{formatNumber(node.rounded)}</span>
       {#if node.excess > 0}

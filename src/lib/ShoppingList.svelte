@@ -44,7 +44,7 @@
             <span class="checkbox-wrapper" tabindex="0" role="checkbox" aria-checked={checked[mat.key]} on:click={() => checked[mat.key] = !checked[mat.key]} on:keydown={(e) => { if (e.key === ' ' || e.key === 'Enter') { checked[mat.key] = !checked[mat.key]; e.preventDefault(); } }}>
               <span class="custom-checkbox {checked[mat.key] ? 'checked' : ''}"></span>
             </span>
-            <img class="shopping-list-icon" src={mat.icon || '/images/default.png'} alt={mat.name} />
+            <img class="shopping-list-icon" src={mat.icon || '/images/default.png'} alt={mat.name} on:error={(e) => { const img = e.target as HTMLImageElement; if (img) img.src = '/images/default.png'; }} />
             <span class="shopping-list-name">{mat.name}</span>
             {#if mat.parentQty && mat.parentOutputMin && mat.parentOutputMax && mat.parentOutputMin !== mat.parentOutputMax}
               <span class="shopping-list-qty">{getIngredientRange(mat.parentQty, mat.parentOutputMin, mat.parentOutputMax)}</span>
