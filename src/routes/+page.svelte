@@ -216,6 +216,14 @@
   </section>
 </div>
 
+<footer class="site-footer">
+  <div class="footer-content">
+    <span>
+      <strong>Unofficial Tool Disclaimer:</strong> This tool is a fan-made project and is not affiliated with, endorsed by, or supported by Clockwork Labs, the developers of BitCraft Online. All BitCraft Online trademarks and assets belong to their respective owners.
+    </span>
+  </div>
+</footer>
+
 <style>
   /* Global Styles */
   :global(*) {
@@ -651,7 +659,6 @@
     color: #7ed957;
     margin-bottom: 20px;
   }
-  
 .perk-message {
   margin: 18px 0 25px 0;
   color: #b0b0c0;
@@ -905,4 +912,25 @@
       font-size: 1.2rem;
     }
   }
+
+  .site-footer {
+  width: 100%;
+  background: #181a22;
+  color: #b0b0c0;
+  padding: 24px 0 18px 0;
+  text-align: center;
+  font-size: 1rem;
+  border-top: 1px solid #23242b;
+  margin-top: 0;
+  position: relative;
+  z-index: 10;
+}
+.footer-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+@media (max-width: 600px) {
+  .site-footer { font-size: 0.93rem; padding: 18px 0 14px 0; }
+}
 </style>
