@@ -8,7 +8,6 @@
   } from "$lib/calculator";
   import Sidebar from "$lib/Sidebar.svelte";
   import ShoppingList from "$lib/ShoppingList.svelte";
-  import RightSidebar from "$lib/RightSidebar.svelte";
   import { onMount } from "svelte";
   import { DEFAULT_ICON, onImgErrorOnce } from "$lib/icons";
 
@@ -148,7 +147,6 @@
   let activePanel = "crafting";
   let searchQuery = "";
   let sidebarOpen = false;
-  let rightSidebarOpen = false;
 
   const setSearchQuery = debounce((v: string) => {
     searchQuery = v;
@@ -720,15 +718,6 @@
       ></button>
     {/if}
   </div>
-  <!--<div class="right-sidebar-toggle-container">
-    {#if !rightSidebarOpen}
-      <button
-        class="right-sidebar-open-btn"
-        on:click={() => (rightSidebarOpen = true)}
-        aria-label="Open experience sidebar">&lt;</button
-      >
-    {/if}
-  </div>-->
 
   <main class="main-panel">
     <!-- Tabs -->
@@ -1091,11 +1080,6 @@
       aria-label="Close sidebar"
     ></button>
   {/if}
-
-  <RightSidebar
-    open={rightSidebarOpen}
-    onClose={() => (rightSidebarOpen = false)}
-  />
 </div>
 
 <footer class="site-footer">
