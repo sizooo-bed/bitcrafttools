@@ -1,0 +1,1 @@
+[{"out":1,"b":"Ancient Smithing Station","ing":[["2050003",1]]},{"out":100,"b":"Rough Smithing Station","ing":[["250006",1]]}]

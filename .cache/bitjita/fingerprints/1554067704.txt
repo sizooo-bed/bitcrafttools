@@ -1,0 +1,1 @@
+[{"out":1,"b":"Flawless Leatherworking Station","ing":[["292950700",2],["711364475",5],["944952036",1]]},{"out":100,"b":"Rough Leatherworking Station","ing":[["911456665",1]]}]

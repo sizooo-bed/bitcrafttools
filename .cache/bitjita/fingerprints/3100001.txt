@@ -1,0 +1,1 @@
+[{"out":1,"b":"Sturdy Farming Station","ing":[["2127360112",2]]},{"out":1,"b":"Sturdy Farming Station","ing":[["3080002",1]]},{"out":1,"b":"Sturdy Farming Station","ing":[["3110020",2]]},{"out":1,"b":"Sturdy Farming Station","ing":[["3110021",1]]},{"out":1,"b":"Sturdy Farming Station","ing":[["3130004",2]]},{"out":1,"b":"Sturdy Farming Station","ing":[["3130005",5]]}]

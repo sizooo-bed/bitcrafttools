@@ -1,0 +1,1 @@
+[{"out":100,"b":"Rough Mining Station","ing":[["489293055",1]]},{"out":4,"b":"Fine Mining Station","ing":[["3003",1]]}]

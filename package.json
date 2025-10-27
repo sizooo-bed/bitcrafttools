@@ -9,19 +9,25 @@
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"sync:full": "cross-env MODE=full CONCURRENCY=10 CACHE_TTL_DAYS=7 FAST_ICONS=true DOWNLOAD_ICONS=false node scripts/fetch-bitjita.mjs",
+    	"sync:update": "cross-env MODE=update CONCURRENCY=10 CACHE_TTL_DAYS=1 FAST_ICONS=true DOWNLOAD_ICONS=false SKIP_UNCHANGED=true node scripts/fetch-bitjita.mjs",
+    	"sync:icons": "cross-env MODE=full CONCURRENCY=8 DOWNLOAD_ICONS=true FAST_ICONS=false node scripts/fetch-bitjita.mjs"
+		
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-auto": "^6.0.0",
 		"@sveltejs/kit": "^2.16.0",
 		"@sveltejs/vite-plugin-svelte": "^5.0.0",
+		"cross-env": "^10.1.0",
 		"svelte": "^5.0.0",
 		"svelte-check": "^4.0.0",
 		"typescript": "^5.0.0",
 		"vite": "^6.2.6"
 	},
 	"dependencies": {
-		"@supabase/supabase-js": "^2.49.10",
-		"@vercel/speed-insights": "^1.2.0"
+		"@supabase/supabase-js": "^2.50.0",
+		"@vercel/speed-insights": "^1.2.0",
+		"node-fetch": "^3.3.2"
 	}
 }

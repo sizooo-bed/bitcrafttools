@@ -1,0 +1,1 @@
+[{"out":1,"b":"Sturdy Tailoring Station","ing":[["1959817225",1],["3090002",5],["457632354",2]]},{"out":100,"b":"Rough Tailoring Station","ing":[["1785339298",1]]}]

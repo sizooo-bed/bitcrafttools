@@ -1,0 +1,1 @@
+[{"out":1,"b":"Sturdy Carpentry Station","ing":[["3010001",3]]}]

@@ -1,326 +1,644 @@
 <script lang="ts">
-  export let categories: { name: string, items: { key: string, name: string, icon?: string, tier?: string }[] }[] = [];
-  export let onSelect: (item: string, qty: number) => void;
-  let search = '';
+  import { debounce } from "$lib/utils/debounce";
+  import { DEFAULT_ICON, onImgErrorOnce } from "$lib/icons";
+
+  /* =========================
+   * Palettes (tier -> fond)
+   * ========================= */
+  const TIER_BG: Record<number, string> = {
+    0: "#413a64",
+    1: "#636a74",
+    2: "#875f45",
+    3: "#5c6f4d",
+    4: "#49619c",
+    5: "#814f87",
+    6: "#983a44",
+    7: "#947014",
+    8: "#538484",
+    9: "#464953",
+    10: "#97afbe",
+  };
+
+  /* =======================================
+   * Rareté -> dégradé de bordure (2 couleurs)
+   * 0 basic, 1 common, 2 uncommon, 3 rare,
+   * 4 epic, 5 legendary, 6 mythic (placeholder)
+   * ======================================= */
+  const RARITY_BORDER: [string, string][] = [
+    ["#636263", "#636163"],
+    ["#735f43", "#836e4f"],
+    ["#6e4c43", "#6e4c43"],
+    ["#353c52", "#4b5975"],
+    ["#3d2929", "#775626"],
+    ["#093552", "#1299bd"],
+    ["#7e4de7", "#7e4de7"],
+  ];
+  const DEFAULT_BORDER: [string, string] = RARITY_BORDER[0];
+
+  /** Fallback rareté si pas fournie par le JSON. */
+  function inferRarity(item: {
+    tag?: string | number;
+    rarity?: unknown;
+  }): number {
+    if (typeof item.rarity === "number" && item.rarity >= 0) return item.rarity;
+    const tag = (item.tag ?? "").toString().toLowerCase();
+    if (tag.includes("legend")) return 5;
+    if (tag.includes("epic")) return 4;
+    if (tag.includes("rare")) return 3;
+    if (tag.includes("uncommon")) return 2;
+    if (tag.includes("common")) return 1;
+    return 0;
+  }
+
+  // Limite d’items par catégorie quand "All" est actif
+  const MAX_PER_CAT = 21;
+
+  // ➜ Utilise un record réactif (et pas un Set)
+  let expanded: Record<string, boolean> = {};
+  const isExpanded = (name: string) => !!expanded[name];
+  function toggleCat(name: string) {
+    expanded = { ...expanded, [name]: !expanded[name] }; // nouvelle réf → réactif
+  }
+
+  // (optionnel) une clé dérivée pour forcer le re-render de la section
+  $: expandedKey = Object.keys(expanded)
+    .filter((k) => expanded[k])
+    .sort()
+    .join("|");
+
+  function getRarityIndex(item: {
+    rarity?: unknown;
+    tag?: string | number;
+  }): number {
+    const v = (item as any)?.rarity;
+    // convertit "2" -> 2, garde 2 si c'est déjà un number, sinon NaN
+    const n =
+      typeof v === "number" ? v : typeof v === "string" ? parseInt(v, 10) : NaN;
+
+    if (Number.isFinite(n) && n >= 0) return n;
+    // fallback: déduction depuis le tag si pas de rareté numérique
+    return inferRarity(item);
+  }
+
+  export let groupedCategories: {
+    name: string;
+    items: {
+      key: string;
+      name: string;
+      icon?: string;
+      tier?: string | number;
+      tag?: string | number;
+      rarity?: number;
+    }[];
+  }[] = [];
+
+  export let onSelect: (itemKey: string, qty: number) => void;
+
+  // Recherche & filtres
+  let searchRaw = "";
+  let search = "";
+  const setSearch = (v: string) => (search = v);
+
   let selectedCategory: string | null = null;
-  let selectedTier: string = '';
+  let selectedTier: number | null = null;
+  let compact = false;
+
+  const getTierNumber = (t: unknown): number | null => {
+    if (t == null) return null;
+    if (typeof t === "number") return t;
+    const m = String(t).match(/\d+/);
+    return m ? parseInt(m[0], 10) : null;
+  };
+
+  const matchesTier = (item: { tier?: string | number }) =>
+    selectedTier == null || getTierNumber(item.tier) === selectedTier;
+
+  const isDisabled = (item: { tier?: string | number }) => {
+    const n = getTierNumber(item.tier);
+    return n != null && n > 10; // même logique qu'avant
+  };
+
+  function filteredItems(
+    items: (typeof groupedCategories)[number]["items"],
+    q: string,
+    selTier: number | null,
+  ) {
+    const s = (q ?? "").trim().toLowerCase();
+    return items.filter((i) => {
+      const nameMatch = !s || i.name.toLowerCase().includes(s);
+      const tierNum = getTierNumber(i.tier);
+      const tierMatch = selTier == null || tierNum === selTier;
+      return nameMatch && tierMatch;
+    });
+  }
 </script>
-<div class="sidebar-horizontal">
-  <!-- Search Bar: always visible at the top -->
-  <div class="sidebar-search-bar">
-    <input
-      type="text"
-      placeholder="Search items..."
-      bind:value={search}
-      class="search-input"
-      aria-label="Search items"
-    />
-    <select class="tier-filter" bind:value={selectedTier} aria-label="Filter by tier">
-      <option value="">All Tiers</option>
-      <option value="Tier 1">Tier 1</option>
-      <option value="Tier 2">Tier 2</option>
-      <option value="Tier 3">Tier 3</option>
-      <option value="Tier 4" disabled style="color: #888; background: #23242b;">Tier 4</option>
-      <option value="Tier 5" disabled style="color: #888; background: #23242b;">Tier 5</option>
-      <option value="Tier 6" disabled style="color: #888; background: #23242b;">Tier 6</option>
-      <option value="Tier 7" disabled style="color: #888; background: #23242b;">Tier 7</option>
-      <option value="Tier 8" disabled style="color: #888; background: #23242b;">Tier 8</option>
-      <option value="Tier 9" disabled style="color: #888; background: #23242b;">Tier 9</option>
-      <option value="Tier 10" disabled style="color: #888; background: #23242b;">Tier 10</option>
-    </select>
-  </div>
-  <!-- Category Navigation and Item Browser -->
-  <div class="category-navigation">
-    <button
-      class:selected={selectedCategory === null}
-      on:click={() => selectedCategory = null}
-    >
-      All
-    </button>
-    {#each categories as category}
-      <button
-        class:selected={selectedCategory === category.name}
-        on:click={() => selectedCategory = category.name}
+
+<div class="sidebar">
+  <!-- Barre fixe: recherche + filtres -->
+  <div class="sidebar-top card">
+    <div class="row">
+      <input
+        class="input"
+        type="text"
+        placeholder="🔍 Search items…"
+        bind:value={searchRaw}
+        on:input={(e) => setSearch((e.target as HTMLInputElement).value)}
+        aria-label="Search items"
+      />
+
+      <select
+        class="input tier-select"
+        aria-label="Filter by tier"
+        on:change={(e) => {
+          const v = (e.target as HTMLSelectElement).value;
+          selectedTier = v === "" ? null : parseInt(v, 10);
+        }}
       >
-        {category.name}
-      </button>
-    {/each}
+        <option value="">All Tiers</option>
+        {#each Array.from({ length: 10 }, (_, i) => i + 1) as t}
+          <option value={t}>Tier {t}</option>
+        {/each}
+      </select>
+    </div>
+
+    <div class="row between">
+      <div class="cats" role="tablist" aria-label="Categories">
+        <button
+          class="chip {selectedCategory === null ? 'active' : ''}"
+          on:click={() => (selectedCategory = null)}
+          aria-pressed={selectedCategory === null}
+        >
+          All
+        </button>
+        {#each groupedCategories as c}
+          <button
+            class="chip {selectedCategory === c.name ? 'active' : ''}"
+            on:click={() => (selectedCategory = c.name)}
+            aria-pressed={selectedCategory === c.name}
+          >
+            {c.name}
+          </button>
+        {/each}
+      </div>
+
+      <label class="toggle">
+        <input type="checkbox" bind:checked={compact} />
+        <span>Compact view</span>
+      </label>
+    </div>
   </div>
-  <div class="item-browser-horizontal">
-    <div class="items-container-horizontal">
-      {#each categories.filter(c => !selectedCategory || c.name === selectedCategory) as category}
-        {#if category.items.filter(item => item.name.toLowerCase().includes(search.toLowerCase()) && (!selectedTier || item.tier === selectedTier)).length > 0}
-          <div class="category-header-horizontal">
-            <div class="category-title">{category.name}</div>
-            <div class="item-count">{category.items.length} items</div>
-          </div>
-          <div class="item-grid-horizontal">
-            {#each category.items.filter(item => item.name.toLowerCase().includes(search.toLowerCase()) && (!selectedTier || (item.tier && item.tier === selectedTier))) as item}
+
+  <!-- Liste -->
+  <div class="sidebar-list">
+    {#each groupedCategories.filter((c) => !selectedCategory || c.name === selectedCategory) as category}
+      {#if filteredItems(category.items, search, selectedTier).length > 0}
+        {#key `${selectedCategory ?? "ALL"}|${expandedKey}`}
+          <!-- si All (selectedCategory === null) on tronque; sinon on montre tout -->
+          {@const allItems = filteredItems(
+            category.items,
+            search,
+            selectedTier,
+          )}
+          {@const showingAll =
+            selectedCategory !== null || isExpanded(category.name)}
+          {@const items = showingAll
+            ? allItems
+            : allItems.slice(0, MAX_PER_CAT)}
+
+          <h3 class="cat-title">
+            <span class="cat-name">{category.name}</span>
+            <span class="badge" title="Visible items in this category">
+              {allItems.length}
+            </span>
+
+            {#if selectedCategory === null && allItems.length > MAX_PER_CAT}
+              <button
+                class="btn-showmore"
+                on:click={() => toggleCat(category.name)}
+                aria-expanded={showingAll}
+              >
+                {showingAll ? "Reduce" : `Show all (${allItems.length})`}
+              </button>
+            {/if}
+          </h3>
+
+          <div class={compact ? "grid grid-compact" : "grid"}>
+            {#each items as item}
+              {@const tierNum = getTierNumber(item.tier) ?? 0}
+              {@const bg = TIER_BG[tierNum] ?? "var(--card)"}
+              {@const rarityIdx =
+                typeof item.rarity === "number" && item.rarity >= 0
+                  ? item.rarity
+                  : inferRarity(item)}
+              {@const r = Math.max(0, Math.min(6, rarityIdx))}
+              {@const grad = RARITY_BORDER[r]}
+
               <button
                 type="button"
-                class="item-card {item.tier && parseInt(item.tier.replace('Tier ', '')) > 3 ? 'item-card-disabled' : ''}"
-                on:click={() => (!item.tier || parseInt(item.tier.replace('Tier ', '')) <= 3) ? onSelect(item.key, 1) : null}
-                disabled={!!(item.tier && parseInt((item.tier || '').replace(/[^\d]/g, '')) > 3)}
-                tabindex={item.tier && parseInt(item.tier.replace('Tier ', '')) > 3 ? -1 : 0}
+                class="item card hover-scale colored"
+                data-tip={item.name}
+                on:click={() => !isDisabled(item) && onSelect(item.key, 1)}
+                disabled={isDisabled(item)}
+                aria-label={`Select ${item.name}`}
+                on:keydown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    if (!isDisabled(item)) onSelect(item.key, 1);
+                  }
+                }}
               >
-                <div class="item-icon">
+                <div
+                  class="icon-frame"
+                  style={`--rar1:${grad[0]}; --rar2:${grad[1]}; --tier:${bg};`}
+                >
+                  <div class="icon-fill"></div>
                   <img
-                    src={item.icon || '/images/default.png'}
+                    class="icon"
+                    src={item.icon || DEFAULT_ICON}
                     alt={item.name}
-                    on:error={(e) => {
-                      const img = e.target as HTMLImageElement;
-                      img.src = '/images/default.png';
-                    }}
+                    loading="lazy"
+                    decoding="async"
+                    on:error={onImgErrorOnce}
                   />
                 </div>
-                <div class="item-name">{item.name}</div>
+
+                {#if !compact}
+                  <div class="meta">
+                    <div class="name" title={item.name}>{item.name}</div>
+                    <div class="sub">
+                      {#if getTierNumber(item.tier) != null}
+                        Tier {getTierNumber(item.tier)}
+                      {:else}
+                        &nbsp;
+                      {/if}
+                    </div>
+                  </div>
+                {/if}
               </button>
             {/each}
           </div>
-        {/if}
-      {/each}
-    </div>
+        {/key}
+      {/if}
+    {/each}
   </div>
 </div>
 
 <style>
-  .sidebar-horizontal {
-    display: flex;
-    flex-direction: row;
-    height: 100%;
-    width: 100%;
-    position: relative;
-    overflow: hidden;
+  :root {
+    --divider: #23242b;
+    --muted: #aab2c7;
+    --card: #23242a;
+    --card-border: #2b3146;
+    --text: #e0e0e0;
   }
 
-  .sidebar-search-bar {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 10;
-    background: #23242b;
-    padding: 12px 16px 8px 16px;
-    border-bottom: 1px solid #23242b;
-    height: 56px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .search-input {
-    width: 100%;
-    max-width: 340px;
-    flex: 1 1 0;
-    padding: 0.7rem 1rem;
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
     border-radius: 8px;
-    border: 1px solid #34353d;
-    background: #18191c;
-    color: #e0e0e0;
-    font-size: 1rem;
   }
-
-  .tier-filter {
-    margin-left: 0;
-    padding: 0.5rem 1rem;
-    border-radius: 8px;
+  .input {
+    background: #1e1f25;
     border: 1px solid #34353d;
-    background: #18191c;
-    color: #e0e0e0;
+    color: var(--text);
+    border-radius: 8px;
+    padding: 0.5rem 0.7rem;
     font-size: 1rem;
     outline: none;
-    min-width: 110px;
-    flex: 0 0 auto;
+    min-height: 38px;
+  }
+  .input:focus {
+    border-color: #3182ce;
+    box-shadow: 0 0 0 2px rgba(49, 130, 206, 0.2);
   }
 
-  /* Category Navigation */
-  .category-navigation {
-    flex: 0 0 180px;
-    background: #25262e;
-    padding: 16px 0;
+  .hover-scale {
+    transition:
+      transform 0.08s ease,
+      border-color 0.18s ease,
+      background 0.18s ease;
+  }
+  .hover-scale:hover {
+    transform: translateY(-2px);
+    border-color: #3182ce;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 0.45rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #dbeafe;
+    background: #293356;
+    border: 1px solid #3b82f6;
+    border-radius: 999px;
+  }
+
+  .sidebar {
     display: flex;
     flex-direction: column;
+    gap: 0.75rem;
     height: 100%;
-    overflow-y: auto;
-    border-right: 1px solid #23242b;
-    margin-top: 56px; /* height of search bar */
   }
-
-  .category-navigation button {
-    padding: 12px 16px;
-    background: transparent;
-    border: none;
-    color: #b0b0c0;
-    text-align: left;
-    font-size: 0.95rem;
-    cursor: pointer;
-    transition: all 0.2s;
-    position: relative;
-  }
-
-  .category-navigation button:hover {
-    background: rgba(255, 255, 255, 0.05);
-    color: #e0e0f0;
-  }
-
-  .category-navigation button.selected {
-    background: rgba(49, 130, 206, 0.2);
-    color: #e0e0f0;
-    font-weight: 500;
-  }
-
-  .category-navigation button.selected::before {
-    content: '';
-    position: absolute;
-    left: 0;
+  .sidebar-top {
+    position: sticky;
     top: 0;
-    bottom: 0;
-    width: 4px;
-    background: #3182ce;
+    z-index: 2;
+    padding: 0.75rem;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    transition: none !important; /* <- stop anim */
   }
 
-  /* Item Browser */
-  .item-browser-horizontal {
-    flex: 1 1 0;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    overflow: hidden;
-  }
-  
-  .items-container-horizontal {
-    flex: 1;
-    overflow-y: auto;
-    padding: 0 16px 16px 16px;
-    height: 100%;
-    margin-top: 56px; /* height of search bar */
-    scrollbar-width: thin;
-    scrollbar-color: #23242b #18191c;
-  }
-  .items-container-horizontal::-webkit-scrollbar {
-    width: 8px;
-    background: #18191c;
-  }
-  .items-container-horizontal::-webkit-scrollbar-thumb {
-    background: #23242b;
-    border-radius: 6px;
-    border: 2px solid #18191c;
-  }
-  .items-container-horizontal::-webkit-scrollbar-thumb:hover {
-    background: #3182ce;
+  .sidebar-top:hover,
+  .sidebar-top:focus-within {
+    transform: none !important; /* <- pas d’élévation */
+    filter: none !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2); /* valeur fixe */
   }
 
-  .category-header-horizontal {
+  .row {
     display: flex;
+    gap: 0.6rem;
+    align-items: center;
+  }
+  .row.between {
     justify-content: space-between;
     align-items: center;
-    margin: 20px 0 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid #2d2e38;
+    margin-top: 0.55rem;
+  }
+  .tier-select {
+    max-width: 140px;
   }
 
-  .category-title {
-    font-size: 1.1rem;
+  /* Catégories multi-lignes */
+  .cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.5rem;
+    margin-top: 0.4rem;
+  }
+  .chip {
+    --chip-h: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--chip-h);
+    padding: 0.18rem 0.56rem;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    background: #1c2030;
+    color: #cfd6ea;
     font-weight: 600;
-    color: #e0e0f0;
+    font-size: 0.9rem;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background 0.15s ease,
+      border-color 0.15s ease,
+      color 0.15s ease;
   }
-
-  .item-count {
+  .chip:hover {
+    background: #232842;
+    border-color: #36406a;
+    color: #e5ecff;
+  }
+  .chip.active {
+    background: #293356;
+    border-color: #3b82f6;
+    color: #dbeafe;
+  }
+  .btn-showmore {
+    margin-left: auto;
+    padding: 0.2rem 0.6rem;
     font-size: 0.85rem;
-    color: #8a8a9a;
-    background: rgba(255, 255, 255, 0.05);
-    padding: 3px 8px;
-    border-radius: 12px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    background: #1c2030;
+    color: #cfd6ea;
+    cursor: pointer;
+  }
+  .btn-showmore:hover {
+    background: #232842;
+    border-color: #36406a;
+    color: #e5ecff;
   }
 
-  .item-grid-horizontal {
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    user-select: none;
+  }
+
+  /* Checkbox custom (toutes plateformes) */
+  .toggle input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #3b4a6b;
+    border-radius: 4px;
+    background: #1a1d28;
+    display: inline-block;
+    position: relative;
+    cursor: pointer;
+    transition:
+      border-color 0.15s ease,
+      background 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .toggle input[type="checkbox"]:hover {
+    border-color: #4c5f8a;
+  }
+
+  .toggle input[type="checkbox"]:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+  }
+
+  /* état coché */
+  .toggle input[type="checkbox"]:checked {
+    background: #3b82f6;
+    border-color: #3b82f6;
+  }
+
+  /* petit “check” blanc */
+  .toggle input[type="checkbox"]::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    background: #fff;
+    border-radius: 2px;
+    transform: scale(0);
+    transition: transform 0.12s ease;
+  }
+  .toggle input[type="checkbox"]:checked::after {
+    transform: scale(1);
+  }
+
+  /* Texte à droite */
+  .toggle > span {
+    line-height: 1;
+  }
+
+  .sidebar-list {
+    padding: 0.25rem 0.5rem 0.9rem;
+    overflow-y: auto;
+  }
+
+  .cat-title {
+    margin: 0.7rem 0.25rem 0.45rem;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #e9dfc4;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--divider);
+    padding-bottom: 0.25rem;
+  }
+  .cat-name {
+    letter-spacing: 0.2px;
+  }
+
+  .grid {
     display: grid;
-    grid-template-columns: repeat(6, 100px);
-    gap: 12px;
-    justify-content: start;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  .grid-compact {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.5rem;
   }
 
-  .item-card {
-    width: 100px;
-    min-width: 100px;
-    max-width: 100px;
+  .item {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    padding: 0.5rem;
+    text-align: left;
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+  }
+  .item[disabled] {
+    opacity: 0.48;
+    filter: grayscale(0.8);
+    cursor: not-allowed;
+  }
+
+  .icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    object-fit: contain;
+  }
+  .meta {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    background: #25262e;
-    border-radius: 8px;
-    padding: 12px;
-    cursor: pointer;
-    transition: all 0.2s;
-    border: 1px solid transparent;
-    box-sizing: border-box;
+    gap: 0.16rem;
+    min-width: 0;
+  }
+  .name {
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sub {
+    font-size: 0.85rem;
+    color: var(--muted);
   }
 
-  .item-card:hover {
-    transform: translateY(-3px);
-    background: #2d2e38;
-    border-color: #3182ce;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  .grid-compact .item {
+    padding: 0.35rem;
+    justify-content: center;
+  }
+  .grid-compact .icon {
+    width: 44px;
+    height: 44px;
+  }
+  .grid-compact .meta {
+    display: none;
   }
 
-  .item-icon {
-    width: 64px;
-    height: 64px;
+  /* Cadre autour de l’icône (rareté) */
+  .icon-frame {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 8px;
-  }
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    flex-shrink: 0;
 
-  .item-icon img {
-    max-width: 100%;
-    max-height: 100%;
+    border: 0px solid transparent;
+    background: linear-gradient(
+        135deg,
+        var(--rar1, #2b3146),
+        var(--rar2, #2b3146)
+      )
+      border-box;
+  }
+  /* Fond de tier derrière l’icône */
+  .icon-fill {
+    position: absolute;
+    inset: 4px;
+    border-radius: 8px;
+    background: var(--tier, var(--card));
+    z-index: 1;
+  }
+  .icon-frame .icon {
+    position: relative;
+    z-index: 2;
+    width: 88%;
+    height: 88%;
     object-fit: contain;
-    border-radius: 16px;
-    padding: 4px;
-    display: block;
+    transition: transform 0.12s ease;
+  }
+  .item:hover .icon-frame .icon {
+    transform: scale(1.05);
   }
 
-  .item-name {
-    font-size: 0.85rem;
-    text-align: center;
-    color: #e0e0e0;
-    line-height: 1.3;
+  .grid-compact .icon-frame {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+  }
+  .grid-compact .icon-fill {
+    inset: 3px;
+    border-radius: 7px;
   }
 
-  .item-card-disabled {
-    opacity: 0.45;
-    filter: grayscale(0.7);
-    pointer-events: none;
-    cursor: not-allowed;
-    background: #23242b !important;
-    border-color: #34353d !important;
-  }
-
-  /* Make sidebar wide enough for 6x100px cards + gaps + nav */
-  /*:global(.sidebar-overlay-panel) {
-    width: 866px !important;
-    min-width: 740px !important;
-    max-width: 98vw;
-  }*/
-  @media (max-width: 900px) {
-    .item-grid-horizontal {
-      grid-template-columns: repeat(3, 100px);
+  @media (max-width: 1100px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    :global(.sidebar-overlay-panel) {
-      width: 380px !important;
-      min-width: 380px !important;
+    .grid-compact {
+      grid-template-columns: repeat(4, 1fr);
     }
   }
-  @media (max-width: 600px) {
-    .item-grid-horizontal {
-      grid-template-columns: repeat(2, 100px);
+  @media (max-width: 700px) {
+    .grid {
+      grid-template-columns: 1fr;
     }
-    :global(.sidebar-overlay-panel) {
-      width: 260px !important;
-      min-width: 260px !important;
+    .grid-compact {
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 </style>
