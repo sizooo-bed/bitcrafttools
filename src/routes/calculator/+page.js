@@ -26,20 +26,62 @@ function resolveIcon(raw) {
 export async function load({ fetch }) {
   const itemsJson = await (await fetch('/items.json', { cache: 'no-store' })).json();
   const recipesJson = await (await fetch('/recipes.json', { cache: 'no-store' })).json();
+  const resourcesJson = await (await fetch('/resources.json', { cache: 'no-store' })).json();
 
   const items = Array.isArray(itemsJson) ? itemsJson : itemsJson.items ?? [];
   const recipesByItemId = recipesJson?.recipesByItemId ?? {};
+  const resourcesById = resourcesJson?.resourcesById ?? {};
 
+  // petit helper: transforme “legendary”, “Legendary” -> 5 (si tu veux un fallback)
+  const rarityFromTag = (t) => {
+    const s = String(t ?? '').toLowerCase();
+    if (s.includes('mythic')) return 6;
+    if (s.includes('legend')) return 5;
+    if (s.includes('epic')) return 4;
+    if (s.includes('rare')) return 3;
+    if (s.includes('uncommon')) return 2;
+    if (s.includes('common')) return 1;
+    return undefined;
+  };
+
+  // 1) Meta pour les items craftables
   const meta = {};
   for (const it of items) {
     const id = String(it.id);
+    const res = resourcesById[id] ?? {};
+    const rarity =
+      (typeof it.rarity === 'number' ? it.rarity : undefined) ??
+      (typeof res.rarity === 'number' ? res.rarity : undefined) ??
+      rarityFromTag(it.tag);
+    const rarityStr = it.rarityStr ?? res.rarityStr ?? undefined;
+
     meta[id] = {
       key: id,
       name: it.name ?? 'Unknown',
       category: it.mainSkill ?? it.tag ?? 'Misc',
       tier: it.tier != null ? String(it.tier) : '',
       icon: resolveIcon(it.iconAssetName),
-      building: null
+      building: null,
+      tag: it.tag ?? null,
+      rarity,
+      rarityStr
+    };
+  }
+
+  // 2) Compléter avec les ressources non-craftables (si absentes)
+  for (const [rid, r] of Object.entries(resourcesById)) {
+    const id = String(rid);
+    if (meta[id]) continue; // priorité aux craftables
+    meta[id] = {
+      key: id,
+      name: r?.name ?? `Item ${id}`,
+      category: 'Resource',
+      tier: r?.tier != null ? String(r.tier) : '',
+      icon: resolveIcon(r?.iconAssetName), // URL absolue propre
+      building: null,
+      tag: r?.tag ?? null,
+      rarity: (typeof r?.rarity === 'number' ? r.rarity : undefined),
+      rarityStr: r?.rarityStr ?? undefined
     };
   }
 
@@ -53,12 +95,15 @@ export async function load({ fetch }) {
       tier: m.tier,
       icon: m.icon,
       building: v.building ?? m.building ?? null,
+      tag: m.tag ?? null,
+      rarity: (typeof v.rarity === 'number' ? v.rarity : undefined) ?? m.rarity,
+      rarityStr: v.rarityStr ?? m.rarityStr ?? undefined,
       output_min: Number(v.output_min ?? 1),
       output_max: Number(v.output_max ?? 1),
       ingredients: Object.fromEntries(
         (v.ingredients ?? []).map((ing) => {
           const id = String(ing.itemId ?? ing.key ?? ing.id);
-          const q  = Number(ing.qty ?? ing.quantity ?? 1);
+          const q = Number(ing.qty ?? ing.quantity ?? 1);
           return [id, q];
         })
       )
@@ -77,5 +122,6 @@ export async function load({ fetch }) {
     .map(([name, items]) => ({ name, items }))
     .sort((a, b) => a.name.localeCompare(b.name));
 
-  return { recipeData, groupedCategories };
+  // 5) Expose aussi meta pour l’UI (clé → {name, icon,...})
+  return { recipeData, groupedCategories, metaMap: meta };
 }

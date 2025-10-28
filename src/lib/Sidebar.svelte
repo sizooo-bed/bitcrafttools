@@ -24,16 +24,107 @@
    * 0 basic, 1 common, 2 uncommon, 3 rare,
    * 4 epic, 5 legendary, 6 mythic (placeholder)
    * ======================================= */
-  const RARITY_BORDER: [string, string][] = [
-    ["#636263", "#636163"],
-    ["#735f43", "#836e4f"],
-    ["#6e4c43", "#6e4c43"],
-    ["#353c52", "#4b5975"],
-    ["#3d2929", "#775626"],
-    ["#093552", "#1299bd"],
-    ["#7e4de7", "#7e4de7"],
-  ];
+const RARITY_BORDER: [string, string][] = [
+  // 0 Basic (neutre)
+  ["#2b2c31", "#8d8e94"],
+  // 1 Common (brun chaud)
+  ["#3d2f20", "#c09562"],
+  // 2 Uncommon (rouge/terre, + contraste)
+  ["#3a2320", "#c27a6d"],
+  // 3 Rare (bleu froid)
+  ["#1f2333", "#6a84b5"],
+  // 4 Epic (or sombre → or clair) — inchangé
+  ["#3d2929", "#775626"],
+  // 5 Legendary (bleu profond → cyan) — inchangé
+  ["#093552", "#1299bd"],
+  // 6 Mythic (violet profond → lavande)
+  ["#3a238a", "#9a7df7"],
+];
   const DEFAULT_BORDER: [string, string] = RARITY_BORDER[0];
+
+  // English rarity labels
+  const RARITY_LABEL_EN: Record<number, string> = {
+    1: "Common",
+    2: "Uncommon",
+    3: "Rare",
+    4: "Epic",
+    5: "Legendary",
+    6: "Mythic",
+  };
+  const RARITY_STR_EN: Record<string, string> = {
+    Common: "Common",
+    Uncommon: "Uncommon",
+    Rare: "Rare",
+    Epic: "Epic",
+    Legendary: "Legendary",
+    Mythic: "Mythic",
+  };
+
+  // Parse "Tier 5" | 5 -> 5
+  function tierNumFrom(t?: string | number) {
+    if (typeof t === "number") return t;
+    const m = /tier\s*(\d+)/i.exec(String(t ?? ""));
+    return m ? parseInt(m[1], 10) : undefined;
+  }
+
+  // Map rarity number -> label (use any existing string if present)
+  function rarityLabelFrom(item: any): string | undefined {
+    // si la donnée fournit déjà un libellé texte:
+    if (
+      item?.rarityStr &&
+      typeof item.rarityStr === "string" &&
+      item.rarityStr.trim()
+    )
+      return item.rarityStr;
+
+    const r = typeof item?.rarity === "number" ? item.rarity : undefined;
+    if (r == null) return undefined;
+
+    const labels = [
+      undefined,
+      "Common",
+      "Uncommon",
+      "Rare",
+      "Epic",
+      "Legendary",
+    ];
+    return labels[r] ?? undefined;
+  }
+
+  // 2) Étiquette de tier propre
+  function tierLabel(t?: string | number) {
+    if (t == null) return "";
+    if (typeof t === "number") return `Tier ${t}`;
+    const m = /\d+/.exec(t);
+    return m ? `Tier ${m[0]}` : String(t);
+  }
+
+  function tierShort(t?: string | number) {
+    if (t == null) return "";
+    const s = String(t);
+    const m = /tier\s*(\d+)/i.exec(s);
+    return m ? `T${m[1]}` : s;
+  }
+
+  // 3) Texte sous le nom (Tier + rareté FR)
+  function metaText(it: {
+    tier?: string | number;
+    rarity?: number;
+    rarityStr?: string;
+    tag?: string | number;
+  }) {
+    const tierTxt = tierLabel(it.tier);
+
+    let rarTxt = "";
+    if (typeof it.rarity === "number" && it.rarity > 0) {
+      rarTxt = RARITY_LABEL_EN[it.rarity] ?? "";
+    } else if (it.rarityStr) {
+      rarTxt = RARITY_STR_EN[it.rarityStr] ?? it.rarityStr;
+    }
+
+    const pieces = [tierTxt, rarTxt].filter(Boolean);
+    return pieces.join(" – "); // ex: "Tier 8 – Commun"
+  }
 
   /** Fallback rareté si pas fournie par le JSON. */
   function inferRarity(item: {
@@ -94,6 +185,12 @@
 
   export let onSelect: (itemKey: string, qty: number) => void;
 
+  // Parent can tell us if a key is selectable (e.g. has at least one valid recipe)
+  export let shouldShowItem: (key: string) => boolean = () => true;
+
+  // Optional extra deny-list: keys that must be hidden
+  export let hiddenKeys: Set<string> = new Set();
+
   // Recherche & filtres
   let searchRaw = "";
   let search = "";
@@ -124,12 +221,41 @@
     selTier: number | null,
   ) {
     const s = (q ?? "").trim().toLowerCase();
+
     return items.filter((i) => {
+      // name/tier filters
       const nameMatch = !s || i.name.toLowerCase().includes(s);
       const tierNum = getTierNumber(i.tier);
       const tierMatch = selTier == null || tierNum === selTier;
-      return nameMatch && tierMatch;
+
+      // new guards
+      const notPackage = !/package\b/i.test(i.name); // hide any “Package”
+      const notHidden = !hiddenKeys.has(i.key); // explicit deny-list
+      const allowed = shouldShowItem(i.key); // parent logic (valid variants)
+
+      return nameMatch && tierMatch && notPackage && notHidden && allowed;
     });
+  }
+
+  function compareItems(
+    a: { tier?: string | number; name: string; rarity?: number },
+    b: { tier?: string | number; name: string; rarity?: number },
+  ) {
+    // Tier ASC (undefined => très grand)
+    const ta = getTierNumber(a.tier) ?? 999;
+    const tb = getTierNumber(b.tier) ?? 999;
+    if (ta !== tb) return ta - tb;
+
+    // Nom A → Z
+    const nameCmp = a.name.localeCompare(b.name, undefined, {
+      sensitivity: "base",
+    });
+    if (nameCmp !== 0) return nameCmp;
+
+    // Rareté ASC (Common→Mythic), avec fallback intelligent
+    const ra = getRarityIndex(a);
+    const rb = getRarityIndex(b);
+    return ra - rb;
   }
 </script>
 
@@ -194,6 +320,7 @@
       {#if filteredItems(category.items, search, selectedTier).length > 0}
         {#key `${selectedCategory ?? "ALL"}|${expandedKey}`}
           <!-- si All (selectedCategory === null) on tronque; sinon on montre tout -->
+
           {@const allItems = filteredItems(
             category.items,
             search,
@@ -201,9 +328,10 @@
           )}
           {@const showingAll =
             selectedCategory !== null || isExpanded(category.name)}
+          {@const sortedItems = allItems.slice().sort(compareItems)}
           {@const items = showingAll
-            ? allItems
-            : allItems.slice(0, MAX_PER_CAT)}
+            ? sortedItems
+            : sortedItems.slice(0, MAX_PER_CAT)}
 
           <h3 class="cat-title">
             <span class="cat-name">{category.name}</span>
@@ -266,11 +394,7 @@
                   <div class="meta">
                     <div class="name" title={item.name}>{item.name}</div>
                     <div class="sub">
-                      {#if getTierNumber(item.tier) != null}
-                        Tier {getTierNumber(item.tier)}
-                      {:else}
-                        &nbsp;
-                      {/if}
+                      {metaText(item) || "\u00A0"}
                     </div>
                   </div>
                 {/if}
@@ -589,7 +713,7 @@
 
     border: 0px solid transparent;
     background: linear-gradient(
-        135deg,
+        45deg,
         var(--rar1, #2b3146),
         var(--rar2, #2b3146)
       )

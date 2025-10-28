@@ -1,13 +1,5 @@
 {
   "resourcesById": {
-    "1": {
-      "id": "1",
-      "name": "Hex Coin",
-      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/HexCoin[,3,10,500].webp",
-      "tier": -1,
-      "rarity": 1,
-      "rarityStr": "Common"
-    },
     "5": {
       "id": "5",
       "name": "Damaged Ancient Gear",
@@ -24,14 +16,6 @@
       "rarity": 2,
       "rarityStr": "Uncommon"
     },
-    "7": {
-      "id": "7",
-      "name": "Damaged Ancient Spring",
-      "iconAssetName": "/icons/GeneratedIcons/Items/AncientSpring.webp",
-      "tier": -1,
-      "rarity": 3,
-      "rarityStr": "Rare"
-    },
     "9": {
       "id": "9",
       "name": "Damaged Ancient Mechanism",
@@ -47,14 +31,6 @@
       "tier": -1,
       "rarity": 5,
       "rarityStr": "Legendary"
-    },
-    "11": {
-      "id": "11",
-      "name": "Damaged Ancient Connector",
-      "iconAssetName": "/icons/GeneratedIcons/Items/AncientConnector.webp",
-      "tier": -1,
-      "rarity": 6,
-      "rarityStr": "Mythic"
     },
     "130": {
       "id": "130",
@@ -80,14 +56,6 @@
       "rarity": 1,
       "rarityStr": "Common"
     },
-    "3001": {
-      "id": "3001",
-      "name": "Ancient Journal Page #2",
-      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/AncientLorePage.webp",
-      "tier": -1,
-      "rarity": 1,
-      "rarityStr": "Common"
-    },
     "3002": {
       "id": "3002",
       "name": "Ancient Journal Page #3",
@@ -107,14 +75,6 @@
     "3004": {
       "id": "3004",
       "name": "Ancient Journal Page #5",
-      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/AncientLorePage.webp",
-      "tier": -1,
-      "rarity": 1,
-      "rarityStr": "Common"
-    },
-    "3005": {
-      "id": "3005",
-      "name": "Ancient Journal Page #6",
       "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/AncientLorePage.webp",
       "tier": -1,
       "rarity": 1,
@@ -268,6 +228,14 @@
       "id": "62001",
       "name": "Auric Ore Concentrate",
       "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/TinOreConcentrate.webp",
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
+    "63000": {
+      "id": "63000",
+      "name": "Argent Nugget",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/ShalePebbles.webp",
       "tier": -1,
       "rarity": -1,
       "rarityStr": null
@@ -552,6 +520,14 @@
       "rarity": -1,
       "rarityStr": null
     },
+    "1100006": {
+      "id": "1100006",
+      "name": "Basic Embergrain Plant",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/GrainPlant.webp",
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
     "1100007": {
       "id": "1100007",
       "name": "Basic Embergrain",
@@ -588,6 +564,14 @@
       "id": "1100015",
       "name": "Basic Wispweave Seeds",
       "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/FilamentSeed.webp",
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
+    "1100016": {
+      "id": "1100016",
+      "name": "Basic Wispweave Plant",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/FilamentPlant.webp",
       "tier": -1,
       "rarity": -1,
       "rarityStr": null
@@ -800,14 +784,6 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "1220002": {
-      "id": "1220002",
-      "name": "Rough Emerald",
-      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/TinyEmerald.webp",
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
     "1220004": {
       "id": "1220004",
       "name": "Rough Sapphire",
@@ -912,14 +888,6 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "2040002": {
-      "id": "2040002",
-      "name": "Pyrelite Ore Piece",
-      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/PyreliteOre.webp",
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
     "2040003": {
       "id": "2040003",
       "name": "Pyrelite Ore Concentrate",
@@ -964,14 +932,6 @@
       "id": "2080002",
       "name": "Simple Raw Meat",
       "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/RawMeat.webp",
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
-    "2080018": {
-      "id": "2080018",
-      "name": "Simple Tannin",
-      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Tannin.webp",
       "tier": -1,
       "rarity": -1,
       "rarityStr": null
@@ -1800,6 +1760,14 @@
       "rarity": -1,
       "rarityStr": null
     },
+    "3220002": {
+      "id": "3220002",
+      "name": "Sturdy Emerald",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/TinyEmerald.webp",
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
     "3220004": {
       "id": "3220004",
       "name": "Sturdy Sapphire",
@@ -1940,14 +1908,6 @@
       "id": "4080002",
       "name": "Fine Raw Meat",
       "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/RawMeat.webp",
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
-    "4080018": {
-      "id": "4080018",
-      "name": "Fine Tannin",
-      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Tannin.webp",
       "tier": -1,
       "rarity": -1,
       "rarityStr": null
@@ -2256,6 +2216,14 @@
       "rarity": -1,
       "rarityStr": null
     },
+    "4220003": {
+      "id": "4220003",
+      "name": "Fine Diamond",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/TinyDiamond.webp",
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
     "4220004": {
       "id": "4220004",
       "name": "Fine Sapphire",
@@ -2368,6 +2336,14 @@
       "rarity": -1,
       "rarityStr": null
     },
+    "5080018": {
+      "id": "5080018",
+      "name": "Exquisite Tannin",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Tannin.webp",
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
     "5090002": {
       "id": "5090002",
       "name": "Exquisite Cloth",
@@ -2412,6 +2388,14 @@
       "id": "5100008",
       "name": "Exquisite Starbulb Seeds",
       "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/VegetableSeed.webp",
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
+    "5100009": {
+      "id": "5100009",
+      "name": "Exquisite Starbulb Plant",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/VegetablePlant.webp",
       "tier": -1,
       "rarity": -1,
       "rarityStr": null
@@ -2508,14 +2492,6 @@
       "id": "5130005",
       "name": "Exquisite Flower",
       "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Flowers.webp",
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
-    "5170000": {
-      "id": "5170000",
-      "name": "Succulent Cooked Berries",
-      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/CookedBerries.webp",
       "tier": -1,
       "rarity": -1,
       "rarityStr": null
@@ -2644,6 +2620,14 @@
       "id": "5220000",
       "name": "Exquisite Ruby",
       "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/TinyRuby.webp",
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
+    "5220003": {
+      "id": "5220003",
+      "name": "Exquisite Diamond",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/TinyDiamond.webp",
       "tier": -1,
       "rarity": -1,
       "rarityStr": null
@@ -2984,14 +2968,6 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "6170000": {
-      "id": "6170000",
-      "name": "Ambrosial Cooked Berries",
-      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/CookedBerries.webp",
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
     "6170002": {
       "id": "6170002",
       "name": "Ambrosial Roasted Meat",
@@ -3116,6 +3092,14 @@
       "id": "6220000",
       "name": "Peerless Ruby",
       "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/TinyRuby.webp",
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
+    "6220002": {
+      "id": "6220002",
+      "name": "Peerless Emerald",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/TinyEmerald.webp",
       "tier": -1,
       "rarity": -1,
       "rarityStr": null
@@ -4568,14 +4552,6 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "166683102": {
-      "id": "166683102",
-      "name": "Flawless Tannin",
-      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Tannin.webp",
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
     "167752783": {
       "id": "167752783",
       "name": "Luminite Daggers",
@@ -5796,6 +5772,14 @@
       "id": "318446982",
       "name": "Umbracite Hammer",
       "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Tools/UmbraciteHammer.webp",
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
+    "319334286": {
+      "id": "319334286",
+      "name": "Beginner's Cloth Research",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/ResearchCloth.webp",
       "tier": -1,
       "rarity": -1,
       "rarityStr": null
@@ -9088,14 +9072,6 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "696592518": {
-      "id": "696592518",
-      "name": "Pristine Emerald",
-      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/TinyEmerald.webp",
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
     "697184892": {
       "id": "697184892",
       "name": "Astralite Duelist Bracers",
@@ -10128,6 +10104,14 @@
       "rarity": -1,
       "rarityStr": null
     },
+    "810845550": {
+      "id": "810845550",
+      "name": "Ornate Embergrain Plant",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/GrainPlant.webp",
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
     "811057195": {
       "id": "811057195",
       "name": "Rathium Plated Bracers",
@@ -10244,6 +10228,14 @@
       "id": "824051531",
       "name": "Aurumite Hoe",
       "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Tools/AurumiteHoe.webp",
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
+    "825594769": {
+      "id": "825594769",
+      "name": "Ornate Wispweave Plant",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/FilamentPlant.webp",
       "tier": -1,
       "rarity": -1,
       "rarityStr": null
@@ -11628,6 +11620,14 @@
       "id": "995293817",
       "name": "Magnificient Leather Leggings",
       "iconAssetName": "https://bitjita.com/GeneratedIcons/Other/Cosmetics/Legs/Legs_LeatherTrousersA.webp",
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
+    "996092646": {
+      "id": "996092646",
+      "name": "Flawless Embergrain Plant",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/GrainPlant.webp",
       "tier": -1,
       "rarity": -1,
       "rarityStr": null
@@ -13824,14 +13824,6 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "1233180020": {
-      "id": "1233180020",
-      "name": "Flawless Diamond",
-      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/TinyDiamond.webp",
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
     "1233539858": {
       "id": "1233539858",
       "name": "Flawless Woven Gloves",
@@ -15056,14 +15048,6 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "1386626714": {
-      "id": "1386626714",
-      "name": "Flawless Emerald",
-      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/TinyEmerald.webp",
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
     "1387760411": {
       "id": "1387760411",
       "name": "Sturdy Leather Shirt",
@@ -15920,14 +15904,6 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "1481097878": {
-      "id": "1481097878",
-      "name": "Exquisite Cloth Strip",
-      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/ClothStrip.webp",
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
     "1481337975": {
       "id": "1481337975",
       "name": "Celestium Plated Bracers",
@@ -16764,14 +16740,6 @@
       "id": "1567440156",
       "name": "Rathium Quill",
       "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Tools/RathiumQuill.webp",
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
-    "1568797710": {
-      "id": "1568797710",
-      "name": "Pristine Cloth Strip",
-      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/ClothStrip.webp",
       "tier": -1,
       "rarity": -1,
       "rarityStr": null
@@ -18096,6 +18064,14 @@
       "rarity": -1,
       "rarityStr": null
     },
+    "1703895269": {
+      "id": "1703895269",
+      "name": "Celestium Ore Piece",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/CelestiumOre.webp",
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
     "1704105324": {
       "id": "1704105324",
       "name": "Elenvar Pickaxe",
@@ -18624,14 +18600,6 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "1763990547": {
-      "id": "1763990547",
-      "name": "Simple Glass",
-      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Glass.webp",
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
     "1764552742": {
       "id": "1764552742",
       "name": "Umbracite Spear & Shield",
@@ -19104,14 +19072,6 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "1823166650": {
-      "id": "1823166650",
-      "name": "Magnificient Tannin",
-      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Tannin.webp",
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
     "1824304290": {
       "id": "1824304290",
       "name": "Rathium Duelist Boots",
@@ -19264,14 +19224,6 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "1836205414": {
-      "id": "1836205414",
-      "name": "Flawless Cloth Strip",
-      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/ClothStrip.webp",
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
     "1836388947": {
       "id": "1836388947",
       "name": "Astralite Plated Legguards",
@@ -19340,6 +19292,14 @@
       "id": "1845657486",
       "name": "Umbracite Axe",
       "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Tools/UmbraciteAxe.webp",
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
+    "1847163414": {
+      "id": "1847163414",
+      "name": "Astralite Ore Piece",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/AstraliteOre.webp",
       "tier": -1,
       "rarity": -1,
       "rarityStr": null
@@ -19988,6 +19948,14 @@
       "id": "1912257356",
       "name": "Flawless Ocean Fish Filet",
       "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/FishFilet.webp",
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
+    "1912956533": {
+      "id": "1912956533",
+      "name": "Ornate Emerald",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/TinyEmerald.webp",
       "tier": -1,
       "rarity": -1,
       "rarityStr": null
@@ -21120,6 +21088,14 @@
       "rarity": -1,
       "rarityStr": null
     },
+    "2030438192": {
+      "id": "2030438192",
+      "name": "Flawless Wispweave Plant",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/FilamentPlant.webp",
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
     "2031310807": {
       "id": "2031310807",
       "name": "Celestium Hoe",
@@ -21640,14 +21616,6 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "2081927522": {
-      "id": "2081927522",
-      "name": "Novice's Cloth Research",
-      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/ResearchCloth.webp",
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
     "2082692656": {
       "id": "2082692656",
       "name": "Unfired Simple Brick",
@@ -21916,14 +21884,6 @@
       "id": "2102423504",
       "name": "Celestium Scissors",
       "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Tools/CelestiumScissors.webp",
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
-    "2103783929": {
-      "id": "2103783929",
-      "name": "Sturdy Glass",
-      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Glass.webp",
       "tier": -1,
       "rarity": -1,
       "rarityStr": null
@@ -22600,17 +22560,17 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "4294969300": {
-      "id": "4294969300",
-      "name": "Item #2005",
+    "5550783454": {
+      "id": "5550783454",
+      "name": "Item #1255816159",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
       "rarityStr": null
     },
-    "5550783454": {
-      "id": "5550783454",
-      "name": "Item #1255816159",
+    "4294969300": {
+      "id": "4294969300",
+      "name": "Item #2005",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
@@ -22728,17 +22688,17 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "5032829859": {
-      "id": "5032829859",
-      "name": "Item #737862564",
+    "4295417297": {
+      "id": "4295417297",
+      "name": "Item #450002",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
       "rarityStr": null
     },
-    "4295417297": {
-      "id": "4295417297",
-      "name": "Item #450002",
+    "5032829859": {
+      "id": "5032829859",
+      "name": "Item #737862564",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
@@ -22776,14 +22736,6 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "4295427296": {
-      "id": "4295427296",
-      "name": "Item #460001",
-      "iconAssetName": null,
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
     "5299249683": {
       "id": "5299249683",
       "name": "Item #1004282388",
@@ -22795,6 +22747,14 @@
     "4736972019": {
       "id": "4736972019",
       "name": "Item #442004724",
+      "iconAssetName": null,
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
+    "4295427296": {
+      "id": "4295427296",
+      "name": "Item #460001",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
@@ -22872,6 +22832,14 @@
       "rarity": -1,
       "rarityStr": null
     },
+    "5553493532": {
+      "id": "5553493532",
+      "name": "Item #1258526237",
+      "iconAssetName": null,
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
     "5532784161": {
       "id": "5532784161",
       "name": "Item #1237816866",
@@ -22883,14 +22851,6 @@
     "5465700097": {
       "id": "5465700097",
       "name": "Item #1170732802",
-      "iconAssetName": null,
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
-    "5553493532": {
-      "id": "5553493532",
-      "name": "Item #1258526237",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
@@ -23056,14 +23016,6 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "5468795548": {
-      "id": "5468795548",
-      "name": "Item #1173828253",
-      "iconAssetName": null,
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
     "5208342507": {
       "id": "5208342507",
       "name": "Item #913375212",
@@ -23072,9 +23024,9 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "5195093387": {
-      "id": "5195093387",
-      "name": "Item #900126092",
+    "5468795548": {
+      "id": "5468795548",
+      "name": "Item #1173828253",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
@@ -23091,6 +23043,14 @@
     "4638506947": {
       "id": "4638506947",
       "name": "Item #343539652",
+      "iconAssetName": null,
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
+    "5195093387": {
+      "id": "5195093387",
+      "name": "Item #900126092",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
@@ -23168,17 +23128,17 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "6387114927": {
-      "id": "6387114927",
-      "name": "Item #2092147632",
+    "4718080133": {
+      "id": "4718080133",
+      "name": "Item #423112838",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
       "rarityStr": null
     },
-    "4718080133": {
-      "id": "4718080133",
-      "name": "Item #423112838",
+    "6387114927": {
+      "id": "6387114927",
+      "name": "Item #2092147632",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
@@ -23216,6 +23176,14 @@
       "rarity": -1,
       "rarityStr": null
     },
+    "5058641513": {
+      "id": "5058641513",
+      "name": "Item #763674218",
+      "iconAssetName": null,
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
     "4626589083": {
       "id": "4626589083",
       "name": "Item #331621788",
@@ -23227,14 +23195,6 @@
     "6038570507": {
       "id": "6038570507",
       "name": "Item #1743603212",
-      "iconAssetName": null,
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
-    "5058641513": {
-      "id": "5058641513",
-      "name": "Item #763674218",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
@@ -23320,14 +23280,6 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "4294969301": {
-      "id": "4294969301",
-      "name": "Item #2006",
-      "iconAssetName": null,
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
     "6392123872": {
       "id": "6392123872",
       "name": "Item #2097156577",
@@ -23336,9 +23288,9 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "4295627296": {
-      "id": "4295627296",
-      "name": "Item #660001",
+    "4294969301": {
+      "id": "4294969301",
+      "name": "Item #2006",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
@@ -23355,6 +23307,14 @@
     "5735906132": {
       "id": "5735906132",
       "name": "Item #1440938837",
+      "iconAssetName": null,
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
+    "4295627296": {
+      "id": "4295627296",
+      "name": "Item #660001",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
@@ -23432,17 +23392,17 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "5065614661": {
-      "id": "5065614661",
-      "name": "Item #770647366",
+    "4353724363": {
+      "id": "4353724363",
+      "name": "Item #58757068",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
       "rarityStr": null
     },
-    "4353724363": {
-      "id": "4353724363",
-      "name": "Item #58757068",
+    "5065614661": {
+      "id": "5065614661",
+      "name": "Item #770647366",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
@@ -23576,14 +23536,6 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "5444441682": {
-      "id": "5444441682",
-      "name": "Item #1149474387",
-      "iconAssetName": null,
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
     "6265836081": {
       "id": "6265836081",
       "name": "Item #1970868786",
@@ -23592,9 +23544,9 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "4725727709": {
-      "id": "4725727709",
-      "name": "Item #430760414",
+    "5444441682": {
+      "id": "5444441682",
+      "name": "Item #1149474387",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
@@ -23603,6 +23555,14 @@
     "5032754413": {
       "id": "5032754413",
       "name": "Item #737787118",
+      "iconAssetName": null,
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
+    "4725727709": {
+      "id": "4725727709",
+      "name": "Item #430760414",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
@@ -23624,17 +23584,17 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "5356440549": {
-      "id": "5356440549",
-      "name": "Item #1061473254",
+    "6234874531": {
+      "id": "6234874531",
+      "name": "Item #1939907236",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
       "rarityStr": null
     },
-    "6234874531": {
-      "id": "6234874531",
-      "name": "Item #1939907236",
+    "5356440549": {
+      "id": "5356440549",
+      "name": "Item #1061473254",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
@@ -23648,9 +23608,9 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "4853558515": {
-      "id": "4853558515",
-      "name": "Item #558591220",
+    "4470136519": {
+      "id": "4470136519",
+      "name": "Item #175169224",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
@@ -23664,9 +23624,9 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "4470136519": {
-      "id": "4470136519",
-      "name": "Item #175169224",
+    "4853558515": {
+      "id": "4853558515",
+      "name": "Item #558591220",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
@@ -23688,22 +23648,6 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "5206423960": {
-      "id": "5206423960",
-      "name": "Item #911456665",
-      "iconAssetName": null,
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
-    "5535014339": {
-      "id": "5535014339",
-      "name": "Item #1240047044",
-      "iconAssetName": null,
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
     "4390225688": {
       "id": "4390225688",
       "name": "Item #95258393",
@@ -23712,9 +23656,25 @@
       "rarity": -1,
       "rarityStr": null
     },
+    "5206423960": {
+      "id": "5206423960",
+      "name": "Item #911456665",
+      "iconAssetName": null,
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
     "5997566101": {
       "id": "5997566101",
       "name": "Item #1702598806",
+      "iconAssetName": null,
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
+    "5535014339": {
+      "id": "5535014339",
+      "name": "Item #1240047044",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
@@ -23736,6 +23696,14 @@
       "rarity": -1,
       "rarityStr": null
     },
+    "6169657317": {
+      "id": "6169657317",
+      "name": "Item #1874690022",
+      "iconAssetName": null,
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
     "4962319851": {
       "id": "4962319851",
       "name": "Item #667352556",
@@ -23744,9 +23712,9 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "6169657317": {
-      "id": "6169657317",
-      "name": "Item #1874690022",
+    "4580008312": {
+      "id": "4580008312",
+      "name": "Item #285041017",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
@@ -23768,22 +23736,6 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "4580008312": {
-      "id": "4580008312",
-      "name": "Item #285041017",
-      "iconAssetName": null,
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
-    "6255824959": {
-      "id": "6255824959",
-      "name": "Item #1960857664",
-      "iconAssetName": null,
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
     "6345151854": {
       "id": "6345151854",
       "name": "Item #2050184559",
@@ -23795,6 +23747,14 @@
     "5223241046": {
       "id": "5223241046",
       "name": "Item #928273751",
+      "iconAssetName": null,
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
+    "6255824959": {
+      "id": "6255824959",
+      "name": "Item #1960857664",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
@@ -23816,17 +23776,17 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "5936233949": {
-      "id": "5936233949",
-      "name": "Item #1641266654",
+    "4386975842": {
+      "id": "4386975842",
+      "name": "Item #92008547",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
       "rarityStr": null
     },
-    "4386975842": {
-      "id": "4386975842",
-      "name": "Item #92008547",
+    "5936233949": {
+      "id": "5936233949",
+      "name": "Item #1641266654",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
@@ -23848,14 +23808,6 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "4441583731": {
-      "id": "4441583731",
-      "name": "Item #146616436",
-      "iconAssetName": null,
-      "tier": -1,
-      "rarity": -1,
-      "rarityStr": null
-    },
     "4620030208": {
       "id": "4620030208",
       "name": "Item #325062913",
@@ -23864,9 +23816,9 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "4778126456": {
-      "id": "4778126456",
-      "name": "Item #483159161",
+    "4441583731": {
+      "id": "4441583731",
+      "name": "Item #146616436",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
@@ -23880,9 +23832,9 @@
       "rarity": -1,
       "rarityStr": null
     },
-    "5858467378": {
-      "id": "5858467378",
-      "name": "Item #1563500083",
+    "4778126456": {
+      "id": "4778126456",
+      "name": "Item #483159161",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,
@@ -23899,6 +23851,14 @@
     "6012559694": {
       "id": "6012559694",
       "name": "Item #1717592399",
+      "iconAssetName": null,
+      "tier": -1,
+      "rarity": -1,
+      "rarityStr": null
+    },
+    "5858467378": {
+      "id": "5858467378",
+      "name": "Item #1563500083",
       "iconAssetName": null,
       "tier": -1,
       "rarity": -1,

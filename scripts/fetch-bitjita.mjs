@@ -72,6 +72,50 @@ async function ensureDirs() {
   await mkdir(FP_DIR, { recursive: true });
 }
 
+async function getJSON(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(String(r.status));
+  return r.json();
+}
+
+// essaie d'abord /items/:id puis /cargo/:id et retourne un objet uniforme
+async function fetchItemOrCargoMeta(id) {
+  const sid = String(id);
+  // 1) items
+  try {
+    const j = await getJSON(`https://bitjita.com/api/items/${sid}`);
+    const d = j?.item ?? j;
+    if (d?.id != null) {
+      return {
+        kind: 'item',
+        id: String(d.id),
+        name: d.name ?? `Item #${sid}`,
+        iconAssetName: d.iconAssetName ?? null,
+        tier: typeof d.tier === 'number' ? d.tier : -1,
+        rarity: typeof d.rarity === 'number' ? d.rarity : -1,
+        rarityStr: d.rarityStr ?? null,
+      };
+    }
+  } catch {}
+  // 2) cargo
+  try {
+    const d = await getJSON(`https://bitjita.com/api/cargo/${sid}`);
+    if (d?.id != null) {
+      return {
+        kind: 'cargo',
+        id: String(d.id),
+        name: d.name ?? `Item #${sid}`,
+        iconAssetName: d.iconAssetName ?? null,
+        tier: typeof d.tier === 'number' ? d.tier : -1,
+        rarity: typeof d.rarity === 'number' ? d.rarity : -1,
+        rarityStr: d.rarityStr ?? null,
+      };
+    }
+  } catch {}
+
+  return null;
+}
+
 /* ============================
    MAPPING SKILLS
    ============================ */
@@ -304,31 +348,41 @@ async function hydratePendingResources() {
   const ids = Array.from(pendingResourceIds);
   pendingResourceIds.clear();
 
-  await runPool(ids, async (rid) => {
-    try {
-      const detail = await getItemDetailCached(rid);
-      const it = detail?.item;
-      if (!it?.id) return;
+  await runPool(
+    ids,
+    async (rid) => {
+      try {
+        const meta = await fetchItemOrCargoMeta(rid);
+        if (!meta) return;
 
-      const prev = resourcesById[rid] || {};
-      // si déjà une icône locale (/icons/...), ne pas re-fetch
-      const icon = prev.iconAssetName?.startsWith('/icons/')
-        ? prev.iconAssetName
-        : await resolveIcon(it.iconAssetName || prev.iconAssetName || '', it.id);
+        const prev = resourcesById[rid] || {};
+        // si on a déjà téléchargé localement (/icons/...), ne refais pas
+        const icon =
+          prev.iconAssetName && String(prev.iconAssetName).startsWith('/icons/')
+            ? prev.iconAssetName
+            : await resolveIcon(meta.iconAssetName || prev.iconAssetName || '', meta.id);
 
-      resourcesById[rid] = {
-        id: String(it.id),
-        name: it.name || prev.name || 'Unknown',
-        iconAssetName: icon,
-        tier: typeof it.tier === 'number' ? it.tier : (typeof prev.tier === 'number' ? prev.tier : -1),
-        rarity: typeof it.rarity === 'number' ? it.rarity : (typeof prev.rarity === 'number' ? prev.rarity : -1),
-        rarityStr: it.rarityStr ?? prev.rarityStr ?? null
-      };
-    } catch {
-      // silencieux : on gardera l'id brut si jamais
-    }
-  }, Math.min(CONCURRENCY, 8));
+        resourcesById[meta.id] = {
+          id: meta.id,
+          name: meta.name || prev.name || 'Unknown',
+          iconAssetName: icon,
+          tier: typeof meta.tier === 'number' ? meta.tier : (typeof prev.tier === 'number' ? prev.tier : -1),
+          rarity: typeof meta.rarity === 'number' ? meta.rarity : (typeof prev.rarity === 'number' ? prev.rarity : -1),
+          rarityStr: meta.rarityStr ?? prev.rarityStr ?? null,
+        };
+
+        // si la clé normalisée diffère (ex: tu avais "4295317295"), on peut nettoyer l’ancienne entrée
+        if (resourcesById[rid] && rid !== meta.id) {
+          delete resourcesById[rid];
+        }
+      } catch {
+        // silencieux : on gardera la version "lite" si on en a une
+      }
+    },
+    Math.min(CONCURRENCY, 8)
+  );
 }
+
 
 /* ============================
    MAIN

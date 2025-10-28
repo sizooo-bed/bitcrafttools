@@ -11,11 +11,21 @@
   import { onMount } from "svelte";
   import { DEFAULT_ICON, onImgErrorOnce } from "$lib/icons";
 
-  let resourcesData: { resourcesById: Record<string, any> } = { resourcesById: {} };
+  function resolveIcon(raw?: string | null) {
+    if (!raw) return DEFAULT_ICON;
+    const s = String(raw).trim();
+    if (s.startsWith("http") || s.startsWith("/")) return s;
+    const path = s.replace(/^\/+|\/+$/g, "");
+    return `https://bitjita.com/${path}.webp`;
+  }
 
-    // Indexes
+  let resourcesData: { resourcesById: Record<string, any> } = {
+    resourcesById: {},
+  };
+
+  // Indexes
   let craftableIndex = new Map<string, any>();
-  let resourceIndex  = new Map<string, any>();
+  let resourceIndex = new Map<string, any>();
 
   const LS_KEYS = {
     crafts: "bt.crafts",
@@ -24,27 +34,102 @@
     sidebar: "bt.sidebarOpen",
   };
 
-    function getMeta(
-    id: string | number,
-    fallback?: { name?: string; icon?: string }
-  ) {
-    const k = String(id);
-    const fromCraft = craftableIndex.get(k);
-    if (fromCraft) return fromCraft;
+  // Bâtiments à exclure (insensible à la casse / apostrophes)
+  const DISALLOWED_RECIPE_BUILDINGS = new Set([
+    "scrapper's workbench",
+    "scrappers workbench",
+    "scrapper workbench",
+  ]);
 
-    const fromRes = resourceIndex.get(k);
-    if (fromRes) return fromRes;
-
-    // sinon on renvoie un objet “minimal”
-    return {
-      id: k,
-      name: fallback?.name ?? `#${k}`,
-      iconAssetName: fallback?.icon ?? DEFAULT_ICON,
-      tier: -1,
-      rarity: -1,
-      rarityStr: null
-    };
+  function normBuilding(s?: string | null) {
+    return String(s ?? "")
+      .toLowerCase()
+      .replace(/’/g, "'")
+      .trim();
   }
+
+  function hasSelfIngredient(v: RecipeVariant, outKey: string) {
+    const keys = Object.keys(v?.ingredients ?? {});
+    return keys.some((k) => String(k) === String(outKey));
+  }
+
+  function isRecraftVariant(v: RecipeVariant, outKey: string) {
+    const badBuilding = DISALLOWED_RECIPE_BUILDINGS.has(
+      normBuilding(v?.building),
+    );
+    return badBuilding || hasSelfIngredient(v, outKey);
+  }
+
+  function tierFromAny(t?: string | number | null): number | undefined {
+    if (t == null) return undefined;
+    if (typeof t === "number") return t;
+    const m = /tier\s*(\d+)/i.exec(String(t));
+    return m ? parseInt(m[1], 10) : undefined;
+  }
+
+  // Une "recette d'unpack" = toutes ses entrées sont des IDs inconnus (ni craftables, ni dans resources),
+  // typiquement des cargo packages (ex: 150000) => on ne veut PAS considérer ça comme craft.
+  function isUnpackLikeVariant(v?: RecipeVariant) {
+    if (!v) return false;
+    const ing = v.ingredients ?? {};
+    const keys = Object.keys(ing);
+    if (keys.length === 0) return false;
+    // Si TOUS les ingrédients ne sont ni craftables ni connus dans resources → c'est du cargo/unpack
+    return keys.every(
+      (k) => !flatRecipeData?.[k] && !resourceIndex.has(String(k)),
+    );
+  }
+
+  // renvoie [{ v: RecipeVariant, iOrig: number }] en excluant les variantes "unpack"
+  function getDisplayVariants(key: string) {
+    const arr = flatRecipeData[key] ?? [];
+    return arr
+      .map((v, iOrig) => ({ v, iOrig }))
+      .filter(({ v }) => !isUnpackLikeVariant(v) && !isRecraftVariant(v, key));
+  }
+
+  function stripBadVariants(
+    data: Record<string, RecipeVariant | RecipeVariant[]>,
+  ) {
+    const out: Record<string, RecipeVariant[]> = {};
+    for (const [k, variants] of Object.entries(data)) {
+      const arr = Array.isArray(variants) ? variants : [variants];
+      const filtered = arr.filter(
+        (rv) => !isUnpackLikeVariant(rv) && !isRecraftVariant(rv, k),
+      );
+      out[k] = filtered.length ? filtered : []; // vide => pas de recette => feuille
+    }
+    return out;
+  }
+
+  // invalide les labels de variants quand les index changent
+  $: variantInvalidate = resourceIndex.size + craftableIndex.size;
+
+function getMeta(id: string | number, fallback?: { name?: string; icon?: string }) {
+  const k = String(id);
+  const craft = craftableIndex.get(k) || null;
+  const res   = resourceIndex.get(k)  || null;
+
+  const name = craft?.name ?? res?.name ?? fallback?.name ?? `#${k}`;
+  const iconAssetName =
+    craft?.iconAssetName ?? res?.iconAssetName ?? fallback?.icon ?? DEFAULT_ICON;
+
+  // ✅ tier: préfère resources, sinon parse la recette, sinon undefined
+  const tier =
+    (res?.tier ?? undefined) ??
+    tierFromAny(craft?.tier) ??
+    undefined;
+
+  // ✅ rarity: préfère resources puis craft; undefined si inconnu
+  const rarity =
+    (typeof res?.rarity === "number" ? res.rarity : undefined) ??
+    (typeof craft?.rarity === "number" ? craft.rarity : undefined);
+
+  const rarityStr = res?.rarityStr ?? (craft as any)?.rarityStr ?? null;
+
+  return { id: k, name, iconAssetName, tier, rarity, rarityStr };
+}
+
 
   function exportUrlToClipboard() {
     try {
@@ -107,6 +192,52 @@
     sidebarOpen = !!savedSidebarOpen;
   });
 
+  // -- récupère resources.json (non-craftables) et alimente resourceIndex --
+  onMount(async () => {
+    try {
+      const res = await fetch("/resources.json", { cache: "no-store" });
+      if (res.ok) {
+        resourcesData = await res.json(); // { resourcesById: { "11001": { name, iconAssetName, ... }, ... } }
+        // (re)construire resourceIndex
+        // -- récupère resources.json ...
+        resourceIndex = new Map(
+          Object.entries(resourcesData?.resourcesById ?? {}).map(
+            ([id, r]: any) => [
+              String(id),
+              {
+                id: String(id),
+                name: r?.name ?? `#${id}`,
+                iconAssetName: r?.iconAssetName ?? null,
+                tier: tierFromAny(r?.tier), // ✅ parse, pas -1
+                rarity: typeof r?.rarity === "number" ? r.rarity : undefined,
+                rarityStr: r?.rarityStr ?? null, // ✅ on garde
+              },
+            ],
+          ),
+        );
+      }
+    } catch (e) {
+      console.warn("resources.json introuvable ou invalide", e);
+    }
+  });
+
+  // -- construit/maj craftableIndex depuis les recettes (craftables) --
+  $: craftableIndex = new Map(
+    Object.entries(flatRecipeData ?? {}).map(([id, variants]) => {
+      const v = Array.isArray(variants) ? variants[0] : variants;
+      return [
+        String(id),
+        {
+          id: String(id),
+          name: v?.name ?? `#${id}`,
+          iconAssetName: v?.icon ?? null,
+          tier: tierFromAny(v?.tier), // ✅ parse “Tier X”
+          rarity: typeof v?.rarity === "number" ? v.rarity : undefined,
+        },
+      ];
+    }),
+  );
+
   function safeParse<T>(raw: string | null, fallback: T): T {
     try {
       return raw ? (JSON.parse(raw) as T) : fallback;
@@ -148,9 +279,19 @@
   let searchQuery = "";
   let sidebarOpen = false;
 
-  const setSearchQuery = debounce((v: string) => {
-    searchQuery = v;
-  }, 200);
+  type ShoppingMaterial = {
+    key: string;
+    name: string;
+    icon?: string | null;
+    quantity: number;
+    output_min?: number;
+    output_max?: number;
+    parentQty?: number;
+    parentOutputMin?: number;
+    parentOutputMax?: number;
+  };
+
+  let shoppingMaterials: ShoppingMaterial[] = [];
 
   // flatRecipeData is now just data.recipeData
   $: flatRecipeData = data.recipeData;
@@ -171,7 +312,7 @@
     ) {
       data[craft.key] = flatRecipeData[craft.key][craft.recipeIdx ?? 0];
     }
-    return data;
+    return stripBadVariants(data);
   }
 
   // Sidebar categories with search filter
@@ -191,49 +332,101 @@
   }
 
   function getIngredientIcon(ing: any) {
-    return iconFromKey(ing?.key);
+    const id = String(ing?.key ?? ing?.name ?? "");
+    const meta = getMeta(id, { name: ing?.name, icon: ing?.icon });
+    return resolveIcon(
+      (meta as any)?.iconAssetName ?? ing?.icon ?? DEFAULT_ICON,
+    );
   }
 
   $: filteredCategories = (() => {
-    const cats: Record<
+    // catName -> Map<itemKey, itemPreview>
+    const catsMap: Record<
       string,
-      {
-        key: string;
-        name: string;
-        icon: string;
-        tier?: string;
-        tag?: string | number;
-        rarity?: number;
-      }[]
+      Map<
+        string,
+        {
+          key: string;
+          name: string;
+          icon: string;
+          tier?: string | number; // ← autorise number OU "Tier X"
+          tag?: string | number;
+          rarity?: number; // 1..5
+          rarityStr?: string; // ← ✅ on l’ajoute ici
+        }
+      >
     > = {};
-    for (const [key, recipes] of Object.entries(flatRecipeData)) {
-      const rec = recipes[0];
-      if (!rec?.category) continue;
-      const searchMatch =
-        rec.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        key.toLowerCase().includes(searchQuery.toLowerCase());
-      if (!searchQuery || searchMatch) {
-        if (!cats[rec.category]) cats[rec.category] = [];
-        // Use Supabase image URL as fallback if icon is missing
-        cats[rec.category].push({
+
+    const q = (searchQuery || "").toLowerCase();
+
+    for (const [key] of Object.entries(flatRecipeData)) {
+      // variantes réellement affichables (déjà : pas unpack, pas recraft/self)
+      const disp = getDisplayVariants(key);
+      if (!disp.length) continue;
+
+      // on prend la 1ère variante valide pour l’aperçu
+      const rec = disp[0].v;
+      const cat = rec?.category || "Misc";
+
+      // filtre recherche
+      const match =
+        !q ||
+        rec.name.toLowerCase().includes(q) ||
+        key.toLowerCase().includes(q);
+      if (!match) continue;
+
+      // ✅ déduplication par key : une seule tuile par item
+      if (!catsMap[cat]) catsMap[cat] = new Map();
+      if (!catsMap[cat].has(key)) {
+        // 🔹 Pull proper meta (name, icon, tier, rarity, rarityStr) from indexes
+        const meta = getMeta(key, { name: rec.name, icon: rec.icon });
+
+        const name = meta?.name ?? rec.name ?? key;
+        const icon = resolveIcon(
+          (meta as any)?.iconAssetName ?? rec.icon ?? DEFAULT_ICON,
+        );
+
+        // Prefer numeric tier from meta; else fall back to the recipe's "Tier X" string
+        const tierNum =
+          typeof (meta as any)?.tier === "number"
+            ? (meta as any).tier
+            : undefined;
+        const tier = tierNum != null ? tierNum : rec.tier; // Sidebar accepts number | string
+
+        const rarity =
+          typeof (meta as any)?.rarity === "number" && (meta as any).rarity >= 0
+            ? (meta as any).rarity
+            : typeof rec.rarity === "number"
+              ? rec.rarity
+              : undefined;
+
+        const rarityStr = (meta as any)?.rarityStr ?? undefined;
+
+        catsMap[cat].set(key, {
           key,
-          name: rec.name,
-          icon: rec.icon || DEFAULT_ICON,
-          tier: rec.tier,
+          name,
+          icon,
+          tier, // number if we have it; else your "Tier X" string
           tag: rec.tag,
-          rarity: rec.rarity,
+          rarity, // number 1..5 (or undefined)
+          rarityStr, // lets Sidebar print "Common", etc.
         });
       }
     }
-    // Sort items in each category by tier (asc) then name (A-Z)
-    return Object.entries(cats).map(([name, items]) => ({
-      name,
-      items: items.slice().sort((a, b) => {
-        const tierDiff = tierOrder(a.tier) - tierOrder(b.tier);
-        if (tierDiff !== 0) return tierDiff;
+
+    // Transformer en tableau + tri (Tier asc puis Nom A→Z)
+    return Object.entries(catsMap).map(([name, m]) => {
+      const items = Array.from(m.values());
+      items.sort((a, b) => {
+        const ta = tierFromAny(a.tier) ?? 99;
+        const tb = tierFromAny(b.tier) ?? 99;
+        const td = ta - tb;
+        if (td) return td;
         return a.name.localeCompare(b.name, undefined, { sensitivity: "base" });
-      }),
-    }));
+      });
+
+      return { name, items };
+    });
   })();
 
   // --- Track selected variants for each step (by step key) ---
@@ -267,7 +460,7 @@
     ) {
       data[craft.key] = flatRecipeData[craft.key][craft.recipeIdx ?? 0];
     }
-    return data;
+    return stripBadVariants(data);
   }
 
   // Build recipe trees for each craft, using per-step variants
@@ -281,6 +474,22 @@
       ),
     );
   })();
+
+  // -- Matériaux enrichis (nom + icône via getMeta) pour la Shopping List --
+  $: {
+    // on force la dépendance réactive sur ces deux index
+    resourceIndex;
+    craftableIndex;
+
+    shoppingMaterials = getMergedBaseMaterials(recipeTrees).map((m) => {
+      const meta = getMeta(m.key, { name: m.name, icon: m.icon });
+      return {
+        ...m,
+        name: meta?.name ?? m.name ?? m.key,
+        icon: resolveIcon((meta as any)?.iconAssetName ?? m.icon),
+      };
+    });
+  }
 
   // Combine materials for all crafts
   function combineMaterials(
@@ -305,21 +514,30 @@
 
   // Handle selecting a recipe from the sidebar
   function handleSelect(itemKey: string, qty: number) {
+    const display = getDisplayVariants(itemKey); // ⟵ variantes valides
+    if (display.length === 0) return; // sécurité (ne devrait pas arriver)
+
     const recipes = flatRecipeData[itemKey];
-    const recipe = Array.isArray(recipes) ? recipes[0] : recipes;
+    const firstValidIdx = display[0].iOrig; // index d’origine de la 1re variante valide
+    const recipe = Array.isArray(recipes) ? recipes[firstValidIdx] : recipes;
+
     const minQty =
       recipe?.output_min && recipe.output_min > 1 ? recipe.output_min : 1;
     const idx = crafts.findIndex((c) => c.key === itemKey);
-    const hasVariants = Array.isArray(recipes) && recipes.length > 1;
+    const hasVariants = display.length > 1;
+
     if (idx !== -1) {
       crafts[idx].qty = minQty;
-      if (hasVariants && crafts[idx].recipeIdx === undefined)
-        crafts[idx].recipeIdx = 0;
+      crafts[idx].recipeIdx = firstValidIdx; // ⟵ forcer sur une variante valide
       crafts = [...crafts];
     } else {
       crafts = [
         ...crafts,
-        { key: itemKey, qty: minQty, recipeIdx: hasVariants ? 0 : undefined },
+        {
+          key: itemKey,
+          qty: minQty,
+          recipeIdx: hasVariants ? firstValidIdx : firstValidIdx,
+        },
       ];
     }
     activePanel = "crafting";
@@ -335,10 +553,15 @@
   }
 
   function formatIngredients(ingredients: Record<string, number>): string {
+    // forcer la réactivité si les index changent (re-render des labels)
+    variantInvalidate; // ← défini plus bas
+
     return Object.entries(ingredients)
-      .map(
-        ([key, value]) => `${value} ${flatRecipeData[key]?.[0]?.name || key}`,
-      )
+      .map(([key, qty]) => {
+        const meta = getMeta(key);
+        const name = meta?.name ?? flatRecipeData[key]?.[0]?.name ?? `#${key}`;
+        return `${qty} ${name}`;
+      })
       .join(" + ");
   }
 
@@ -367,8 +590,8 @@
     const mats: Record<
       string,
       {
-        key: string;
-        name: string;
+        key: string; // ← sera l’ID si dispo
+        name: string; // libellé humain (provisoire)
         icon?: string;
         quantity: number;
         output_min?: number;
@@ -378,40 +601,45 @@
         parentOutputMax?: number;
       }
     > = {};
+
     function walk(
       n: any,
       parentQty?: number,
       parentOutputMin?: number,
       parentOutputMax?: number,
     ) {
+      const k = String(n.key ?? n.name); // ← priorise l’ID si présent
+      const displayName = String(n.name ?? k);
+
       if (!n.children || n.children.length === 0) {
-        if (!mats[n.name])
-          mats[n.name] = {
-            key: n.name,
-            name: n.name,
+        if (!mats[k]) {
+          mats[k] = {
+            key: k,
+            name: displayName,
             icon: n.icon,
             quantity: 0,
             output_min: n.output_min,
             output_max: n.output_max,
           };
-        // For base mats, store parent recipe info for range calculation
+        }
         if (
           parentQty &&
           parentOutputMin &&
           parentOutputMax &&
           parentOutputMin !== parentOutputMax
         ) {
-          mats[n.name].parentQty = parentQty;
-          mats[n.name].parentOutputMin = parentOutputMin;
-          mats[n.name].parentOutputMax = parentOutputMax;
+          mats[k].parentQty = parentQty;
+          mats[k].parentOutputMin = parentOutputMin;
+          mats[k].parentOutputMax = parentOutputMax;
         }
-        mats[n.name].quantity += n.rounded;
+        mats[k].quantity += n.rounded;
       } else {
         for (const child of n.children) {
           walk(child, n.quantity, n.output_min, n.output_max);
         }
       }
     }
+
     for (const tree of recipeTrees) {
       if (tree) walk(tree);
     }
@@ -825,7 +1053,7 @@
                     />
                   {/if}
 
-                  {#if Array.isArray(flatRecipeData[craft.key]) && (flatRecipeData[craft.key]?.length ?? 0) > 1}
+                  {#if getDisplayVariants(craft.key).length > 1}
                     <select
                       id="variant-select-{idx}"
                       class="input recipe-card-variant-select"
@@ -837,9 +1065,9 @@
                         )}
                       aria-label="Select recipe variant"
                     >
-                      {#each flatRecipeData[craft.key] as recipe, ridx}
-                        <option value={ridx}
-                          >{formatIngredients(recipe.ingredients)}</option
+                      {#each getDisplayVariants(craft.key) as { v, iOrig }}
+                        <option value={iOrig}
+                          >{formatIngredients(v.ingredients)}</option
                         >
                       {/each}
                     </select>
@@ -891,7 +1119,7 @@
             </div>
 
             <!-- Merged Shopping List -->
-            <ShoppingList materials={getMergedBaseMaterials(recipeTrees)} />
+            <ShoppingList materials={shoppingMaterials} />
 
             <!-- Merged Step-by-Step Checklist -->
             <div class="steps-panel card">
@@ -989,7 +1217,7 @@
                                 >
                               {/if}
 
-                              {#if hasStepVariants(step.recipeKey)}
+                              {#if getDisplayVariants(step.recipeKey).length > 1}
                                 <select
                                   class="recipe-card-variant-select"
                                   bind:value={stepVariants[step.recipeKey]}
@@ -1000,10 +1228,10 @@
                                     )}
                                   aria-label="Select recipe variant for step"
                                 >
-                                  {#each flatRecipeData[step.recipeKey] as recipe, ridx}
-                                    <option value={ridx}
+                                  {#each getDisplayVariants(step.recipeKey) as { v, iOrig }}
+                                    <option value={iOrig}
                                       >{formatIngredients(
-                                        recipe.ingredients,
+                                        v.ingredients,
                                       )}</option
                                     >
                                   {/each}
@@ -1013,41 +1241,43 @@
 
                             <div class="step-ingredients">
                               {#each step.ingredients as ing}
-                                <span
-                                  class="ingredient"
-                                  data-tip={`${flatRecipeData[ing.key]?.[0]?.name || ing.name} · x${ing.quantity}`}
-                                >
-                                  <img
-                                    class="ingredient-icon"
-                                    src={getIngredientIcon(ing)}
-                                    alt={flatRecipeData[ing.key]?.[0]?.name ||
-                                      ing.name}
-                                    width="32"
-                                    height="32"
-                                    loading="lazy"
-                                    decoding="async"
-                                    on:error={onImgErrorOnce}
-                                  />
-
+                                {#key ing.key}
                                   <span
-                                    >{flatRecipeData[ing.key]?.[0]?.name ||
-                                      ing.name}</span
+                                    class="ingredient"
+                                    data-tip={`${getMeta(ing.key, { name: ing.name }).name} · x${ing.quantity}`}
                                   >
-                                  {#if step.output_min && step.output_max && step.output_min !== step.output_max}
-                                    <span class="ingredient-qty"
-                                      >{getIngredientRange(
-                                        step.quantity,
-                                        step.output_min,
-                                        step.output_max,
-                                        ing.quantity,
-                                      )}</span
+                                    <img
+                                      class="ingredient-icon"
+                                      src={getIngredientIcon(ing)}
+                                      alt={getMeta(ing.key, { name: ing.name })
+                                        .name}
+                                      width="32"
+                                      height="32"
+                                      loading="lazy"
+                                      decoding="async"
+                                      on:error={onImgErrorOnce}
+                                    />
+                                    <span
+                                      >{getMeta(ing.key, { name: ing.name })
+                                        .name}</span
                                     >
-                                  {:else}
-                                    <span class="ingredient-qty"
-                                      >x{ing.quantity}</span
-                                    >
-                                  {/if}
-                                </span>
+
+                                    {#if step.output_min && step.output_max && step.output_min !== step.output_max}
+                                      <span class="ingredient-qty">
+                                        {getIngredientRange(
+                                          step.quantity,
+                                          step.output_min,
+                                          step.output_max,
+                                          ing.quantity,
+                                        )}
+                                      </span>
+                                    {:else}
+                                      <span class="ingredient-qty"
+                                        >x{ing.quantity}</span
+                                      >
+                                    {/if}
+                                  </span>
+                                {/key}
                               {/each}
                             </div>
                           </li>
@@ -1072,7 +1302,11 @@
       role="presentation"
     ></div>
     <aside class="sidebar-section sidebar-overlay-panel">
-      <Sidebar groupedCategories={filteredCategories} onSelect={handleSelect} />
+      <Sidebar
+        groupedCategories={filteredCategories}
+        onSelect={handleSelect}
+        shouldShowItem={(key) => getDisplayVariants(key).length > 0}
+      />
     </aside>
     <button
       class="sidebar-close-btn"
@@ -1621,34 +1855,6 @@
     color: #fff;
   }
 
-  /* Right sidebar toggle (unchanged) */
-  /*.right-sidebar-toggle-container {
-    position: fixed;
-    top: 50%;
-    right: 0;
-    z-index: 120;
-    transform: translateY(-50%);
-  }*/
-  /*.right-sidebar-open-btn {
-    background: linear-gradient(135deg, #2c5282, #3182ce);
-    color: #fff;
-    border: none;
-    border-radius: 8px 0 0 8px;
-    font-size: 1.5rem;
-    font-weight: 700;
-    width: 36px;
-    height: 100px;
-    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.13);
-    cursor: pointer;
-    outline: none;
-    transition:
-      background 0.18s,
-      color 0.18s;
-  }*/
-  /*.right-sidebar-open-btn:hover {
-    background: #3182ce;
-  }*/
-
   /* Footer */
   .site-footer {
     width: 100%;
@@ -1702,17 +1908,6 @@
     .crafting-container {
       padding: 1rem;
     }
-    /*.right-sidebar-toggle-container {
-      top: auto;
-      bottom: 1.2rem;
-      right: 0.5rem;
-      transform: none;
-    }*/
-    /*.right-sidebar-open-btn {
-      width: 32px;
-      height: 40px;
-      font-size: 1.2rem;
-    }*/
   }
 
   .kofi-header-widget {

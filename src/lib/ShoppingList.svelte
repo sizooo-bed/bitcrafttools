@@ -1,8 +1,9 @@
 <script lang="ts">
+  // ✅ Matériaux (tu l'avais déjà)
   export let materials: Array<{
     key: string;
-    name: string;
-    icon?: string;
+    name?: string;      // ← rendre optionnel, on va le remplir via metaMap si absent
+    icon?: string | null;
     quantity: number;
     output_min?: number;
     output_max?: number;
@@ -11,14 +12,18 @@
     parentOutputMax?: number;
   }> = [];
 
-  // Visual-only checked state for each item (not persisted, not exported)
+  // ✅ NOUVEAU : dictionnaire id -> {name, icon}
+  // Il vient du parent (voir étape 2 plus bas)
+  export let metaMap: Record<string, { name?: string; icon?: string | null }> = {};
+
+  // État visuel "coché" par item (inchangé)
   let checked: Record<string, boolean> = {};
   $: materials.forEach(mat => { if (!(mat.key in checked)) checked[mat.key] = false; });
 
   let collapsed = false;
   function toggleCollapse() { collapsed = !collapsed; }
 
-  // --- Ingredient range helper (same as checklist) ---
+  // --- Ingredient range helper (inchangé) ---
   function getIngredientRange(qty: number, output_min?: number, output_max?: number) {
     if (!output_min || !output_max || output_min === output_max) return `x${qty}`;
     const minCrafts = Math.ceil(qty / output_max);
@@ -26,7 +31,19 @@
     if (minCrafts === maxCrafts) return `x${minCrafts}`;
     return `x${minCrafts}–x${maxCrafts}`;
   }
+
+  // ✅ NOUVEAU : on enrichit chaque item avec le nom + l’icône depuis metaMap
+  // puis on trie par nom pour un rendu plus propre.
+  $: rows = (materials ?? []).map((mat) => {
+    const meta = metaMap?.[mat.key] ?? {};
+    return {
+      ...mat,
+      name: meta.name ?? mat.name ?? mat.key,          // fallback: id si rien
+      icon: meta.icon ?? mat.icon ?? '/images/default.png'
+    };
+  }).sort((a, b) => String(a.name).localeCompare(String(b.name)));
 </script>
+
 
 <div class="shopping-list-panel">
   <button class="collapse-btn" on:click={toggleCollapse} aria-label="Toggle shopping list">
