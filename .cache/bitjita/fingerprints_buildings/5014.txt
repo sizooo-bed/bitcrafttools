@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"Exquisite Loom","time":2,"stamina":1.28,"lvl":[[1,15]],"tool":[[1,14,1]],"ing":[["1834653146",1],["5090008",5]]}]

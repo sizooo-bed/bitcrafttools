@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"Fine Hunting Stockpile","time":2,"stamina":1.16,"lvl":[[1,15]],"tool":[[1,14,1]],"ing":[["4010001",10]]}]

@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"Fine Tanning Tub","time":2,"stamina":1.16,"lvl":[[1,15]],"tool":[[1,14,1]],"ing":[["1067849609",1],["4090004",5]]}]

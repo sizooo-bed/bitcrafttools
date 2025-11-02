@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"Peerless Tanning Tub","time":2,"stamina":1.41,"lvl":[[1,15]],"tool":[[1,14,1]],"ing":[["1309362162",1],["6090004",5]]}]

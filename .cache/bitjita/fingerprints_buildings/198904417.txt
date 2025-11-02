@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"Magnificient Smelter","time":2,"stamina":1.75,"lvl":[[1,15]],"tool":[[1,14,1]],"ing":[["1227914325",10],["779364071",1]]}]

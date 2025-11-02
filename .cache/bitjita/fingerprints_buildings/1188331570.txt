@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"Ornate Mining Station","time":2,"stamina":1.52,"lvl":[[1,15]],"tool":[[1,14,1]],"ing":[["1344950671",1],["625147590",5]]}]

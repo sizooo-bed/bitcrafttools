@@ -1,0 +1,3163 @@
+{
+  "cargos": [
+    {
+      "id": "60000",
+      "name": "Argent Ore Chunk",
+      "tier": -1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Chunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/PyreliteOreChunk.webp"
+    },
+    {
+      "id": "203",
+      "name": "Advanced Skiff Material Pack",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Brico Goods",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/TravelerPacks/BricoPack.webp"
+    },
+    {
+      "id": "159122533",
+      "name": "Alpha Jakyl",
+      "tier": -1,
+      "rarity": 3,
+      "rarityStr": "Rare",
+      "tag": "Monster",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Animals/GrassBird.webp"
+    },
+    {
+      "id": "6005",
+      "name": "Abyssal Swordfish",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Ocean Fish",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/LargeFish.webp"
+    },
+    {
+      "id": "1811266661",
+      "name": "Astralite Frames",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Frame",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/MetalFrame.webp"
+    },
+    {
+      "id": "1052901724",
+      "name": "Astralite Ore Chunk",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Ore Chunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/AstraliteOreChunk.webp"
+    },
+    {
+      "id": "9",
+      "name": "Ardea",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Animal",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Animals/SwampBird.webp"
+    },
+    {
+      "id": "60001",
+      "name": "Auric Ore Chunk",
+      "tier": -1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Chunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/PyreliteOreChunk.webp"
+    },
+    {
+      "id": "344393688",
+      "name": "Astralite Ore Package",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/OrePackage.webp"
+    },
+    {
+      "id": "68464789",
+      "name": "Advanced Stone Carving Package",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/StoneCarving.webp"
+    },
+    {
+      "id": "1678244395",
+      "name": "Astralite Ingot Package",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/AstraliteIngotPackage.webp"
+    },
+    {
+      "id": "1219367849",
+      "name": "Aurumite Frames",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Frame",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/MetalFrame.webp"
+    },
+    {
+      "id": "1768052462",
+      "name": "Banking Kit",
+      "tier": -1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Banking Kit",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Other/Buildings/Crafting/Bank.webp"
+    },
+    {
+      "id": "1130442333",
+      "name": "Aurumite Ingot Package",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/AurumiteIngotPackage.webp"
+    },
+    {
+      "id": "501736939",
+      "name": "Bottomless Sack of Hex Coins",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Hex Coin Sack",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Supplies/SupplyPack.webp"
+    },
+    {
+      "id": "1954280449",
+      "name": "Aurumite Ore Chunk",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Ore Chunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/AurumiteOreChunk.webp"
+    },
+    {
+      "id": "6004",
+      "name": "Azure Shark",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Ocean Fish",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/LargeFish.webp"
+    },
+    {
+      "id": "403553193",
+      "name": "Aurumite Ore Package",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/OrePackage.webp"
+    },
+    {
+      "id": "1654222357",
+      "name": "Celestium Frames",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Frame",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/MetalFrame.webp"
+    },
+    {
+      "id": "431084511",
+      "name": "Basic Clay Lump Package",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClayPackage.webp"
+    },
+    {
+      "id": "10006",
+      "name": "Cheater's Boat",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Boat",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/TinOreChunk.webp"
+    },
+    {
+      "id": "1566064503",
+      "name": "Beginner's Stone Carving Package",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/StoneCarving.webp"
+    },
+    {
+      "id": "76399881",
+      "name": "Celestium Ore Chunk",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Ore Chunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/CelestiumOreChunk.webp"
+    },
+    {
+      "id": "1734989829",
+      "name": "Celestium Ingot Package",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/CelestiumIngotPackage.webp"
+    },
+    {
+      "id": "1196702534",
+      "name": "Desert Terrorbird",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Animal",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Other/Animals/Terrorbird.webp"
+    },
+    {
+      "id": "1439515072",
+      "name": "Celestium Ore Package",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/OrePackage.webp"
+    },
+    {
+      "id": "1084839114",
+      "name": "Comprehensive Stone Carving Package",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/StoneCarving.webp"
+    },
+    {
+      "id": "10",
+      "name": "Dromai",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Animal",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Animals/DesertBird.webp"
+    },
+    {
+      "id": "7",
+      "name": "Elder Scrofa",
+      "tier": 8,
+      "rarity": 2,
+      "rarityStr": "Uncommon",
+      "tag": "Animal",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Animals/BoarElder.webp"
+    },
+    {
+      "id": "341301575",
+      "name": "Elenvar Frames",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Frame",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/MetalFrame.webp"
+    },
+    {
+      "id": "3003",
+      "name": "Elenvar Ore Chunk",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Ore Chunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/ElenvarOreChunk.webp"
+    },
+    {
+      "id": "450006",
+      "name": "Elenvar Ingot Package",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ElenvarIngotPackage.webp"
+    },
+    {
+      "id": "15195543",
+      "name": "Emarium Frames",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Frame",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/MetalFrame.webp"
+    },
+    {
+      "id": "204",
+      "name": "Expert's Skiff Material Pack",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Brico Goods",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/TravelerPacks/BricoPack.webp"
+    },
+    {
+      "id": "489293055",
+      "name": "Elenvar Ore Package",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/OrePackage.webp"
+    },
+    {
+      "id": "3002",
+      "name": "Emarium Ore Chunk",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Ore Chunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/EmariumOreChunk.webp"
+    },
+    {
+      "id": "350006",
+      "name": "Emarium Ingot Package",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/EmariumIngotPackage.webp"
+    },
+    {
+      "id": "916376302",
+      "name": "Emarium Ore Package",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/OrePackage.webp"
+    },
+    {
+      "id": "1849328525",
+      "name": "Essential Stone Carving Package",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/StoneCarving.webp"
+    },
+    {
+      "id": "1050000",
+      "name": "Exquisite Clothing Materials Pack",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Traveler Goods",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/TravelerPacks/TwinsPack.webp"
+    },
+    {
+      "id": "2404",
+      "name": "Exquisite Brick Slab",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Brick Slab",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/StoneBlock.webp"
+    },
+    {
+      "id": "1650891842",
+      "name": "Exquisite Brick Package",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/BrickPackage.webp"
+    },
+    {
+      "id": "1050001",
+      "name": "Exquisite Construction Materials Pack",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Traveler Goods",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/TravelerPacks/BricoPack.webp"
+    },
+    {
+      "id": "7004",
+      "name": "Exquisite Cloth Tarp",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Tarp",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Tarp.webp"
+    },
+    {
+      "id": "1011022372",
+      "name": "Exquisite Clay Lump Package",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClayPackage.webp"
+    },
+    {
+      "id": "550002",
+      "name": "Exquisite Cloth Package",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClothPackage.webp"
+    },
+    {
+      "id": "338529773",
+      "name": "Exquisite Experimental Compounds",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Supplies",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Supplies/SupplyPack.webp"
+    },
+    {
+      "id": "4004",
+      "name": "Exquisite Geode",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Geode",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Geode.webp"
+    },
+    {
+      "id": "741862367",
+      "name": "Exquisite Leather Sheeting",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Sheeting",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/LeatherSheeting.webp"
+    },
+    {
+      "id": "1632765422",
+      "name": "Exquisite Plant Roots",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Roots",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/PlantRoots.webp"
+    },
+    {
+      "id": "466977987",
+      "name": "Exquisite Fiber Package",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/FiberPackage.webp"
+    },
+    {
+      "id": "550005",
+      "name": "Exquisite Leather Package",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LeatherPackage.webp"
+    },
+    {
+      "id": "2005",
+      "name": "Exquisite Stone Chunk",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Chunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/StoneChunk.webp"
+    },
+    {
+      "id": "1255816159",
+      "name": "Exquisite Pebbles Package",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/PebblesPackage.webp"
+    },
+    {
+      "id": "1004",
+      "name": "Exquisite Trunk",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Trunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Trunk.webp"
+    },
+    {
+      "id": "550004",
+      "name": "Exquisite Rock Package",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/RockPackage.webp"
+    },
+    {
+      "id": "983297878",
+      "name": "Fair Sack of Hex Coins",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Hex Coin Sack",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Supplies/SupplyPack.webp"
+    },
+    {
+      "id": "70002",
+      "name": "Faint Energy",
+      "tier": -1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Energy",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/HexiteCrystal.webp"
+    },
+    {
+      "id": "1204",
+      "name": "Exquisite Timber",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Timber",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Timber.webp"
+    },
+    {
+      "id": "550000",
+      "name": "Exquisite Wood Log Package",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LogPackage.webp"
+    },
+    {
+      "id": "3",
+      "name": "Female Cervus",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Animal",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Animals/DeerFemale.webp"
+    },
+    {
+      "id": "560001",
+      "name": "Exquisite Wood Plank Package",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/UntreatedPlankPackage.webp"
+    },
+    {
+      "id": "5",
+      "name": "Female Scrofa",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Animal",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Animals/BoarFemale.webp"
+    },
+    {
+      "id": "970827760",
+      "name": "Ferralith Frames",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Frame",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/MetalFrame.webp"
+    },
+    {
+      "id": "2403",
+      "name": "Fine Brick Slab",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Brick Slab",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/StoneBlock.webp"
+    },
+    {
+      "id": "3000",
+      "name": "Ferralith Ore Chunk",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Ore Chunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/FerralithOreChunk.webp"
+    },
+    {
+      "id": "150006",
+      "name": "Ferralith Ingot Package",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/FerralithIngotPackage.webp"
+    },
+    {
+      "id": "1040000",
+      "name": "Fine Clothing Materials Pack",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Traveler Goods",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/TravelerPacks/TwinsPack.webp"
+    },
+    {
+      "id": "1040001",
+      "name": "Fine Construction Materials Pack",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Traveler Goods",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/TravelerPacks/BricoPack.webp"
+    },
+    {
+      "id": "734768563",
+      "name": "Fine Brick Package",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/BrickPackage.webp"
+    },
+    {
+      "id": "582838398",
+      "name": "Ferralith Ore Package",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/OrePackage.webp"
+    },
+    {
+      "id": "7003",
+      "name": "Fine Cloth Tarp",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Tarp",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Tarp.webp"
+    },
+    {
+      "id": "737862564",
+      "name": "Fine Clay Lump Package",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClayPackage.webp"
+    },
+    {
+      "id": "450002",
+      "name": "Fine Cloth Package",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClothPackage.webp"
+    },
+    {
+      "id": "1026230335",
+      "name": "Fine Experimental Compounds",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Supplies",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Supplies/SupplyPack.webp"
+    },
+    {
+      "id": "4003",
+      "name": "Fine Geode",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Geode",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Geode.webp"
+    },
+    {
+      "id": "1784593653",
+      "name": "Fine Leather Sheeting",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Sheeting",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/LeatherSheeting.webp"
+    },
+    {
+      "id": "442004724",
+      "name": "Fine Plant Roots",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Roots",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/PlantRoots.webp"
+    },
+    {
+      "id": "1004282388",
+      "name": "Fine Fiber Package",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/FiberPackage.webp"
+    },
+    {
+      "id": "450005",
+      "name": "Fine Leather Package",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LeatherPackage.webp"
+    },
+    {
+      "id": "1616317602",
+      "name": "Fine Pebbles Package",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/PebblesPackage.webp"
+    },
+    {
+      "id": "2004",
+      "name": "Fine Stone Chunk",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Chunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/StoneChunk.webp"
+    },
+    {
+      "id": "10005",
+      "name": "Fisher's Boat",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Boat",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/FishersBoat.webp"
+    },
+    {
+      "id": "450004",
+      "name": "Fine Rock Package",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/RockPackage.webp"
+    },
+    {
+      "id": "206",
+      "name": "Fisher's Boat Material Pack",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Brico Goods",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/TravelerPacks/BricoPack.webp"
+    },
+    {
+      "id": "1003",
+      "name": "Fine Trunk",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Trunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Trunk.webp"
+    },
+    {
+      "id": "1203",
+      "name": "Fine Timber",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Timber",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Timber.webp"
+    },
+    {
+      "id": "450000",
+      "name": "Fine Wood Log Package",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LogPackage.webp"
+    },
+    {
+      "id": "460001",
+      "name": "Fine Wood Plank Package",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/UntreatedPlankPackage.webp"
+    },
+    {
+      "id": "631093405",
+      "name": "Flawless Brick Slab",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Brick Slab",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/StoneBlock.webp"
+    },
+    {
+      "id": "1836028490",
+      "name": "Flawless Cloth Tarp",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Tarp",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Tarp.webp"
+    },
+    {
+      "id": "1600887285",
+      "name": "Flawless Brick Package",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/BrickPackage.webp"
+    },
+    {
+      "id": "1412406838",
+      "name": "Flawless Experimental Compounds",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Supplies",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Supplies/SupplyPack.webp"
+    },
+    {
+      "id": "257104588",
+      "name": "Flawless Clay Lump Package",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClayPackage.webp"
+    },
+    {
+      "id": "962018090",
+      "name": "Flawless Geode",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Geode",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Geode.webp"
+    },
+    {
+      "id": "474946295",
+      "name": "Flawless Cloth Package",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClothPackage.webp"
+    },
+    {
+      "id": "283606808",
+      "name": "Flawless Fiber Package",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/FiberPackage.webp"
+    },
+    {
+      "id": "1935556465",
+      "name": "Flawless Leather Sheeting",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Sheeting",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/LeatherSheeting.webp"
+    },
+    {
+      "id": "1237816866",
+      "name": "Flawless Ocean Fish",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Ocean Fish",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/LargeFish.webp"
+    },
+    {
+      "id": "275722091",
+      "name": "Flawless Leather Package",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LeatherPackage.webp"
+    },
+    {
+      "id": "587697308",
+      "name": "Flawless Plant Roots",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Roots",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/PlantRoots.webp"
+    },
+    {
+      "id": "1170732802",
+      "name": "Flawless Stone Chunk",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Chunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/StoneChunk.webp"
+    },
+    {
+      "id": "1585122058",
+      "name": "Flawless Timber",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Timber",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Timber.webp"
+    },
+    {
+      "id": "1258526237",
+      "name": "Flawless Pebbles Package",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/PebblesPackage.webp"
+    },
+    {
+      "id": "1141395882",
+      "name": "Flawless Rock Package",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/RockPackage.webp"
+    },
+    {
+      "id": "1817314019",
+      "name": "Flawless Stone Carving Package",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/StoneCarving.webp"
+    },
+    {
+      "id": "1885212129",
+      "name": "Flawless Trunk",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Trunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Trunk.webp"
+    },
+    {
+      "id": "2001",
+      "name": "Flint Chunk",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Chunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/StoneChunk.webp"
+    },
+    {
+      "id": "2000000",
+      "name": "Hexite Capsule",
+      "tier": -1,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Hexite Capsule",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/HexiteCapsule.webp"
+    },
+    {
+      "id": "202",
+      "name": "Improved Skiff Material Pack",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Brico Goods",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/TravelerPacks/BricoPack.webp"
+    },
+    {
+      "id": "1256199066",
+      "name": "Flawless Wood Log Package",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LogPackage.webp"
+    },
+    {
+      "id": "502961868",
+      "name": "Jakyl",
+      "tier": -1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Monster",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Animals/Cargo_Jakly.webp"
+    },
+    {
+      "id": "1955158156",
+      "name": "Large Sack of Hex Coins",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Hex Coin Sack",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Supplies/SupplyPack.webp"
+    },
+    {
+      "id": "858083216",
+      "name": "Flawless Wood Plank Package",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/UntreatedPlankPackage.webp"
+    },
+    {
+      "id": "2146702618",
+      "name": "Infused Experimental Compounds",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Supplies",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Supplies/SupplyPack.webp"
+    },
+    {
+      "id": "2141814235",
+      "name": "Jungle Terrorbird",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Animal",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Other/Animals/Terrorbird.webp"
+    },
+    {
+      "id": "1080157951",
+      "name": "Luminite Frames",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Frame",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/MetalFrame.webp"
+    },
+    {
+      "id": "2090735983",
+      "name": "Infused Clay Lump Package",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClayPackage.webp"
+    },
+    {
+      "id": "3004",
+      "name": "Luminite Ore Chunk",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Ore Chunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/LuminiteOreChunk.webp"
+    },
+    {
+      "id": "550006",
+      "name": "Luminite Ingot Package",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LuminiteIngotPackage.webp"
+    },
+    {
+      "id": "888273394",
+      "name": "Magnificient Brick Slab",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Brick Slab",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/StoneBlock.webp"
+    },
+    {
+      "id": "1411213733",
+      "name": "Luminite Ore Package",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/OrePackage.webp"
+    },
+    {
+      "id": "358427678",
+      "name": "Magnificient Brick Package",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/BrickPackage.webp"
+    },
+    {
+      "id": "730911160",
+      "name": "Magnificient Clay Lump Package",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClayPackage.webp"
+    },
+    {
+      "id": "392822871",
+      "name": "Magnificient Cloth Tarp",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Tarp",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Tarp.webp"
+    },
+    {
+      "id": "1090785594",
+      "name": "Magnificient Experimental Compounds",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Supplies",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Supplies/SupplyPack.webp"
+    },
+    {
+      "id": "2136010679",
+      "name": "Magnificient Cloth Package",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClothPackage.webp"
+    },
+    {
+      "id": "1706418122",
+      "name": "Magnificient Geode",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Geode",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Geode.webp"
+    },
+    {
+      "id": "2115387191",
+      "name": "Magnificient Fiber Package",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/FiberPackage.webp"
+    },
+    {
+      "id": "898540348",
+      "name": "Magnificient Leather Sheeting",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Sheeting",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/LeatherSheeting.webp"
+    },
+    {
+      "id": "390639013",
+      "name": "Magnificient Ocean Fish",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Ocean Fish",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/LargeFish.webp"
+    },
+    {
+      "id": "343539652",
+      "name": "Magnificient Plant Roots",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Roots",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/PlantRoots.webp"
+    },
+    {
+      "id": "913375212",
+      "name": "Magnificient Pebbles Package",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/PebblesPackage.webp"
+    },
+    {
+      "id": "1173828253",
+      "name": "Magnificient Stone Chunk",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Chunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/StoneChunk.webp"
+    },
+    {
+      "id": "1473504323",
+      "name": "Magnificient Timber",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Timber",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Timber.webp"
+    },
+    {
+      "id": "951128402",
+      "name": "Magnificient Rock Package",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/RockPackage.webp"
+    },
+    {
+      "id": "827937528",
+      "name": "Magnificient Trunk",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Trunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Trunk.webp"
+    },
+    {
+      "id": "682008419",
+      "name": "Magnificient Stone Carving Package",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/StoneCarving.webp"
+    },
+    {
+      "id": "549503000",
+      "name": "Market Kit",
+      "tier": -1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Market Kit",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Other/Buildings/Barter/BarterStallT1.webp"
+    },
+    {
+      "id": "205",
+      "name": "Masterful Skiff Material Pack",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Brico Goods",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/TravelerPacks/BricoPack.webp"
+    },
+    {
+      "id": "4",
+      "name": "Male Cervus",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Animal",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Animals/DeerMale.webp"
+    },
+    {
+      "id": "589088166",
+      "name": "Magnificient Wood Log Package",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LogPackage.webp"
+    },
+    {
+      "id": "900126092",
+      "name": "Magnificient Wood Plank Package",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/UntreatedPlankPackage.webp"
+    },
+    {
+      "id": "6",
+      "name": "Male Scrofa",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Animal",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Animals/BoarMale.webp"
+    },
+    {
+      "id": "495585314",
+      "name": "Mysterious Anglerfish",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Ocean Fish",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/LargeFish.webp"
+    },
+    {
+      "id": "2",
+      "name": "Nubi Goat",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Animal",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Animals/Goat.webp"
+    },
+    {
+      "id": "2090274245",
+      "name": "Novice Stone Carving Package",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/StoneCarving.webp"
+    },
+    {
+      "id": "6000",
+      "name": "Oceancrest Marlin",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Ocean Fish",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/LargeFish.webp"
+    },
+    {
+      "id": "995872483",
+      "name": "Magnificient Leather Package",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LeatherPackage.webp"
+    },
+    {
+      "id": "608138386",
+      "name": "Ornate Clothing Materials Pack",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Traveler Goods",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/TravelerPacks/TwinsPack.webp"
+    },
+    {
+      "id": "302152262",
+      "name": "Ornate Brick Slab",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Brick Slab",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/StoneBlock.webp"
+    },
+    {
+      "id": "1791508890",
+      "name": "Ornate Cloth Tarp",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Tarp",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Tarp.webp"
+    },
+    {
+      "id": "240804709",
+      "name": "Ornate Brick Package",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/BrickPackage.webp"
+    },
+    {
+      "id": "2092147632",
+      "name": "Ornate Clay Lump Package",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClayPackage.webp"
+    },
+    {
+      "id": "423112838",
+      "name": "Ornate Cloth Package",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClothPackage.webp"
+    },
+    {
+      "id": "1546723412",
+      "name": "Ornate Experimental Compounds",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Supplies",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Supplies/SupplyPack.webp"
+    },
+    {
+      "id": "2139638761",
+      "name": "Ornate Geode",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Geode",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Geode.webp"
+    },
+    {
+      "id": "897676087",
+      "name": "Ornate Leather Sheeting",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Sheeting",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/LeatherSheeting.webp"
+    },
+    {
+      "id": "331621788",
+      "name": "Ornate Fiber Package",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/FiberPackage.webp"
+    },
+    {
+      "id": "1743603212",
+      "name": "Ornate Plant Roots",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Roots",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/PlantRoots.webp"
+    },
+    {
+      "id": "1545224886",
+      "name": "Ornate Leather Package",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LeatherPackage.webp"
+    },
+    {
+      "id": "1971649691",
+      "name": "Ornate Pebbles Package",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/PebblesPackage.webp"
+    },
+    {
+      "id": "1143621247",
+      "name": "Ornate Stone Chunk",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Chunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/StoneChunk.webp"
+    },
+    {
+      "id": "884292413",
+      "name": "Ornate Timber",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Timber",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Timber.webp"
+    },
+    {
+      "id": "2036554187",
+      "name": "Ornate Rock Package",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/RockPackage.webp"
+    },
+    {
+      "id": "45282003",
+      "name": "Ornate Stone Carving Package",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/StoneCarving.webp"
+    },
+    {
+      "id": "70001",
+      "name": "Overwhelming Energy",
+      "tier": -1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Energy",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/HexiteCrystal.webp"
+    },
+    {
+      "id": "1872489539",
+      "name": "Ornate Trunk",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Trunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Trunk.webp"
+    },
+    {
+      "id": "1757815413",
+      "name": "Ornate Wood Log Package",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LogPackage.webp"
+    },
+    {
+      "id": "1060000",
+      "name": "Peerless Clothing Materials Pack",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Traveler Goods",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/TravelerPacks/TwinsPack.webp"
+    },
+    {
+      "id": "763674218",
+      "name": "Ornate Wood Plank Package",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/UntreatedPlankPackage.webp"
+    },
+    {
+      "id": "2405",
+      "name": "Peerless Brick Slab",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Brick Slab",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/StoneBlock.webp"
+    },
+    {
+      "id": "1060001",
+      "name": "Peerless Construction Materials Pack",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Traveler Goods",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/TravelerPacks/BricoPack.webp"
+    },
+    {
+      "id": "2112363612",
+      "name": "Peerless Brick Package",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/BrickPackage.webp"
+    },
+    {
+      "id": "1886028200",
+      "name": "Peerless Clay Lump Package",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClayPackage.webp"
+    },
+    {
+      "id": "650002",
+      "name": "Peerless Cloth Package",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClothPackage.webp"
+    },
+    {
+      "id": "53658000",
+      "name": "Peerless Experimental Compounds",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Supplies",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Supplies/SupplyPack.webp"
+    },
+    {
+      "id": "7005",
+      "name": "Peerless Cloth Tarp",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Tarp",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Tarp.webp"
+    },
+    {
+      "id": "4005",
+      "name": "Peerless Geode",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Geode",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Geode.webp"
+    },
+    {
+      "id": "1863123674",
+      "name": "Peerless Leather Sheeting",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Sheeting",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/LeatherSheeting.webp"
+    },
+    {
+      "id": "1440938837",
+      "name": "Peerless Plant Roots",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Roots",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/PlantRoots.webp"
+    },
+    {
+      "id": "953866418",
+      "name": "Peerless Fiber Package",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/FiberPackage.webp"
+    },
+    {
+      "id": "2097156577",
+      "name": "Peerless Pebbles Package",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/PebblesPackage.webp"
+    },
+    {
+      "id": "650005",
+      "name": "Peerless Leather Package",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LeatherPackage.webp"
+    },
+    {
+      "id": "1205",
+      "name": "Peerless Timber",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Timber",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Timber.webp"
+    },
+    {
+      "id": "2006",
+      "name": "Peerless Stone Chunk",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Chunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/StoneChunk.webp"
+    },
+    {
+      "id": "1005",
+      "name": "Peerless Trunk",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Trunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Trunk.webp"
+    },
+    {
+      "id": "650004",
+      "name": "Peerless Rock Package",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/RockPackage.webp"
+    },
+    {
+      "id": "141869841",
+      "name": "Plains Ox",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Animal",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Other/Animals/Bison.webp"
+    },
+    {
+      "id": "1209662673",
+      "name": "Pristine Clothing Materials Pack",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Traveler Goods",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/TravelerPacks/TwinsPack.webp"
+    },
+    {
+      "id": "650000",
+      "name": "Peerless Wood Log Package",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LogPackage.webp"
+    },
+    {
+      "id": "660001",
+      "name": "Peerless Wood Plank Package",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/UntreatedPlankPackage.webp"
+    },
+    {
+      "id": "360403214",
+      "name": "Pristine Brick Slab",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Brick Slab",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/StoneBlock.webp"
+    },
+    {
+      "id": "503195279",
+      "name": "Pristine Cloth Tarp",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Tarp",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Tarp.webp"
+    },
+    {
+      "id": "660210536",
+      "name": "Pristine Brick Package",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/BrickPackage.webp"
+    },
+    {
+      "id": "960407828",
+      "name": "Pristine Experimental Compounds",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Supplies",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Supplies/SupplyPack.webp"
+    },
+    {
+      "id": "215164936",
+      "name": "Pristine Cloth Package",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClothPackage.webp"
+    },
+    {
+      "id": "2063391815",
+      "name": "Pristine Geode",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Geode",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Geode.webp"
+    },
+    {
+      "id": "715636845",
+      "name": "Pristine Leather Sheeting",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Sheeting",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/LeatherSheeting.webp"
+    },
+    {
+      "id": "1558771097",
+      "name": "Pristine Plant Roots",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Roots",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/PlantRoots.webp"
+    },
+    {
+      "id": "1238516041",
+      "name": "Pristine Fiber Package",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/FiberPackage.webp"
+    },
+    {
+      "id": "542839177",
+      "name": "Pristine Leather Package",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LeatherPackage.webp"
+    },
+    {
+      "id": "770647366",
+      "name": "Pristine Pebbles Package",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/PebblesPackage.webp"
+    },
+    {
+      "id": "58757068",
+      "name": "Pristine Stone Chunk",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Chunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/StoneChunk.webp"
+    },
+    {
+      "id": "619763519",
+      "name": "Pristine Rock Package",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/RockPackage.webp"
+    },
+    {
+      "id": "1853253398",
+      "name": "Pristine Stone Carving Package",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/StoneCarving.webp"
+    },
+    {
+      "id": "826930059",
+      "name": "Pristine Trunk",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Trunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Trunk.webp"
+    },
+    {
+      "id": "1948570022",
+      "name": "Pristine Timber",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Timber",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Timber.webp"
+    },
+    {
+      "id": "2662516",
+      "name": "Pristine Clay Lump Package",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClayPackage.webp"
+    },
+    {
+      "id": "1044447676",
+      "name": "Pyrelite Frames",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Frame",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/MetalFrame.webp"
+    },
+    {
+      "id": "1499890756",
+      "name": "Pristine Wood Log Package",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LogPackage.webp"
+    },
+    {
+      "id": "2142991097",
+      "name": "Pristine Wood Plank Package",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/UntreatedPlankPackage.webp"
+    },
+    {
+      "id": "318494855",
+      "name": "Proficient Stone Carving Package",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/StoneCarving.webp"
+    },
+    {
+      "id": "3001",
+      "name": "Pyrelite Ore Chunk",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Ore Chunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/PyreliteOreChunk.webp"
+    },
+    {
+      "id": "250006",
+      "name": "Pyrelite Ingot Package",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/PyreliteIngotPackage.webp"
+    },
+    {
+      "id": "2042541414",
+      "name": "Pyrelite Ore Package",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/OrePackage.webp"
+    },
+    {
+      "id": "8",
+      "name": "Rangifer",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Animal",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Animals/DeerMale.webp"
+    },
+    {
+      "id": "1989901185",
+      "name": "Rathium Frames",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Frame",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/MetalFrame.webp"
+    },
+    {
+      "id": "3005",
+      "name": "Rathium Ore Chunk",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Ore Chunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/RathiumOreChunk.webp"
+    },
+    {
+      "id": "650006",
+      "name": "Rathium Ingot Package",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/RathiumIngotPackage.webp"
+    },
+    {
+      "id": "1476713450",
+      "name": "Rathium Ore Package",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/OrePackage.webp"
+    },
+    {
+      "id": "2031494957",
+      "name": "Refined Aurumite Ingot Package",
+      "tier": 7,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/AurumiteIngotPackage.webp"
+    },
+    {
+      "id": "1537744479",
+      "name": "Refined Astralite Ingot Package",
+      "tier": 10,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/AstraliteIngotPackage.webp"
+    },
+    {
+      "id": "1149474387",
+      "name": "Refined Celestium Ingot Package",
+      "tier": 8,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/CelestiumIngotPackage.webp"
+    },
+    {
+      "id": "1970868786",
+      "name": "Refined Elenvar Ingot Package",
+      "tier": 4,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ElenvarIngotPackage.webp"
+    },
+    {
+      "id": "737787118",
+      "name": "Refined Emarium Ingot Package",
+      "tier": 3,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/EmariumIngotPackage.webp"
+    },
+    {
+      "id": "1355550411",
+      "name": "Refined Exquisite Brick Package",
+      "tier": 5,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/BrickPackage.webp"
+    },
+    {
+      "id": "430760414",
+      "name": "Refined Exquisite Cloth Package",
+      "tier": 5,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClothPackage.webp"
+    },
+    {
+      "id": "401422893",
+      "name": "Refined Exquisite Leather Package",
+      "tier": 5,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LeatherPackage.webp"
+    },
+    {
+      "id": "1061473254",
+      "name": "Refined Exquisite Wood Plank Package",
+      "tier": 5,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/PlankPackage.webp"
+    },
+    {
+      "id": "1939907236",
+      "name": "Refined Ferralith Ingot Package",
+      "tier": 1,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/FerralithIngotPackage.webp"
+    },
+    {
+      "id": "1257581327",
+      "name": "Refined Fine Brick Package",
+      "tier": 4,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/BrickPackage.webp"
+    },
+    {
+      "id": "175169224",
+      "name": "Refined Fine Cloth Package",
+      "tier": 4,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClothPackage.webp"
+    },
+    {
+      "id": "558591220",
+      "name": "Refined Fine Leather Package",
+      "tier": 4,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LeatherPackage.webp"
+    },
+    {
+      "id": "2205071",
+      "name": "Refined Fine Wood Plank Package",
+      "tier": 4,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/PlankPackage.webp"
+    },
+    {
+      "id": "1353316935",
+      "name": "Refined Flawless Brick Package",
+      "tier": 10,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/BrickPackage.webp"
+    },
+    {
+      "id": "911456665",
+      "name": "Refined Flawless Leather Package",
+      "tier": 10,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LeatherPackage.webp"
+    },
+    {
+      "id": "1199657444",
+      "name": "Refined Flawless Cloth Package",
+      "tier": 10,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClothPackage.webp"
+    },
+    {
+      "id": "95258393",
+      "name": "Refined Flawless Wood Plank Package",
+      "tier": 10,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/PlankPackage.webp"
+    },
+    {
+      "id": "1702598806",
+      "name": "Refined Luminite Ingot Package",
+      "tier": 5,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LuminiteIngotPackage.webp"
+    },
+    {
+      "id": "1240047044",
+      "name": "Refined Magnificient Brick Package",
+      "tier": 9,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/BrickPackage.webp"
+    },
+    {
+      "id": "1325900577",
+      "name": "Refined Magnificient Cloth Package",
+      "tier": 9,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClothPackage.webp"
+    },
+    {
+      "id": "1834928292",
+      "name": "Refined Magnificient Leather Package",
+      "tier": 9,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LeatherPackage.webp"
+    },
+    {
+      "id": "667352556",
+      "name": "Refined Magnificient Wood Plank Package",
+      "tier": 9,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/PlankPackage.webp"
+    },
+    {
+      "id": "1874690022",
+      "name": "Refined Ornate Brick Package",
+      "tier": 7,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/BrickPackage.webp"
+    },
+    {
+      "id": "2056394300",
+      "name": "Refined Ornate Leather Package",
+      "tier": 7,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LeatherPackage.webp"
+    },
+    {
+      "id": "285041017",
+      "name": "Refined Ornate Cloth Package",
+      "tier": 7,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClothPackage.webp"
+    },
+    {
+      "id": "649530050",
+      "name": "Refined Ornate Wood Plank Package",
+      "tier": 7,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/PlankPackage.webp"
+    },
+    {
+      "id": "1960857664",
+      "name": "Refined Peerless Brick Package",
+      "tier": 6,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/BrickPackage.webp"
+    },
+    {
+      "id": "2050184559",
+      "name": "Refined Peerless Cloth Package",
+      "tier": 6,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClothPackage.webp"
+    },
+    {
+      "id": "563167126",
+      "name": "Refined Peerless Wood Plank Package",
+      "tier": 6,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/PlankPackage.webp"
+    },
+    {
+      "id": "173938045",
+      "name": "Refined Peerless Leather Package",
+      "tier": 6,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LeatherPackage.webp"
+    },
+    {
+      "id": "928273751",
+      "name": "Refined Pristine Brick Package",
+      "tier": 8,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/BrickPackage.webp"
+    },
+    {
+      "id": "92008547",
+      "name": "Refined Pristine Cloth Package",
+      "tier": 8,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClothPackage.webp"
+    },
+    {
+      "id": "1641266654",
+      "name": "Refined Pristine Leather Package",
+      "tier": 8,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LeatherPackage.webp"
+    },
+    {
+      "id": "146616436",
+      "name": "Refined Pyrelite Ingot Package",
+      "tier": 2,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/PyreliteIngotPackage.webp"
+    },
+    {
+      "id": "1268700873",
+      "name": "Refined Pristine Wood Plank Package",
+      "tier": 8,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/PlankPackage.webp"
+    },
+    {
+      "id": "318715450",
+      "name": "Refined Rathium Ingot Package",
+      "tier": 6,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/RathiumIngotPackage.webp"
+    },
+    {
+      "id": "325062913",
+      "name": "Refined Rough Brick Package",
+      "tier": 1,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/BrickPackage.webp"
+    },
+    {
+      "id": "406649258",
+      "name": "Refined Rough Cloth Package",
+      "tier": 1,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClothPackage.webp"
+    },
+    {
+      "id": "1563500083",
+      "name": "Refined Rough Wood Plank Package",
+      "tier": 1,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/PlankPackage.webp"
+    },
+    {
+      "id": "602596873",
+      "name": "Refined Simple Brick Package",
+      "tier": 2,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/BrickPackage.webp"
+    },
+    {
+      "id": "483159161",
+      "name": "Refined Rough Leather Package",
+      "tier": 1,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LeatherPackage.webp"
+    },
+    {
+      "id": "1717592399",
+      "name": "Refined Simple Cloth Package",
+      "tier": 2,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClothPackage.webp"
+    },
+    {
+      "id": "1645099428",
+      "name": "Refined Simple Leather Package",
+      "tier": 2,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LeatherPackage.webp"
+    },
+    {
+      "id": "400",
+      "name": "Rideable Deer",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Vehicle",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/NPCs/DeerMale.webp"
+    },
+    {
+      "id": "1144253843",
+      "name": "Refined Simple Wood Plank Package",
+      "tier": 2,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/PlankPackage.webp"
+    },
+    {
+      "id": "1076106303",
+      "name": "Refined Sturdy Brick Package",
+      "tier": 3,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/BrickPackage.webp"
+    },
+    {
+      "id": "1785339298",
+      "name": "Refined Sturdy Cloth Package",
+      "tier": 3,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClothPackage.webp"
+    },
+    {
+      "id": "408485354",
+      "name": "Refined Sturdy Leather Package",
+      "tier": 3,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LeatherPackage.webp"
+    },
+    {
+      "id": "100",
+      "name": "Rough Cart Material Pack",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Brico Goods",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/TravelerPacks/BricoPack.webp"
+    },
+    {
+      "id": "2400",
+      "name": "Rough Brick Slab",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Brick Slab",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/StoneBlock.webp"
+    },
+    {
+      "id": "1236479328",
+      "name": "Refined Sturdy Wood Plank Package",
+      "tier": 3,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/PlankPackage.webp"
+    },
+    {
+      "id": "1070869485",
+      "name": "Refined Umbracite Ingot Package",
+      "tier": 9,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/UmbraciteIngotPackage.webp"
+    },
+    {
+      "id": "1010000",
+      "name": "Rough Clothing Materials Pack",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Traveler Goods",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/TravelerPacks/TwinsPack.webp"
+    },
+    {
+      "id": "1010001",
+      "name": "Rough Construction Materials Pack",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Traveler Goods",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/TravelerPacks/BricoPack.webp"
+    },
+    {
+      "id": "683661636",
+      "name": "Rough Brick Package",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/BrickPackage.webp"
+    },
+    {
+      "id": "7000",
+      "name": "Rough Cloth Tarp",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Tarp",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Tarp.webp"
+    },
+    {
+      "id": "101",
+      "name": "Rough Large Cart Material Pack",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Brico Goods",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/TravelerPacks/BricoPack.webp"
+    },
+    {
+      "id": "150002",
+      "name": "Rough Cloth Package",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClothPackage.webp"
+    },
+    {
+      "id": "583106011",
+      "name": "Rough Experimental Compounds",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Supplies",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Supplies/SupplyPack.webp"
+    },
+    {
+      "id": "4000",
+      "name": "Rough Geode",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Geode",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Geode.webp"
+    },
+    {
+      "id": "1089210531",
+      "name": "Rough Fiber Package",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/FiberPackage.webp"
+    },
+    {
+      "id": "1552106905",
+      "name": "Rough Leather Sheeting",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Sheeting",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/LeatherSheeting.webp"
+    },
+    {
+      "id": "200",
+      "name": "Rough Raft Material Pack",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Brico Goods",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/TravelerPacks/BricoPack.webp"
+    },
+    {
+      "id": "201",
+      "name": "Rough Skiff Material Pack",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Brico Goods",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/TravelerPacks/BricoPack.webp"
+    },
+    {
+      "id": "652981079",
+      "name": "Rough Plant Roots",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Roots",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/PlantRoots.webp"
+    },
+    {
+      "id": "150005",
+      "name": "Rough Leather Package",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LeatherPackage.webp"
+    },
+    {
+      "id": "59061322",
+      "name": "Rough Pebbles Package",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/PebblesPackage.webp"
+    },
+    {
+      "id": "2000",
+      "name": "Rough Stone Chunk",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Chunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/StoneChunk.webp"
+    },
+    {
+      "id": "150003",
+      "name": "Rough Rock Package",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/RockPackage.webp"
+    },
+    {
+      "id": "833769059",
+      "name": "Settlement Foundation Kit",
+      "tier": -1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Settlement Foundation Kit",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/TownWrit.webp"
+    },
+    {
+      "id": "1000",
+      "name": "Rough Wood Trunk",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Trunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Trunk.webp"
+    },
+    {
+      "id": "1",
+      "name": "Sagi Bird",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Animal",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Animals/GrassBird.webp"
+    },
+    {
+      "id": "1200",
+      "name": "Rough Timber",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Timber",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Timber.webp"
+    },
+    {
+      "id": "6003",
+      "name": "Seastorm Tuna",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Ocean Fish",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/LargeFish.webp"
+    },
+    {
+      "id": "150000",
+      "name": "Rough Wood Log Package",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LogPackage.webp"
+    },
+    {
+      "id": "6001",
+      "name": "Serpentfish",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Ocean Fish",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/LargeFish.webp"
+    },
+    {
+      "id": "160001",
+      "name": "Rough Wood Plank Package",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/UntreatedPlankPackage.webp"
+    },
+    {
+      "id": "1020000",
+      "name": "Simple Clothing Materials Pack",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Traveler Goods",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/TravelerPacks/TwinsPack.webp"
+    },
+    {
+      "id": "1020001",
+      "name": "Simple Construction Materials Pack",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Traveler Goods",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/TravelerPacks/BricoPack.webp"
+    },
+    {
+      "id": "2401",
+      "name": "Simple Brick Slab",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Brick Slab",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/StoneBlock.webp"
+    },
+    {
+      "id": "429970990",
+      "name": "Simple Brick Package",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/BrickPackage.webp"
+    },
+    {
+      "id": "7001",
+      "name": "Simple Cloth Tarp",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Tarp",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Tarp.webp"
+    },
+    {
+      "id": "1496962595",
+      "name": "Simple Experimental Compounds",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Supplies",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Supplies/SupplyPack.webp"
+    },
+    {
+      "id": "1302341785",
+      "name": "Simple Clay Lump Package",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClayPackage.webp"
+    },
+    {
+      "id": "250002",
+      "name": "Simple Cloth Package",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClothPackage.webp"
+    },
+    {
+      "id": "4001",
+      "name": "Simple Geode",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Geode",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Geode.webp"
+    },
+    {
+      "id": "1051960297",
+      "name": "Simple Fiber Package",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/FiberPackage.webp"
+    },
+    {
+      "id": "1297204491",
+      "name": "Simple Leather Sheeting",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Sheeting",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/LeatherSheeting.webp"
+    },
+    {
+      "id": "192409188",
+      "name": "Simple Plant Roots",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Roots",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/PlantRoots.webp"
+    },
+    {
+      "id": "250005",
+      "name": "Simple Leather Package",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LeatherPackage.webp"
+    },
+    {
+      "id": "1482548758",
+      "name": "Simple Pebbles Package",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/PebblesPackage.webp"
+    },
+    {
+      "id": "2002",
+      "name": "Simple Stone Chunk",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Chunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/StoneChunk.webp"
+    },
+    {
+      "id": "1290464936",
+      "name": "Small Sack of Hex Coins",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Hex Coin Sack",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Supplies/SupplyPack.webp"
+    },
+    {
+      "id": "250004",
+      "name": "Simple Rock Package",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/RockPackage.webp"
+    },
+    {
+      "id": "1201",
+      "name": "Simple Timber",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Timber",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Timber.webp"
+    },
+    {
+      "id": "1001",
+      "name": "Simple Wood Trunk",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Trunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Trunk.webp"
+    },
+    {
+      "id": "250000",
+      "name": "Simple Wood Log Package",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LogPackage.webp"
+    },
+    {
+      "id": "260001",
+      "name": "Simple Wood Plank Package",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/UntreatedPlankPackage.webp"
+    },
+    {
+      "id": "1030000",
+      "name": "Sturdy Clothing Materials Pack",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Traveler Goods",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/TravelerPacks/TwinsPack.webp"
+    },
+    {
+      "id": "1030001",
+      "name": "Sturdy Construction Materials Pack",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Traveler Goods",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/TravelerPacks/BricoPack.webp"
+    },
+    {
+      "id": "118221190",
+      "name": "Sturdy Brick Package",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/BrickPackage.webp"
+    },
+    {
+      "id": "7002",
+      "name": "Sturdy Cloth Tarp",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Tarp",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Tarp.webp"
+    },
+    {
+      "id": "2402",
+      "name": "Sturdy Brick Slab",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Brick Slab",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/StoneBlock.webp"
+    },
+    {
+      "id": "350002",
+      "name": "Sturdy Cloth Package",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/ClothPackage.webp"
+    },
+    {
+      "id": "4002",
+      "name": "Sturdy Geode",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Geode",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Geode.webp"
+    },
+    {
+      "id": "1590603647",
+      "name": "Sturdy Fiber Package",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/FiberPackage.webp"
+    },
+    {
+      "id": "1094309053",
+      "name": "Sturdy Plant Roots",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Roots",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/PlantRoots.webp"
+    },
+    {
+      "id": "350005",
+      "name": "Sturdy Leather Package",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LeatherPackage.webp"
+    },
+    {
+      "id": "1299758747",
+      "name": "Sturdy Pebbles Package",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/PebblesPackage.webp"
+    },
+    {
+      "id": "2003",
+      "name": "Sturdy Stone Chunk",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Chunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/StoneChunk.webp"
+    },
+    {
+      "id": "1202",
+      "name": "Sturdy Timber",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Timber",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Timber.webp"
+    },
+    {
+      "id": "350004",
+      "name": "Sturdy Rock Package",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/RockPackage.webp"
+    },
+    {
+      "id": "296932208",
+      "name": "Tier 10 Animal",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Animal",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Animals/SwampBird.webp"
+    },
+    {
+      "id": "350000",
+      "name": "Sturdy Wood Log Package",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/LogPackage.webp"
+    },
+    {
+      "id": "1074356657",
+      "name": "Tier 7 Animal",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Animal",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Animals/SwampBird.webp"
+    },
+    {
+      "id": "360001",
+      "name": "Sturdy Wood Plank Package",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/UntreatedPlankPackage.webp"
+    },
+    {
+      "id": "1331734964",
+      "name": "Tier 8 Animal",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Animal",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Animals/SwampBird.webp"
+    },
+    {
+      "id": "1002",
+      "name": "Sturdy Wood Trunk",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Trunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Trunk.webp"
+    },
+    {
+      "id": "359813833",
+      "name": "Tidebreaker Barracuda",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Ocean Fish",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/LargeFish.webp"
+    },
+    {
+      "id": "1090747065",
+      "name": "Sturdy Leather Sheeting",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Sheeting",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/LeatherSheeting.webp"
+    },
+    {
+      "id": "1504489682",
+      "name": "Tier 9 Animal",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Animal",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Animals/SwampBird.webp"
+    },
+    {
+      "id": "870566793",
+      "name": "Tundra Ox",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Animal",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Other/Animals/Bison.webp"
+    },
+    {
+      "id": "14878832",
+      "name": "Umbura",
+      "tier": -1,
+      "rarity": 4,
+      "rarityStr": "Epic",
+      "tag": "Monster",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Animals/GrassBird.webp"
+    },
+    {
+      "id": "1167304009",
+      "name": "Umbracite Frames",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Frame",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/MetalFrame.webp"
+    },
+    {
+      "id": "11",
+      "name": "Yagi",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Animal",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Animals/MountainGoat.webp"
+    },
+    {
+      "id": "954664564",
+      "name": "Umbracite Ore Chunk",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Ore Chunk",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/UmbraciteOreChunk.webp"
+    },
+    {
+      "id": "6002",
+      "name": "Wavecrest Eel",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Ocean Fish",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/LargeFish.webp"
+    },
+    {
+      "id": "700754089",
+      "name": "Umbracite Ingot Package",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/UmbraciteIngotPackage.webp"
+    },
+    {
+      "id": "1780634350",
+      "name": "Umbracite Ore Package",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common",
+      "tag": "Package",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Cargo/Package/OrePackage.webp"
+    }
+  ]
+}

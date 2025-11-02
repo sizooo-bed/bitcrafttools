@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"Wicker Desk","time":2,"stamina":0.75,"lvl":[[1,15]],"tool":[[1,14,1]],"ing":[["1851240100",1]]}]

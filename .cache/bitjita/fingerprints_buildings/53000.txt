@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"Multiroom Enterable Hut","time":2,"stamina":0.75,"lvl":[[1,15]],"tool":[[1,14,1]],"ing":[["3050002",20],["3070004",20],["3210006",10]]}]

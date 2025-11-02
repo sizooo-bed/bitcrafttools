@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"Rough Elevator","time":2,"stamina":0.75,"lvl":[[10,15]],"tool":[[1,14,1]],"ing":[["1020003",10],["1050002",5],["1090004",3]]}]

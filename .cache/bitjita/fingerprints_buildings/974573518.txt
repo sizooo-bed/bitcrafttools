@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"Short Farming Field Row","time":2,"stamina":0.75,"lvl":[[1,15]],"tool":[[1,9,1]],"ing":[["1100001",3]]}]

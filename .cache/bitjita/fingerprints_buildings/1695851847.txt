@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"Skillful Leathercraft Side Table","time":2,"stamina":0.75,"lvl":[[1,15]],"tool":[[1,14,1]],"ing":[["114782794",1]]}]

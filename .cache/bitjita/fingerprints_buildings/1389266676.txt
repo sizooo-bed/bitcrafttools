@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"Ornate Tailoring Station","time":2,"stamina":1.52,"lvl":[[1,15]],"tool":[[1,14,1]],"ing":[["1872328157",40],["1930690543",1]]}]

@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"Magnificient Kiln","time":2,"stamina":1.75,"lvl":[[1,15]],"tool":[[1,14,1]],"ing":[["1112980365",40],["125738596",200],["343860877",1]]}]

@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"Wooden Sign","time":2,"stamina":0.75,"lvl":[[1,15]],"tool":[[1,14,1]],"ing":[["1020003",2],["1090004",1]]}]

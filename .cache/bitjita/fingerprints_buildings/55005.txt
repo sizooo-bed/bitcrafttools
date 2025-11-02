@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"Small Exquisite Home","time":2,"stamina":1.28,"lvl":[[1,15]],"tool":[[1,14,1]],"ing":[["5210006",2]]}]

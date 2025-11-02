@@ -1,0 +1,5655 @@
+{
+  "recipesByCargoId": {
+    "1": [],
+    "2": [],
+    "3": [],
+    "4": [],
+    "5": [],
+    "6": [],
+    "7": [],
+    "8": [],
+    "9": [],
+    "10": [],
+    "11": [],
+    "100": [],
+    "101": [],
+    "200": [],
+    "201": [],
+    "202": [],
+    "203": [],
+    "204": [],
+    "205": [],
+    "206": [],
+    "400": [],
+    "1000": [],
+    "1001": [],
+    "1002": [],
+    "1003": [],
+    "1004": [],
+    "1005": [],
+    "1200": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1020003",
+            "qty": 20,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "1200",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1201": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "2020003",
+            "qty": 20,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Simple Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "1201",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1202": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "3020003",
+            "qty": 20,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "2050002",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Sturdy Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "1202",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1203": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "4020003",
+            "qty": 20,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "3050002",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Fine Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "1203",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1204": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "5020003",
+            "qty": 20,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "4050002",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Exquisite Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "1204",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1205": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "6020003",
+            "qty": 20,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "5050002",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Peerless Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "1205",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "2000": [],
+    "2001": [],
+    "2002": [],
+    "2003": [],
+    "2004": [],
+    "2005": [],
+    "2006": [],
+    "2400": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1030002",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "2400",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "2401": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "2030002",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Ancient Masonry Station",
+        "crafted": [
+          {
+            "itemId": "2401",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "2402": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "3030002",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "2020003",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Sturdy Masonry Station",
+        "crafted": [
+          {
+            "itemId": "2402",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "2403": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "4030002",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "3020003",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Fine Masonry Station",
+        "crafted": [
+          {
+            "itemId": "2403",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "2404": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "5030002",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "4020003",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Exquisite Masonry Station",
+        "crafted": [
+          {
+            "itemId": "2404",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "2405": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "6030002",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "5020003",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Peerless Masonry Station",
+        "crafted": [
+          {
+            "itemId": "2405",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "3000": [],
+    "3001": [],
+    "3002": [],
+    "3003": [],
+    "3004": [],
+    "3005": [],
+    "4000": [],
+    "4001": [],
+    "4002": [],
+    "4003": [],
+    "4004": [],
+    "4005": [],
+    "6000": [],
+    "6001": [],
+    "6002": [],
+    "6003": [],
+    "6004": [],
+    "6005": [],
+    "7000": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1090002",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "7000",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "7001": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "2090002",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Ancient Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "7001",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "7002": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "3090002",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "2070004",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Sturdy Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "7002",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "7003": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "4090002",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "3070004",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Fine Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "7003",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "7004": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "5090002",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "4070004",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Exquisite Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "7004",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "7005": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "6090002",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "5070004",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Peerless Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "7005",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "10005": [],
+    "10006": [],
+    "60000": [],
+    "60001": [],
+    "70001": [],
+    "70002": [],
+    "150000": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1010001",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Forestry Station",
+        "crafted": [
+          {
+            "itemId": "150000",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "150002": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1090002",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "150002",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "150003": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1040001",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "150003",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "150005": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1070004",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "150005",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "150006": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1050001",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Smithing Station",
+        "crafted": [
+          {
+            "itemId": "150006",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "160001": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1020003",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "160001",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "250000": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "2010001",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Forestry Station",
+        "crafted": [
+          {
+            "itemId": "250000",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "250002": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "2090002",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "250002",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "250004": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "2040001",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "250004",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "250005": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "2070004",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "250005",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "250006": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "2050001",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Smithing Station",
+        "crafted": [
+          {
+            "itemId": "250006",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "260001": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "2020003",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "260001",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "350000": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "3010001",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Forestry Station",
+        "crafted": [
+          {
+            "itemId": "350000",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "350002": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "3090002",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "350002",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "350004": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "3040001",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "350004",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "350005": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "3070004",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "350005",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "350006": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "3050001",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Smithing Station",
+        "crafted": [
+          {
+            "itemId": "350006",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "360001": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "3020003",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "360001",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "450000": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "4010001",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Forestry Station",
+        "crafted": [
+          {
+            "itemId": "450000",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "450002": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "4090002",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "450002",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "450004": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "4040001",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "450004",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "450005": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "4070004",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "450005",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "450006": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "4050001",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Smithing Station",
+        "crafted": [
+          {
+            "itemId": "450006",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "460001": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "4020003",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "460001",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "550000": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "5010001",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Forestry Station",
+        "crafted": [
+          {
+            "itemId": "550000",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "550002": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "5090002",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "550002",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "550004": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "5040001",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "550004",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "550005": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "5070004",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "550005",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "550006": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "5050001",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Smithing Station",
+        "crafted": [
+          {
+            "itemId": "550006",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "560001": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "5020003",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "560001",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "650000": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "6010001",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Forestry Station",
+        "crafted": [
+          {
+            "itemId": "650000",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "650002": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "6090002",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "650002",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "650004": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "6040001",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "650004",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "650005": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "6070004",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "650005",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "650006": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "6050001",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Smithing Station",
+        "crafted": [
+          {
+            "itemId": "650006",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "660001": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "6020003",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "660001",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1010000": [],
+    "1010001": [],
+    "1020000": [],
+    "1020001": [],
+    "1030000": [],
+    "1030001": [],
+    "1040000": [],
+    "1040001": [],
+    "1050000": [],
+    "1050001": [],
+    "1060000": [],
+    "1060001": [],
+    "2000000": [],
+    "2205071": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1661456951",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "2205071",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "2662516": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1995582047",
+            "qty": 500,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Foraging Station",
+        "crafted": [
+          {
+            "itemId": "2662516",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "14878832": [],
+    "15195543": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "3050001",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "2030002",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Sturdy Smithing Station",
+        "crafted": [
+          {
+            "itemId": "15195543",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "45282003": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "25316834",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Scholar Station",
+        "crafted": [
+          {
+            "itemId": "45282003",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "53658000": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "389773215",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Peerless Scholar Station",
+        "crafted": [
+          {
+            "itemId": "53658000",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "58757068": [],
+    "59061322": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1030001",
+            "qty": 1000,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Mining Station",
+        "crafted": [
+          {
+            "itemId": "59061322",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "68464789": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "5210037",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Scholar Station",
+        "crafted": [
+          {
+            "itemId": "68464789",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "76399881": [],
+    "92008547": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1252484844",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "92008547",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "95258393": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1579904026",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "95258393",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "118221190": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "3030002",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "118221190",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "141869841": [],
+    "146616436": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "647670203",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Smithing Station",
+        "crafted": [
+          {
+            "itemId": "146616436",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "159122533": [],
+    "173938045": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1193771232",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "173938045",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "175169224": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1834653146",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "175169224",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "192409188": [],
+    "215164936": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "136406464",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "215164936",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "240804709": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "813610254",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "240804709",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "257104588": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "2072264421",
+            "qty": 500,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Foraging Station",
+        "crafted": [
+          {
+            "itemId": "257104588",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "275722091": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "711364475",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "275722091",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "283606808": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1358191814",
+            "qty": 1000,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Foraging Station",
+        "crafted": [
+          {
+            "itemId": "283606808",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "285041017": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "416602209",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "285041017",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "296932208": [],
+    "302152262": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "813610254",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "6020003",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Ornate Masonry Station",
+        "crafted": [
+          {
+            "itemId": "302152262",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "318494855": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "4210037",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Scholar Station",
+        "crafted": [
+          {
+            "itemId": "318494855",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "318715450": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "394653617",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Smithing Station",
+        "crafted": [
+          {
+            "itemId": "318715450",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "325062913": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1597970005",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "325062913",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "331621788": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1872328157",
+            "qty": 1000,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Foraging Station",
+        "crafted": [
+          {
+            "itemId": "331621788",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "338529773": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1030159712",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Exquisite Scholar Station",
+        "crafted": [
+          {
+            "itemId": "338529773",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "341301575": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "4050001",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "3030002",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Fine Smithing Station",
+        "crafted": [
+          {
+            "itemId": "341301575",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "343539652": [],
+    "344393688": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1847163414",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Mining Station",
+        "crafted": [
+          {
+            "itemId": "344393688",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "358427678": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "834413277",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "358427678",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "359813833": [],
+    "360403214": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1221137435",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "1639308227",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Pristine Masonry Station",
+        "crafted": [
+          {
+            "itemId": "360403214",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "390639013": [],
+    "392822871": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "282660928",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "1743778001",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Magnificient Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "392822871",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "401422893": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1309362162",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "401422893",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "403553193": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "849366892",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Mining Station",
+        "crafted": [
+          {
+            "itemId": "403553193",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "406649258": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "542157866",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "406649258",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "408485354": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1067849609",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "408485354",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "423112838": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1610800379",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "423112838",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "429970990": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "2030002",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "429970990",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "430760414": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "806451092",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "430760414",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "431084511": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1130003",
+            "qty": 500,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Foraging Station",
+        "crafted": [
+          {
+            "itemId": "431084511",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "442004724": [],
+    "466977987": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "5130001",
+            "qty": 1000,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Foraging Station",
+        "crafted": [
+          {
+            "itemId": "466977987",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "474946295": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "35270576",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "474946295",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "483159161": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1011965373",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "483159161",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "489293055": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "4040002",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Mining Station",
+        "crafted": [
+          {
+            "itemId": "489293055",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "495585314": [],
+    "501736939": [],
+    "502961868": [],
+    "503195279": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "136406464",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "806992520",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Pristine Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "503195279",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "542839177": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1743778001",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "542839177",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "549503000": [],
+    "558591220": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1805618148",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "558591220",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "563167126": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "964708925",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "563167126",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "582838398": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1040002",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Mining Station",
+        "crafted": [
+          {
+            "itemId": "582838398",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "583106011": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1573699181",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Scholar Station",
+        "crafted": [
+          {
+            "itemId": "583106011",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "587697308": [],
+    "589088166": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "200654583",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Forestry Station",
+        "crafted": [
+          {
+            "itemId": "589088166",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "602596873": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "529266245",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "602596873",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "608138386": [],
+    "619763519": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "281279934",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "619763519",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "631093405": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "931497471",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "1227914325",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Flawless Masonry Station",
+        "crafted": [
+          {
+            "itemId": "631093405",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "649530050": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "606569406",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "649530050",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "652981079": [],
+    "660210536": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1221137435",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "660210536",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "667352556": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "796930724",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "667352556",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "682008419": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "825858774",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Scholar Station",
+        "crafted": [
+          {
+            "itemId": "682008419",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "683661636": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1030002",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "683661636",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "700754089": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "445742898",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Smithing Station",
+        "crafted": [
+          {
+            "itemId": "700754089",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "715636845": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1743778001",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "1610800379",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Pristine Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "715636845",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "730911160": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "125738596",
+            "qty": 500,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Foraging Station",
+        "crafted": [
+          {
+            "itemId": "730911160",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "734768563": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "4030002",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "734768563",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "737787118": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1957838772",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Smithing Station",
+        "crafted": [
+          {
+            "itemId": "737787118",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "737862564": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "4130003",
+            "qty": 500,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Foraging Station",
+        "crafted": [
+          {
+            "itemId": "737862564",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "741862367": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "5070004",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "4090002",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Exquisite Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "741862367",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "763674218": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1639308227",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "763674218",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "770647366": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1100049618",
+            "qty": 1000,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Mining Station",
+        "crafted": [
+          {
+            "itemId": "770647366",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "826930059": [],
+    "827937528": [],
+    "833769059": [],
+    "858083216": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "117329467",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "858083216",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "870566793": [],
+    "884292413": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1639308227",
+            "qty": 20,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "6050002",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Ornate Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "884292413",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "888273394": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "834413277",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "28056473",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Magnificient Masonry Station",
+        "crafted": [
+          {
+            "itemId": "888273394",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "897676087": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "806992520",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "6090002",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Ornate Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "897676087",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "898540348": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1580025475",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "136406464",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Magnificient Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "898540348",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "900126092": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1227914325",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "900126092",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "911456665": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1554067704",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "911456665",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "913375212": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1112980365",
+            "qty": 1000,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Mining Station",
+        "crafted": [
+          {
+            "itemId": "913375212",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "916376302": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "3040002",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Mining Station",
+        "crafted": [
+          {
+            "itemId": "916376302",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "928273751": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "343860877",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "928273751",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "951128402": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1220049764",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "951128402",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "953866418": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "6130001",
+            "qty": 1000,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Foraging Station",
+        "crafted": [
+          {
+            "itemId": "953866418",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "954664564": [],
+    "960407828": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1359102754",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Pristine Scholar Station",
+        "crafted": [
+          {
+            "itemId": "960407828",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "962018090": [],
+    "970827760": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1050001",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Smithing Station",
+        "crafted": [
+          {
+            "itemId": "970827760",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "983297878": [],
+    "995872483": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1580025475",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "995872483",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1004282388": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "4130001",
+            "qty": 1000,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Foraging Station",
+        "crafted": [
+          {
+            "itemId": "1004282388",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1011022372": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "5130003",
+            "qty": 500,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Foraging Station",
+        "crafted": [
+          {
+            "itemId": "1011022372",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1026230335": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "98643046",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Fine Scholar Station",
+        "crafted": [
+          {
+            "itemId": "1026230335",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1044447676": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "2050001",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Ancient Smithing Station",
+        "crafted": [
+          {
+            "itemId": "1044447676",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1051960297": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "2130001",
+            "qty": 1000,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Foraging Station",
+        "crafted": [
+          {
+            "itemId": "1051960297",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1052901724": [],
+    "1061473254": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "189964467",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "1061473254",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1070869485": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1979722091",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Smithing Station",
+        "crafted": [
+          {
+            "itemId": "1070869485",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1074356657": [],
+    "1076106303": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "2041298540",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "1076106303",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1080157951": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "5050001",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "4030002",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Exquisite Smithing Station",
+        "crafted": [
+          {
+            "itemId": "1080157951",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1084839114": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "6210037",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Scholar Station",
+        "crafted": [
+          {
+            "itemId": "1084839114",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1089210531": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1130001",
+            "qty": 1000,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Foraging Station",
+        "crafted": [
+          {
+            "itemId": "1089210531",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1090747065": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "3070004",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "2090002",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Sturdy Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "1090747065",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1090785594": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1527038072",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Magnificient Scholar Station",
+        "crafted": [
+          {
+            "itemId": "1090785594",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1094309053": [],
+    "1130442333": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1899017490",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Smithing Station",
+        "crafted": [
+          {
+            "itemId": "1130442333",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1141395882": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1383771523",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "1141395882",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1143621247": [],
+    "1144253843": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "29375800",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "1144253843",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1149474387": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "779364071",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Smithing Station",
+        "crafted": [
+          {
+            "itemId": "1149474387",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1167304009": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "445742898",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "1221137435",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Magnificient Smithing Station",
+        "crafted": [
+          {
+            "itemId": "1167304009",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1170732802": [],
+    "1173828253": [],
+    "1196702534": [],
+    "1199657444": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "103390023",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "1199657444",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1209662673": [],
+    "1219367849": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1899017490",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "6030002",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Ornate Smithing Station",
+        "crafted": [
+          {
+            "itemId": "1219367849",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1236479328": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "201002363",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "1236479328",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1237816866": [],
+    "1238516041": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1921640057",
+            "qty": 1000,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Foraging Station",
+        "crafted": [
+          {
+            "itemId": "1238516041",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1240047044": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "2118005285",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "1240047044",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1255816159": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "5030001",
+            "qty": 1000,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Mining Station",
+        "crafted": [
+          {
+            "itemId": "1255816159",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1256199066": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1730727227",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Forestry Station",
+        "crafted": [
+          {
+            "itemId": "1256199066",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1257581327": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1920352328",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "1257581327",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1258526237": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "287862079",
+            "qty": 1000,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Mining Station",
+        "crafted": [
+          {
+            "itemId": "1258526237",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1268700873": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "333574041",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "1268700873",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1290464936": [],
+    "1297204491": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "2070004",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Simple Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "1297204491",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1299758747": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "3030001",
+            "qty": 1000,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Mining Station",
+        "crafted": [
+          {
+            "itemId": "1299758747",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1302341785": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "2130003",
+            "qty": 500,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Foraging Station",
+        "crafted": [
+          {
+            "itemId": "1302341785",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1325900577": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1486496030",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "1325900577",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1331734964": [],
+    "1353316935": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "659145609",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "1353316935",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1355550411": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1149000140",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "1355550411",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1411213733": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "5040002",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Mining Station",
+        "crafted": [
+          {
+            "itemId": "1411213733",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1412406838": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "391105297",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Flawless Scholar Station",
+        "crafted": [
+          {
+            "itemId": "1412406838",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1439515072": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1703895269",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Mining Station",
+        "crafted": [
+          {
+            "itemId": "1439515072",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1440938837": [],
+    "1473504323": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1227914325",
+            "qty": 20,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "2019460253",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Magnificient Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "1473504323",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1476713450": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "6040002",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Mining Station",
+        "crafted": [
+          {
+            "itemId": "1476713450",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1482548758": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "2030001",
+            "qty": 1000,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Mining Station",
+        "crafted": [
+          {
+            "itemId": "1482548758",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1496962595": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "283591176",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Simple Scholar Station",
+        "crafted": [
+          {
+            "itemId": "1496962595",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1499890756": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "733657374",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Forestry Station",
+        "crafted": [
+          {
+            "itemId": "1499890756",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1504489682": [],
+    "1537744479": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1812886734",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Smithing Station",
+        "crafted": [
+          {
+            "itemId": "1537744479",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1545224886": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "806992520",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "1545224886",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1546723412": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1569513170",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Ornate Scholar Station",
+        "crafted": [
+          {
+            "itemId": "1546723412",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1552106905": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1070004",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "1552106905",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1558771097": [],
+    "1563500083": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1868622776",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "1563500083",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1566064503": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1210037",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Scholar Station",
+        "crafted": [
+          {
+            "itemId": "1566064503",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1585122058": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "117329467",
+            "qty": 20,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "284733480",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Flawless Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "1585122058",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1590603647": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "3130001",
+            "qty": 1000,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Foraging Station",
+        "crafted": [
+          {
+            "itemId": "1590603647",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1600887285": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "931497471",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "1600887285",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1616317602": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "4030001",
+            "qty": 1000,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Mining Station",
+        "crafted": [
+          {
+            "itemId": "1616317602",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1632765422": [],
+    "1641266654": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "257168472",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "1641266654",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1645099428": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "686903785",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "1645099428",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1650891842": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "5030002",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "1650891842",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1654222357": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1464752960",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "813610254",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Pristine Smithing Station",
+        "crafted": [
+          {
+            "itemId": "1654222357",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1678244395": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "2069757207",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Smithing Station",
+        "crafted": [
+          {
+            "itemId": "1678244395",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1702598806": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1679904254",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Smithing Station",
+        "crafted": [
+          {
+            "itemId": "1702598806",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1706418122": [],
+    "1717592399": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "457632354",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "1717592399",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1734989829": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1464752960",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Smithing Station",
+        "crafted": [
+          {
+            "itemId": "1734989829",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1743603212": [],
+    "1757815413": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1252723472",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Forestry Station",
+        "crafted": [
+          {
+            "itemId": "1757815413",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1768052462": [],
+    "1780634350": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "489081951",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Mining Station",
+        "crafted": [
+          {
+            "itemId": "1780634350",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1784593653": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "4070004",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "3090002",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Fine Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "1784593653",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1785339298": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "579543248",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "1785339298",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1791508890": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1610800379",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "6070004",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Ornate Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "1791508890",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1811266661": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "2069757207",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "834413277",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Flawless Smithing Station",
+        "crafted": [
+          {
+            "itemId": "1811266661",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1817314019": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1428792212",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Scholar Station",
+        "crafted": [
+          {
+            "itemId": "1817314019",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1834928292": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "292950700",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "1834928292",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1836028490": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "35270576",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "1580025475",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Flawless Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "1836028490",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1849328525": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "3210037",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Scholar Station",
+        "crafted": [
+          {
+            "itemId": "1849328525",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1853253398": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "531867890",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Scholar Station",
+        "crafted": [
+          {
+            "itemId": "1853253398",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1863123674": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "6070004",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "5090002",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Peerless Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "1863123674",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1872489539": [],
+    "1874690022": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "24297296",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "1874690022",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1885212129": [],
+    "1886028200": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "6130003",
+            "qty": 500,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Foraging Station",
+        "crafted": [
+          {
+            "itemId": "1886028200",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1935556465": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "711364475",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "282660928",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Flawless Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "1935556465",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1939907236": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "181015293",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Smithing Station",
+        "crafted": [
+          {
+            "itemId": "1939907236",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1948570022": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "28056473",
+            "qty": 20,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "701069699",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Pristine Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "1948570022",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1954280449": [],
+    "1955158156": [],
+    "1960857664": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1344950671",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "1960857664",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1970868786": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1325036828",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Smithing Station",
+        "crafted": [
+          {
+            "itemId": "1970868786",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1971649691": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1801446403",
+            "qty": 1000,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Mining Station",
+        "crafted": [
+          {
+            "itemId": "1971649691",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "1989901185": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "6050001",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "5030002",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Peerless Smithing Station",
+        "crafted": [
+          {
+            "itemId": "1989901185",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "2031494957": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1960721032",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Smithing Station",
+        "crafted": [
+          {
+            "itemId": "2031494957",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "2036554187": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1251374105",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "2036554187",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "2042541414": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "2040002",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Mining Station",
+        "crafted": [
+          {
+            "itemId": "2042541414",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "2050184559": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1930690543",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "2050184559",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "2056394300": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "699238121",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Leatherworking Station",
+        "crafted": [
+          {
+            "itemId": "2056394300",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "2063391815": [],
+    "2090274245": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "2210037",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Scholar Station",
+        "crafted": [
+          {
+            "itemId": "2090274245",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "2090735983": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "3130003",
+            "qty": 500,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Foraging Station",
+        "crafted": [
+          {
+            "itemId": "2090735983",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "2092147632": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "657835389",
+            "qty": 500,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Foraging Station",
+        "crafted": [
+          {
+            "itemId": "2092147632",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "2097156577": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "6030001",
+            "qty": 1000,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Mining Station",
+        "crafted": [
+          {
+            "itemId": "2097156577",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "2112363612": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "6030002",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Masonry Station",
+        "crafted": [
+          {
+            "itemId": "2112363612",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "2115387191": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1614190762",
+            "qty": 1000,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Foraging Station",
+        "crafted": [
+          {
+            "itemId": "2115387191",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "2136010679": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "282660928",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Tailoring Station",
+        "crafted": [
+          {
+            "itemId": "2136010679",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "2139638761": [],
+    "2141814235": [],
+    "2142991097": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "28056473",
+            "qty": 100,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Carpentry Station",
+        "crafted": [
+          {
+            "itemId": "2142991097",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "2146702618": [
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "1020188259",
+            "qty": 10,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Sturdy Scholar Station",
+        "crafted": [
+          {
+            "itemId": "2146702618",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ]
+      }
+    ]
+  }
+}

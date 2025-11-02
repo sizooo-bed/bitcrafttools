@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"Magnificient Carpentry Station","time":2,"stamina":1.75,"lvl":[[1,15]],"tool":[[1,14,1]],"ing":[["1614190762",20],["200654583",20],["333574041",1]]}]

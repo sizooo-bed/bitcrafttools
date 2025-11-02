@@ -1,0 +1,316 @@
+{
+  "resourcesById": {
+    "1040002": {
+      "id": "1040002",
+      "name": "Ferralith Ore Piece",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/FerralithOre.webp",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1050001": {
+      "id": "1050001",
+      "name": "Ferralith Ingot",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/FerralithIngot.webp",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1130003": {
+      "id": "1130003",
+      "name": "Basic Clay Lump",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Clay.webp",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1210037": {
+      "id": "1210037",
+      "name": "Beginner's Stone Carvings",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/StoneCarving.webp",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "2030002": {
+      "id": "2030002",
+      "name": "Simple Brick",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Brick.webp",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "3020003": {
+      "id": "3020003",
+      "name": "Sturdy Plank",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/PlankUntreated.webp",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "3030002": {
+      "id": "3030002",
+      "name": "Sturdy Brick",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Brick.webp",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "3040002": {
+      "id": "3040002",
+      "name": "Emarium Ore Piece",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/EmariumOre.webp",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "3050001": {
+      "id": "3050001",
+      "name": "Emarium Ingot",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/EmariumIngot.webp",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "3070004": {
+      "id": "3070004",
+      "name": "Sturdy Leather",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Leather.webp",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "3210037": {
+      "id": "3210037",
+      "name": "Essential Stone Carvings",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/StoneCarving.webp",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "4020003": {
+      "id": "4020003",
+      "name": "Fine Plank",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/PlankUntreated.webp",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "4030002": {
+      "id": "4030002",
+      "name": "Fine Brick",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Brick.webp",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "4040002": {
+      "id": "4040002",
+      "name": "Elenvar Ore Piece",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/ElenvarOre.webp",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "4050001": {
+      "id": "4050001",
+      "name": "Elenvar Ingot",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/ElenvarIngot.webp",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "4050002": {
+      "id": "4050002",
+      "name": "Elenvar Nails",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Nails.webp",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "4070004": {
+      "id": "4070004",
+      "name": "Fine Leather",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Leather.webp",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "4090002": {
+      "id": "4090002",
+      "name": "Fine Cloth",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Cloth.webp",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "5010001": {
+      "id": "5010001",
+      "name": "Exquisite Wood Log",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Log.webp",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "5020003": {
+      "id": "5020003",
+      "name": "Exquisite Plank",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/PlankUntreated.webp",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "5030001": {
+      "id": "5030001",
+      "name": "Exquisite Pebbles",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Pebbles.webp",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "5030002": {
+      "id": "5030002",
+      "name": "Exquisite Brick",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Brick.webp",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "5040001": {
+      "id": "5040001",
+      "name": "Exquisite Rock",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Rock.webp",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "5070004": {
+      "id": "5070004",
+      "name": "Exquisite Leather",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Leather.webp",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "5090002": {
+      "id": "5090002",
+      "name": "Exquisite Cloth",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Cloth.webp",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "5130001": {
+      "id": "5130001",
+      "name": "Exquisite Plant Fiber",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Plant Fiber.webp",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "5130003": {
+      "id": "5130003",
+      "name": "Exquisite Clay Lump",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Clay.webp",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "5210037": {
+      "id": "5210037",
+      "name": "Advanced Stone Carvings",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/StoneCarving.webp",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "6030002": {
+      "id": "6030002",
+      "name": "Peerless Brick",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Brick.webp",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "6210037": {
+      "id": "6210037",
+      "name": "Comprehensive Stone Carvings",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/StoneCarving.webp",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "813610254": {
+      "id": "813610254",
+      "name": "Ornate Brick",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Brick.webp",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "834413277": {
+      "id": "834413277",
+      "name": "Magnificient Brick",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/Brick.webp",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "849366892": {
+      "id": "849366892",
+      "name": "Aurumite Ore Piece",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/AurumiteOre.webp",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1030159712": {
+      "id": "1030159712",
+      "name": "Exquisite Chemical Catalyst",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/GemDust.webp",
+      "tier": 5,
+      "rarity": 0,
+      "rarityStr": "Default"
+    },
+    "1464752960": {
+      "id": "1464752960",
+      "name": "Celestium Ingot",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/CelestiumIngot.webp",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1703895269": {
+      "id": "1703895269",
+      "name": "Celestium Ore Piece",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/CelestiumOre.webp",
+      "tier": 8,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1847163414": {
+      "id": "1847163414",
+      "name": "Astralite Ore Piece",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/AstraliteOre.webp",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1899017490": {
+      "id": "1899017490",
+      "name": "Aurumite Ingot",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/AurumiteIngot.webp",
+      "tier": 7,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "2069757207": {
+      "id": "2069757207",
+      "name": "Astralite Ingot",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/AstraliteIngot.webp",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common"
+    }
+  }
+}

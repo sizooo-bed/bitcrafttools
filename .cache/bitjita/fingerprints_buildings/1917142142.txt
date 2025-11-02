@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"Flawless Large Chest","time":2,"stamina":1.86,"lvl":[[1,15]],"tool":[[1,14,1]],"ing":[["117329467",8],["46614473",2],["547017087",2]]}]

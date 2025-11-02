@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"Small Sturdy Home","time":2,"stamina":1.03,"lvl":[[1,15]],"tool":[[1,14,1]],"ing":[["3210006",5]]}]

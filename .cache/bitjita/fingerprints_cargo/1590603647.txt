@@ -1,0 +1,1 @@
+[{"out":1,"b":"Rough Foraging Station","ing":[["3130001",1000]]}]

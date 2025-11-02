@@ -140,6 +140,19 @@
     ],
     "11006": [
       {
+        "output_min": 40,
+        "output_max": 40,
+        "ingredients": [
+          {
+            "itemId": "5020003",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Rough Carpentry Station"
+      },
+      {
         "output_min": 20,
         "output_max": 20,
         "ingredients": [
@@ -166,21 +179,8 @@
         "building": "Rough Carpentry Station"
       },
       {
-        "output_min": 30,
-        "output_max": 30,
-        "ingredients": [
-          {
-            "itemId": "5020003",
-            "qty": 1,
-            "name": null,
-            "icon": null
-          }
-        ],
-        "building": "Rough Carpentry Station"
-      },
-      {
-        "output_min": 40,
-        "output_max": 40,
+        "output_min": 50,
+        "output_max": 50,
         "ingredients": [
           {
             "itemId": "6020003",
@@ -218,8 +218,8 @@
         "building": "Rough Carpentry Station"
       },
       {
-        "output_min": 60,
-        "output_max": 60,
+        "output_min": 110,
+        "output_max": 110,
         "ingredients": [
           {
             "itemId": "28056473",
@@ -231,8 +231,8 @@
         "building": "Rough Carpentry Station"
       },
       {
-        "output_min": 80,
-        "output_max": 80,
+        "output_min": 160,
+        "output_max": 160,
         "ingredients": [
           {
             "itemId": "1227914325",
@@ -244,8 +244,8 @@
         "building": "Rough Carpentry Station"
       },
       {
-        "output_min": 100,
-        "output_max": 100,
+        "output_min": 220,
+        "output_max": 220,
         "ingredients": [
           {
             "itemId": "117329467",
@@ -257,8 +257,8 @@
         "building": "Rough Carpentry Station"
       },
       {
-        "output_min": 50,
-        "output_max": 50,
+        "output_min": 80,
+        "output_max": 80,
         "ingredients": [
           {
             "itemId": "1639308227",
@@ -14372,6 +14372,21 @@
         "building": "Ancient Masonry Station"
       }
     ],
+    "75522542": [
+      {
+        "output_min": 10,
+        "output_max": 10,
+        "ingredients": [
+          {
+            "itemId": "1387450581",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Fine Scholar Station"
+      }
+    ],
     "75575786": [
       {
         "output_min": 1,
@@ -15574,7 +15589,7 @@
         "output_max": 15,
         "ingredients": [
           {
-            "itemId": "1498267384",
+            "itemId": "794469085",
             "qty": 1,
             "name": null,
             "icon": null
@@ -15587,7 +15602,7 @@
         "output_max": 15,
         "ingredients": [
           {
-            "itemId": "794469085",
+            "itemId": "1498267384",
             "qty": 1,
             "name": null,
             "icon": null
@@ -18913,11 +18928,11 @@
         "building": "Scrapper's Workbench"
       },
       {
-        "output_min": 50,
-        "output_max": 50,
+        "output_min": 100,
+        "output_max": 100,
         "ingredients": [
           {
-            "itemId": "1721931439",
+            "itemId": "1148687510",
             "qty": 1,
             "name": null,
             "icon": null
@@ -18926,11 +18941,11 @@
         "building": "Scrapper's Workbench"
       },
       {
-        "output_min": 100,
-        "output_max": 100,
+        "output_min": 50,
+        "output_max": 50,
         "ingredients": [
           {
-            "itemId": "1148687510",
+            "itemId": "1721931439",
             "qty": 1,
             "name": null,
             "icon": null
@@ -19112,7 +19127,7 @@
         "output_max": 500,
         "ingredients": [
           {
-            "itemId": "1745371881",
+            "itemId": "1092545496",
             "qty": 1,
             "name": null,
             "icon": null
@@ -19125,7 +19140,7 @@
         "output_max": 500,
         "ingredients": [
           {
-            "itemId": "1092545496",
+            "itemId": "1745371881",
             "qty": 1,
             "name": null,
             "icon": null
@@ -19147,11 +19162,11 @@
         "building": "Scrapper's Workbench"
       },
       {
-        "output_min": 15,
-        "output_max": 15,
+        "output_min": 150,
+        "output_max": 150,
         "ingredients": [
           {
-            "itemId": "1852277700",
+            "itemId": "1046857158",
             "qty": 1,
             "name": null,
             "icon": null
@@ -19160,11 +19175,11 @@
         "building": "Scrapper's Workbench"
       },
       {
-        "output_min": 150,
-        "output_max": 150,
+        "output_min": 15,
+        "output_max": 15,
         "ingredients": [
           {
-            "itemId": "1046857158",
+            "itemId": "1852277700",
             "qty": 1,
             "name": null,
             "icon": null
@@ -19281,7 +19296,7 @@
         "output_max": 50,
         "ingredients": [
           {
-            "itemId": "135908579",
+            "itemId": "1233539858",
             "qty": 1,
             "name": null,
             "icon": null
@@ -19294,7 +19309,7 @@
         "output_max": 50,
         "ingredients": [
           {
-            "itemId": "1233539858",
+            "itemId": "135908579",
             "qty": 1,
             "name": null,
             "icon": null
@@ -19606,7 +19621,7 @@
         "output_max": 300,
         "ingredients": [
           {
-            "itemId": "1836388947",
+            "itemId": "1659555975",
             "qty": 1,
             "name": null,
             "icon": null
@@ -19619,7 +19634,7 @@
         "output_max": 300,
         "ingredients": [
           {
-            "itemId": "1659555975",
+            "itemId": "1836388947",
             "qty": 1,
             "name": null,
             "icon": null
@@ -23455,6 +23470,21 @@
         "building": "Peerless Smithing Station"
       }
     ],
+    "188244245": [
+      {
+        "output_min": 10,
+        "output_max": 10,
+        "ingredients": [
+          {
+            "itemId": "905786066",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Magnificient Scholar Station"
+      }
+    ],
     "188418007": [
       {
         "output_min": 1,
@@ -27241,6 +27271,21 @@
         "building": "Rough Leatherworking Station"
       }
     ],
+    "259219910": [
+      {
+        "output_min": 10,
+        "output_max": 10,
+        "ingredients": [
+          {
+            "itemId": "2036617800",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Exquisite Scholar Station"
+      }
+    ],
     "259674314": [
       {
         "output_min": 1,
@@ -29990,7 +30035,7 @@
         "output_max": 3,
         "ingredients": [
           {
-            "itemId": "323075828",
+            "itemId": "1316254367",
             "qty": 1,
             "name": null,
             "icon": null
@@ -30003,7 +30048,7 @@
         "output_max": 3,
         "ingredients": [
           {
-            "itemId": "1316254367",
+            "itemId": "323075828",
             "qty": 1,
             "name": null,
             "icon": null
@@ -35531,7 +35576,7 @@
             "icon": null
           },
           {
-            "itemId": "21938971",
+            "itemId": "1181587439",
             "qty": 10,
             "name": null,
             "icon": null
@@ -35550,7 +35595,7 @@
             "icon": null
           },
           {
-            "itemId": "1181587439",
+            "itemId": "21938971",
             "qty": 10,
             "name": null,
             "icon": null
@@ -38687,19 +38732,6 @@
         "output_max": 150,
         "ingredients": [
           {
-            "itemId": "1850616771",
-            "qty": 1,
-            "name": null,
-            "icon": null
-          }
-        ],
-        "building": "Scrapper's Workbench"
-      },
-      {
-        "output_min": 150,
-        "output_max": 150,
-        "ingredients": [
-          {
             "itemId": "147675237",
             "qty": 1,
             "name": null,
@@ -38727,6 +38759,19 @@
         "ingredients": [
           {
             "itemId": "87520839",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Scrapper's Workbench"
+      },
+      {
+        "output_min": 150,
+        "output_max": 150,
+        "ingredients": [
+          {
+            "itemId": "1850616771",
             "qty": 1,
             "name": null,
             "icon": null
@@ -38774,11 +38819,11 @@
         "building": "Scrapper's Workbench"
       },
       {
-        "output_min": 100,
-        "output_max": 100,
+        "output_min": 50,
+        "output_max": 50,
         "ingredients": [
           {
-            "itemId": "1851064756",
+            "itemId": "1252807548",
             "qty": 1,
             "name": null,
             "icon": null
@@ -38787,11 +38832,11 @@
         "building": "Scrapper's Workbench"
       },
       {
-        "output_min": 50,
-        "output_max": 50,
+        "output_min": 100,
+        "output_max": 100,
         "ingredients": [
           {
-            "itemId": "1252807548",
+            "itemId": "1851064756",
             "qty": 1,
             "name": null,
             "icon": null
@@ -39506,7 +39551,7 @@
         "output_max": 3,
         "ingredients": [
           {
-            "itemId": "811057195",
+            "itemId": "2016631639",
             "qty": 1,
             "name": null,
             "icon": null
@@ -39519,7 +39564,7 @@
         "output_max": 3,
         "ingredients": [
           {
-            "itemId": "2016631639",
+            "itemId": "811057195",
             "qty": 1,
             "name": null,
             "icon": null
@@ -40677,6 +40722,21 @@
           }
         ],
         "building": "Rough Leatherworking Station"
+      }
+    ],
+    "471800341": [
+      {
+        "output_min": 10,
+        "output_max": 10,
+        "ingredients": [
+          {
+            "itemId": "335321809",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Pristine Scholar Station"
       }
     ],
     "471802228": [
@@ -45005,19 +45065,6 @@
         "building": "Scrapper's Workbench"
       },
       {
-        "output_min": 100,
-        "output_max": 100,
-        "ingredients": [
-          {
-            "itemId": "559085155",
-            "qty": 1,
-            "name": null,
-            "icon": null
-          }
-        ],
-        "building": "Scrapper's Workbench"
-      },
-      {
         "output_min": 50,
         "output_max": 50,
         "ingredients": [
@@ -45036,6 +45083,19 @@
         "ingredients": [
           {
             "itemId": "1596257610",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Scrapper's Workbench"
+      },
+      {
+        "output_min": 100,
+        "output_max": 100,
+        "ingredients": [
+          {
+            "itemId": "559085155",
             "qty": 1,
             "name": null,
             "icon": null
@@ -45148,6 +45208,19 @@
         "building": "Scrapper's Workbench"
       },
       {
+        "output_min": 15,
+        "output_max": 15,
+        "ingredients": [
+          {
+            "itemId": "608227572",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Scrapper's Workbench"
+      },
+      {
         "output_min": 150,
         "output_max": 150,
         "ingredients": [
@@ -45166,19 +45239,6 @@
         "ingredients": [
           {
             "itemId": "2042487657",
-            "qty": 1,
-            "name": null,
-            "icon": null
-          }
-        ],
-        "building": "Scrapper's Workbench"
-      },
-      {
-        "output_min": 15,
-        "output_max": 15,
-        "ingredients": [
-          {
-            "itemId": "608227572",
             "qty": 1,
             "name": null,
             "icon": null
@@ -45343,32 +45403,6 @@
         "building": "Scrapper's Workbench"
       },
       {
-        "output_min": 15,
-        "output_max": 15,
-        "ingredients": [
-          {
-            "itemId": "1833960329",
-            "qty": 1,
-            "name": null,
-            "icon": null
-          }
-        ],
-        "building": "Scrapper's Workbench"
-      },
-      {
-        "output_min": 15,
-        "output_max": 15,
-        "ingredients": [
-          {
-            "itemId": "492777521",
-            "qty": 1,
-            "name": null,
-            "icon": null
-          }
-        ],
-        "building": "Scrapper's Workbench"
-      },
-      {
         "output_min": 150,
         "output_max": 150,
         "ingredients": [
@@ -45386,7 +45420,33 @@
         "output_max": 15,
         "ingredients": [
           {
+            "itemId": "1833960329",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Scrapper's Workbench"
+      },
+      {
+        "output_min": 15,
+        "output_max": 15,
+        "ingredients": [
+          {
             "itemId": "930957245",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Scrapper's Workbench"
+      },
+      {
+        "output_min": 15,
+        "output_max": 15,
+        "ingredients": [
+          {
+            "itemId": "492777521",
             "qty": 1,
             "name": null,
             "icon": null
@@ -49156,7 +49216,7 @@
         "output_max": 150,
         "ingredients": [
           {
-            "itemId": "1797301511",
+            "itemId": "1125854261",
             "qty": 1,
             "name": null,
             "icon": null
@@ -49169,7 +49229,7 @@
         "output_max": 150,
         "ingredients": [
           {
-            "itemId": "1125854261",
+            "itemId": "1797301511",
             "qty": 1,
             "name": null,
             "icon": null
@@ -49533,19 +49593,6 @@
         "output_max": 50,
         "ingredients": [
           {
-            "itemId": "1113568916",
-            "qty": 1,
-            "name": null,
-            "icon": null
-          }
-        ],
-        "building": "Scrapper's Workbench"
-      },
-      {
-        "output_min": 50,
-        "output_max": 50,
-        "ingredients": [
-          {
             "itemId": "1423379444",
             "qty": 1,
             "name": null,
@@ -49560,6 +49607,19 @@
         "ingredients": [
           {
             "itemId": "1777096041",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Scrapper's Workbench"
+      },
+      {
+        "output_min": 50,
+        "output_max": 50,
+        "ingredients": [
+          {
+            "itemId": "1113568916",
             "qty": 1,
             "name": null,
             "icon": null
@@ -49715,7 +49775,7 @@
         "output_max": 50,
         "ingredients": [
           {
-            "itemId": "1530912949",
+            "itemId": "840414886",
             "qty": 1,
             "name": null,
             "icon": null
@@ -49728,20 +49788,7 @@
         "output_max": 50,
         "ingredients": [
           {
-            "itemId": "840414886",
-            "qty": 1,
-            "name": null,
-            "icon": null
-          }
-        ],
-        "building": "Scrapper's Workbench"
-      },
-      {
-        "output_min": 15,
-        "output_max": 15,
-        "ingredients": [
-          {
-            "itemId": "215727906",
+            "itemId": "1530912949",
             "qty": 1,
             "name": null,
             "icon": null
@@ -49755,6 +49802,19 @@
         "ingredients": [
           {
             "itemId": "949008456",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Scrapper's Workbench"
+      },
+      {
+        "output_min": 15,
+        "output_max": 15,
+        "ingredients": [
+          {
+            "itemId": "215727906",
             "qty": 1,
             "name": null,
             "icon": null
@@ -50404,7 +50464,7 @@
         "output_max": 3,
         "ingredients": [
           {
-            "itemId": "1054319378",
+            "itemId": "2138810972",
             "qty": 1,
             "name": null,
             "icon": null
@@ -50417,7 +50477,7 @@
         "output_max": 3,
         "ingredients": [
           {
-            "itemId": "2138810972",
+            "itemId": "1054319378",
             "qty": 1,
             "name": null,
             "icon": null
@@ -50625,7 +50685,7 @@
         "output_max": 1,
         "ingredients": [
           {
-            "itemId": "7277222",
+            "itemId": "2052070652",
             "qty": 1,
             "name": null,
             "icon": null
@@ -50638,7 +50698,7 @@
         "output_max": 1,
         "ingredients": [
           {
-            "itemId": "2052070652",
+            "itemId": "7277222",
             "qty": 1,
             "name": null,
             "icon": null
@@ -52703,6 +52763,21 @@
           }
         ],
         "building": "Ornate Fishing Station"
+      }
+    ],
+    "619209867": [
+      {
+        "output_min": 10,
+        "output_max": 10,
+        "ingredients": [
+          {
+            "itemId": "383751483",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Peerless Scholar Station"
       }
     ],
     "620394779": [
@@ -62238,7 +62313,7 @@
         "output_max": 150,
         "ingredients": [
           {
-            "itemId": "1564313443",
+            "itemId": "79211068",
             "qty": 1,
             "name": null,
             "icon": null
@@ -62251,7 +62326,7 @@
         "output_max": 150,
         "ingredients": [
           {
-            "itemId": "79211068",
+            "itemId": "1564313443",
             "qty": 1,
             "name": null,
             "icon": null
@@ -62368,7 +62443,7 @@
         "output_max": 15,
         "ingredients": [
           {
-            "itemId": "1394009161",
+            "itemId": "115197730",
             "qty": 1,
             "name": null,
             "icon": null
@@ -62381,7 +62456,7 @@
         "output_max": 15,
         "ingredients": [
           {
-            "itemId": "115197730",
+            "itemId": "1394009161",
             "qty": 1,
             "name": null,
             "icon": null
@@ -62472,7 +62547,7 @@
         "output_max": 500,
         "ingredients": [
           {
-            "itemId": "555609069",
+            "itemId": "239386833",
             "qty": 1,
             "name": null,
             "icon": null
@@ -62485,7 +62560,7 @@
         "output_max": 500,
         "ingredients": [
           {
-            "itemId": "239386833",
+            "itemId": "555609069",
             "qty": 1,
             "name": null,
             "icon": null
@@ -62572,11 +62647,11 @@
         "building": "Scrapper's Workbench"
       },
       {
-        "output_min": 150,
-        "output_max": 150,
+        "output_min": 15,
+        "output_max": 15,
         "ingredients": [
           {
-            "itemId": "1899347170",
+            "itemId": "261763657",
             "qty": 1,
             "name": null,
             "icon": null
@@ -62585,11 +62660,11 @@
         "building": "Scrapper's Workbench"
       },
       {
-        "output_min": 15,
-        "output_max": 15,
+        "output_min": 150,
+        "output_max": 150,
         "ingredients": [
           {
-            "itemId": "261763657",
+            "itemId": "1899347170",
             "qty": 1,
             "name": null,
             "icon": null
@@ -68621,25 +68696,6 @@
         "output_max": 1,
         "ingredients": [
           {
-            "itemId": "687015665",
-            "qty": 1,
-            "name": null,
-            "icon": null
-          },
-          {
-            "itemId": "4070004",
-            "qty": 2,
-            "name": null,
-            "icon": null
-          }
-        ],
-        "building": "Fine Leatherworking Station"
-      },
-      {
-        "output_min": 1,
-        "output_max": 1,
-        "ingredients": [
-          {
             "itemId": "1576306916",
             "qty": 1,
             "name": null,
@@ -68659,6 +68715,25 @@
           }
         ],
         "building": "Scrapper's Workbench"
+      },
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "687015665",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "4070004",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Fine Leatherworking Station"
       }
     ],
     "894623392": [
@@ -69897,7 +69972,7 @@
         "output_max": 1,
         "ingredients": [
           {
-            "itemId": "1644135836",
+            "itemId": "1413938165",
             "qty": 1,
             "name": null,
             "icon": null
@@ -69910,7 +69985,7 @@
         "output_max": 1,
         "ingredients": [
           {
-            "itemId": "1413938165",
+            "itemId": "1644135836",
             "qty": 1,
             "name": null,
             "icon": null
@@ -72045,7 +72120,7 @@
         "output_max": 15,
         "ingredients": [
           {
-            "itemId": "265703470",
+            "itemId": "657331360",
             "qty": 1,
             "name": null,
             "icon": null
@@ -72058,7 +72133,7 @@
         "output_max": 15,
         "ingredients": [
           {
-            "itemId": "657331360",
+            "itemId": "265703470",
             "qty": 1,
             "name": null,
             "icon": null
@@ -72072,19 +72147,6 @@
         "ingredients": [
           {
             "itemId": "1908911516",
-            "qty": 1,
-            "name": null,
-            "icon": null
-          }
-        ],
-        "building": "Scrapper's Workbench"
-      },
-      {
-        "output_min": 150,
-        "output_max": 150,
-        "ingredients": [
-          {
-            "itemId": "1565007683",
             "qty": 1,
             "name": null,
             "icon": null
@@ -72111,6 +72173,19 @@
         "ingredients": [
           {
             "itemId": "1564315145",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Scrapper's Workbench"
+      },
+      {
+        "output_min": 150,
+        "output_max": 150,
+        "ingredients": [
+          {
+            "itemId": "1565007683",
             "qty": 1,
             "name": null,
             "icon": null
@@ -72188,7 +72263,7 @@
         "output_max": 50,
         "ingredients": [
           {
-            "itemId": "458161936",
+            "itemId": "1352289490",
             "qty": 1,
             "name": null,
             "icon": null
@@ -72201,7 +72276,7 @@
         "output_max": 50,
         "ingredients": [
           {
-            "itemId": "1352289490",
+            "itemId": "458161936",
             "qty": 1,
             "name": null,
             "icon": null
@@ -72448,7 +72523,7 @@
         "output_max": 3,
         "ingredients": [
           {
-            "itemId": "255042680",
+            "itemId": "1727145041",
             "qty": 1,
             "name": null,
             "icon": null
@@ -72461,7 +72536,7 @@
         "output_max": 3,
         "ingredients": [
           {
-            "itemId": "1727145041",
+            "itemId": "255042680",
             "qty": 1,
             "name": null,
             "icon": null
@@ -72695,7 +72770,7 @@
         "output_max": 1,
         "ingredients": [
           {
-            "itemId": "354891578",
+            "itemId": "1828085396",
             "qty": 1,
             "name": null,
             "icon": null
@@ -72708,7 +72783,7 @@
         "output_max": 1,
         "ingredients": [
           {
-            "itemId": "1828085396",
+            "itemId": "354891578",
             "qty": 1,
             "name": null,
             "icon": null
@@ -74857,7 +74932,7 @@
         "output_max": 50,
         "ingredients": [
           {
-            "itemId": "590784125",
+            "itemId": "209149529",
             "qty": 1,
             "name": null,
             "icon": null
@@ -74870,7 +74945,7 @@
         "output_max": 50,
         "ingredients": [
           {
-            "itemId": "209149529",
+            "itemId": "590784125",
             "qty": 1,
             "name": null,
             "icon": null
@@ -77554,7 +77629,7 @@
             "icon": null
           },
           {
-            "itemId": "5100008",
+            "itemId": "5100005",
             "qty": 10,
             "name": null,
             "icon": null
@@ -77573,7 +77648,7 @@
             "icon": null
           },
           {
-            "itemId": "5100005",
+            "itemId": "5100008",
             "qty": 10,
             "name": null,
             "icon": null
@@ -80154,19 +80229,6 @@
         "output_max": 3,
         "ingredients": [
           {
-            "itemId": "482209661",
-            "qty": 1,
-            "name": null,
-            "icon": null
-          }
-        ],
-        "building": "Scrapper's Workbench"
-      },
-      {
-        "output_min": 3,
-        "output_max": 3,
-        "ingredients": [
-          {
             "itemId": "1043616593",
             "qty": 1,
             "name": null,
@@ -80180,7 +80242,7 @@
         "output_max": 3,
         "ingredients": [
           {
-            "itemId": "623683709",
+            "itemId": "482209661",
             "qty": 1,
             "name": null,
             "icon": null
@@ -80194,6 +80256,19 @@
         "ingredients": [
           {
             "itemId": "1460999060",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Scrapper's Workbench"
+      },
+      {
+        "output_min": 3,
+        "output_max": 3,
+        "ingredients": [
+          {
+            "itemId": "623683709",
             "qty": 1,
             "name": null,
             "icon": null
@@ -81743,7 +81818,7 @@
         "output_max": 50,
         "ingredients": [
           {
-            "itemId": "806412926",
+            "itemId": "2126575163",
             "qty": 1,
             "name": null,
             "icon": null
@@ -81756,7 +81831,7 @@
         "output_max": 50,
         "ingredients": [
           {
-            "itemId": "2126575163",
+            "itemId": "806412926",
             "qty": 1,
             "name": null,
             "icon": null
@@ -82536,7 +82611,7 @@
         "output_max": 3,
         "ingredients": [
           {
-            "itemId": "975181088",
+            "itemId": "450629579",
             "qty": 1,
             "name": null,
             "icon": null
@@ -82549,7 +82624,7 @@
         "output_max": 3,
         "ingredients": [
           {
-            "itemId": "450629579",
+            "itemId": "975181088",
             "qty": 1,
             "name": null,
             "icon": null
@@ -86009,6 +86084,21 @@
         "building": "Scrapper's Workbench"
       }
     ],
+    "1108393180": [
+      {
+        "output_min": 10,
+        "output_max": 10,
+        "ingredients": [
+          {
+            "itemId": "2080555135",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Ornate Scholar Station"
+      }
+    ],
     "1110203180": [
       {
         "output_min": 1,
@@ -87316,7 +87406,7 @@
         "output_max": 3,
         "ingredients": [
           {
-            "itemId": "882022228",
+            "itemId": "280268323",
             "qty": 1,
             "name": null,
             "icon": null
@@ -87329,7 +87419,7 @@
         "output_max": 3,
         "ingredients": [
           {
-            "itemId": "280268323",
+            "itemId": "882022228",
             "qty": 1,
             "name": null,
             "icon": null
@@ -97949,7 +98039,7 @@
         "output_max": 9,
         "ingredients": [
           {
-            "itemId": "301865969",
+            "itemId": "479534285",
             "qty": 1,
             "name": null,
             "icon": null
@@ -97962,7 +98052,7 @@
         "output_max": 9,
         "ingredients": [
           {
-            "itemId": "479534285",
+            "itemId": "301865969",
             "qty": 1,
             "name": null,
             "icon": null
@@ -103249,11 +103339,11 @@
         "building": "Scrapper's Workbench"
       },
       {
-        "output_min": 300,
-        "output_max": 300,
+        "output_min": 30,
+        "output_max": 30,
         "ingredients": [
           {
-            "itemId": "1023610892",
+            "itemId": "1121068712",
             "qty": 1,
             "name": null,
             "icon": null
@@ -103262,11 +103352,11 @@
         "building": "Scrapper's Workbench"
       },
       {
-        "output_min": 30,
-        "output_max": 30,
+        "output_min": 300,
+        "output_max": 300,
         "ingredients": [
           {
-            "itemId": "1121068712",
+            "itemId": "1023610892",
             "qty": 1,
             "name": null,
             "icon": null
@@ -103357,7 +103447,7 @@
         "output_max": 500,
         "ingredients": [
           {
-            "itemId": "1680521255",
+            "itemId": "1835535401",
             "qty": 1,
             "name": null,
             "icon": null
@@ -103370,7 +103460,7 @@
         "output_max": 500,
         "ingredients": [
           {
-            "itemId": "1835535401",
+            "itemId": "1680521255",
             "qty": 1,
             "name": null,
             "icon": null
@@ -114731,7 +114821,7 @@
             "icon": null
           },
           {
-            "itemId": "2115422084",
+            "itemId": "1008417993",
             "qty": 10,
             "name": null,
             "icon": null
@@ -114750,7 +114840,7 @@
             "icon": null
           },
           {
-            "itemId": "1008417993",
+            "itemId": "2115422084",
             "qty": 10,
             "name": null,
             "icon": null
@@ -115032,7 +115122,7 @@
         "output_max": 150,
         "ingredients": [
           {
-            "itemId": "683322490",
+            "itemId": "1044047269",
             "qty": 1,
             "name": null,
             "icon": null
@@ -115045,7 +115135,7 @@
         "output_max": 150,
         "ingredients": [
           {
-            "itemId": "1044047269",
+            "itemId": "683322490",
             "qty": 1,
             "name": null,
             "icon": null
@@ -115071,7 +115161,7 @@
         "output_max": 500,
         "ingredients": [
           {
-            "itemId": "852901239",
+            "itemId": "428362059",
             "qty": 1,
             "name": null,
             "icon": null
@@ -115084,7 +115174,7 @@
         "output_max": 500,
         "ingredients": [
           {
-            "itemId": "428362059",
+            "itemId": "852901239",
             "qty": 1,
             "name": null,
             "icon": null
@@ -115240,7 +115330,7 @@
         "output_max": 500,
         "ingredients": [
           {
-            "itemId": "1545844636",
+            "itemId": "292695634",
             "qty": 1,
             "name": null,
             "icon": null
@@ -115253,7 +115343,7 @@
         "output_max": 500,
         "ingredients": [
           {
-            "itemId": "292695634",
+            "itemId": "1545844636",
             "qty": 1,
             "name": null,
             "icon": null
@@ -115656,7 +115746,7 @@
         "output_max": 3,
         "ingredients": [
           {
-            "itemId": "1598465065",
+            "itemId": "891693634",
             "qty": 1,
             "name": null,
             "icon": null
@@ -115669,7 +115759,7 @@
         "output_max": 3,
         "ingredients": [
           {
-            "itemId": "891693634",
+            "itemId": "1598465065",
             "qty": 1,
             "name": null,
             "icon": null
@@ -115812,7 +115902,7 @@
         "output_max": 1,
         "ingredients": [
           {
-            "itemId": "1297341889",
+            "itemId": "688829506",
             "qty": 1,
             "name": null,
             "icon": null
@@ -115825,7 +115915,7 @@
         "output_max": 1,
         "ingredients": [
           {
-            "itemId": "688829506",
+            "itemId": "1297341889",
             "qty": 1,
             "name": null,
             "icon": null
@@ -122732,6 +122822,21 @@
         "building": "Scrapper's Workbench"
       }
     ],
+    "1713364649": [
+      {
+        "output_min": 10,
+        "output_max": 10,
+        "ingredients": [
+          {
+            "itemId": "1598535119",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Flawless Scholar Station"
+      }
+    ],
     "1713750898": [
       {
         "output_min": 1,
@@ -124151,11 +124256,11 @@
         "building": "Scrapper's Workbench"
       },
       {
-        "output_min": 150,
-        "output_max": 150,
+        "output_min": 15,
+        "output_max": 15,
         "ingredients": [
           {
-            "itemId": "379831807",
+            "itemId": "738009373",
             "qty": 1,
             "name": null,
             "icon": null
@@ -124164,11 +124269,11 @@
         "building": "Scrapper's Workbench"
       },
       {
-        "output_min": 15,
-        "output_max": 15,
+        "output_min": 150,
+        "output_max": 150,
         "ingredients": [
           {
-            "itemId": "738009373",
+            "itemId": "379831807",
             "qty": 1,
             "name": null,
             "icon": null
@@ -124337,7 +124442,7 @@
         "output_max": 6,
         "ingredients": [
           {
-            "itemId": "239180154",
+            "itemId": "1026268107",
             "qty": 1,
             "name": null,
             "icon": null
@@ -124350,7 +124455,7 @@
         "output_max": 6,
         "ingredients": [
           {
-            "itemId": "1026268107",
+            "itemId": "239180154",
             "qty": 1,
             "name": null,
             "icon": null
@@ -124597,7 +124702,7 @@
         "output_max": 9,
         "ingredients": [
           {
-            "itemId": "409676905",
+            "itemId": "436863169",
             "qty": 1,
             "name": null,
             "icon": null
@@ -124610,7 +124715,7 @@
         "output_max": 9,
         "ingredients": [
           {
-            "itemId": "436863169",
+            "itemId": "409676905",
             "qty": 1,
             "name": null,
             "icon": null
@@ -124792,7 +124897,7 @@
         "output_max": 3,
         "ingredients": [
           {
-            "itemId": "911801792",
+            "itemId": "516841544",
             "qty": 1,
             "name": null,
             "icon": null
@@ -124805,7 +124910,7 @@
         "output_max": 3,
         "ingredients": [
           {
-            "itemId": "516841544",
+            "itemId": "911801792",
             "qty": 1,
             "name": null,
             "icon": null
@@ -128587,6 +128692,19 @@
         "output_max": 50,
         "ingredients": [
           {
+            "itemId": "1901286144",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Scrapper's Workbench"
+      },
+      {
+        "output_min": 50,
+        "output_max": 50,
+        "ingredients": [
+          {
             "itemId": "1134503739",
             "qty": 1,
             "name": null,
@@ -128601,19 +128719,6 @@
         "ingredients": [
           {
             "itemId": "914845320",
-            "qty": 1,
-            "name": null,
-            "icon": null
-          }
-        ],
-        "building": "Scrapper's Workbench"
-      },
-      {
-        "output_min": 50,
-        "output_max": 50,
-        "ingredients": [
-          {
-            "itemId": "1901286144",
             "qty": 1,
             "name": null,
             "icon": null
@@ -128652,7 +128757,7 @@
         "output_max": 150,
         "ingredients": [
           {
-            "itemId": "1703771822",
+            "itemId": "711847037",
             "qty": 1,
             "name": null,
             "icon": null
@@ -128665,7 +128770,7 @@
         "output_max": 150,
         "ingredients": [
           {
-            "itemId": "711847037",
+            "itemId": "1703771822",
             "qty": 1,
             "name": null,
             "icon": null
@@ -129120,19 +129225,6 @@
         "output_max": 3,
         "ingredients": [
           {
-            "itemId": "2147367716",
-            "qty": 1,
-            "name": null,
-            "icon": null
-          }
-        ],
-        "building": "Scrapper's Workbench"
-      },
-      {
-        "output_min": 3,
-        "output_max": 3,
-        "ingredients": [
-          {
             "itemId": "1699265042",
             "qty": 1,
             "name": null,
@@ -129146,7 +129238,7 @@
         "output_max": 3,
         "ingredients": [
           {
-            "itemId": "749563560",
+            "itemId": "2147367716",
             "qty": 1,
             "name": null,
             "icon": null
@@ -129160,6 +129252,19 @@
         "ingredients": [
           {
             "itemId": "2086853157",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Scrapper's Workbench"
+      },
+      {
+        "output_min": 3,
+        "output_max": 3,
+        "ingredients": [
+          {
+            "itemId": "749563560",
             "qty": 1,
             "name": null,
             "icon": null
@@ -129328,7 +129433,7 @@
         "output_max": 1,
         "ingredients": [
           {
-            "itemId": "691592949",
+            "itemId": "1845657486",
             "qty": 1,
             "name": null,
             "icon": null
@@ -129341,7 +129446,7 @@
         "output_max": 1,
         "ingredients": [
           {
-            "itemId": "1845657486",
+            "itemId": "691592949",
             "qty": 1,
             "name": null,
             "icon": null
@@ -129658,6 +129763,25 @@
         "output_max": 1,
         "ingredients": [
           {
+            "itemId": "13906573",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "3050001",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Sturdy Smithing Station"
+      },
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
             "itemId": "81763531",
             "qty": 1,
             "name": null,
@@ -129677,25 +129801,6 @@
           }
         ],
         "building": "Scrapper's Workbench"
-      },
-      {
-        "output_min": 1,
-        "output_max": 1,
-        "ingredients": [
-          {
-            "itemId": "13906573",
-            "qty": 1,
-            "name": null,
-            "icon": null
-          },
-          {
-            "itemId": "3050001",
-            "qty": 1,
-            "name": null,
-            "icon": null
-          }
-        ],
-        "building": "Sturdy Smithing Station"
       }
     ],
     "1776521022": [
@@ -139925,31 +140030,6 @@
         "output_max": 1,
         "ingredients": [
           {
-            "itemId": "219541265",
-            "qty": 1,
-            "name": null,
-            "icon": null
-          },
-          {
-            "itemId": "1069959598",
-            "qty": 30,
-            "name": null,
-            "icon": null
-          },
-          {
-            "itemId": "98643046",
-            "qty": 2,
-            "name": null,
-            "icon": null
-          }
-        ],
-        "building": "Scrapper's Workbench"
-      },
-      {
-        "output_min": 1,
-        "output_max": 1,
-        "ingredients": [
-          {
             "itemId": "1352602844",
             "qty": 1,
             "name": null,
@@ -139969,6 +140049,31 @@
           }
         ],
         "building": "Fine Tailoring Station"
+      },
+      {
+        "output_min": 1,
+        "output_max": 1,
+        "ingredients": [
+          {
+            "itemId": "219541265",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "1069959598",
+            "qty": 30,
+            "name": null,
+            "icon": null
+          },
+          {
+            "itemId": "98643046",
+            "qty": 2,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Scrapper's Workbench"
       }
     ],
     "1974915222": [
@@ -140545,7 +140650,7 @@
         "output_max": 3,
         "ingredients": [
           {
-            "itemId": "964065209",
+            "itemId": "1445561519",
             "qty": 1,
             "name": null,
             "icon": null
@@ -140558,7 +140663,7 @@
         "output_max": 3,
         "ingredients": [
           {
-            "itemId": "1445561519",
+            "itemId": "964065209",
             "qty": 1,
             "name": null,
             "icon": null
@@ -141907,6 +142012,21 @@
           }
         ],
         "building": "Cooking Fire"
+      }
+    ],
+    "2004706237": [
+      {
+        "output_min": 10,
+        "output_max": 10,
+        "ingredients": [
+          {
+            "itemId": "1249122434",
+            "qty": 1,
+            "name": null,
+            "icon": null
+          }
+        ],
+        "building": "Sturdy Scholar Station"
       }
     ],
     "2004809926": [

@@ -12,8 +12,13 @@
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"sync:full": "cross-env MODE=full CONCURRENCY=10 CACHE_TTL_DAYS=7 FAST_ICONS=true DOWNLOAD_ICONS=false node scripts/fetch-bitjita.mjs",
     	"sync:update": "cross-env MODE=update CONCURRENCY=10 CACHE_TTL_DAYS=1 FAST_ICONS=true DOWNLOAD_ICONS=false SKIP_UNCHANGED=true node scripts/fetch-bitjita.mjs",
-    	"sync:icons": "cross-env MODE=full CONCURRENCY=8 DOWNLOAD_ICONS=true FAST_ICONS=false node scripts/fetch-bitjita.mjs"
-		
+    	"sync:icons": "cross-env MODE=full CONCURRENCY=8 DOWNLOAD_ICONS=true FAST_ICONS=false node scripts/fetch-bitjita.mjs",
+		"sync:cargo:full": "cross-env MODE=full CONCURRENCY=10 CACHE_TTL_DAYS=7 FAST_ICONS=true DOWNLOAD_ICONS=false node scripts/fetch-bitjita-cargos.mjs",
+    	"sync:cargo:update": "cross-env MODE=update CONCURRENCY=10 CACHE_TTL_DAYS=1 FAST_ICONS=true DOWNLOAD_ICONS=false SKIP_UNCHANGED=true node scripts/fetch-bitjita-cargos.mjs",
+    	"sync:cargo:icons": "cross-env MODE=full CONCURRENCY=8 DOWNLOAD_ICONS=true FAST_ICONS=false node scripts/fetch-bitjita-cargos.mjs",
+		"sync:buildings:full": "cross-env MODE=full CONCURRENCY=10 CACHE_TTL_DAYS=7 FAST_ICONS=true DOWNLOAD_ICONS=false node scripts/fetch-bitjita-buildings.mjs",
+    	"sync:buildings:update": "cross-env MODE=update CONCURRENCY=10 CACHE_TTL_DAYS=1 FAST_ICONS=true DOWNLOAD_ICONS=false SKIP_UNCHANGED=true node scripts/fetch-bitjita-buildings.mjs",
+    	"sync:buildings:icons": "cross-env MODE=full CONCURRENCY=8 DOWNLOAD_ICONS=true FAST_ICONS=false node scripts/fetch-bitjita-buildings.mjs"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-auto": "^6.0.0",

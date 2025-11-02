@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"Fall White Picket Fence","time":2,"stamina":0.75,"lvl":[[1,15]],"tool":[[1,14,1]],"ing":[["1345922916",1]]}]

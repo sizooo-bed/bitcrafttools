@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"T2 Prefab Ruin Entrance1","time":2,"stamina":0.89,"lvl":[[1,15]],"tool":[],"ing":[["1",1]]}]

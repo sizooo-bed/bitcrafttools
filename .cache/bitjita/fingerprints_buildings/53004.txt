@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"Large Sturdy Townhouse","time":2,"stamina":1.03,"lvl":[[1,15]],"tool":[[1,14,1]],"ing":[["3050002",20],["3070004",8],["3210006",15]]}]

@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"Fine Large Chest","time":2,"stamina":1.16,"lvl":[[1,15]],"tool":[[1,14,1]],"ing":[["4020003",8],["4050002",2],["4090004",2]]}]

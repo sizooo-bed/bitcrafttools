@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"Crude Workbench","time":2,"stamina":0.75,"lvl":[[1,15]],"tool":[],"ing":[["11001",8]]}]

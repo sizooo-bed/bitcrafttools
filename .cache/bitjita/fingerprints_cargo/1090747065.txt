@@ -1,0 +1,1 @@
+[{"out":1,"b":"Sturdy Leatherworking Station","ing":[["2090002",2],["3070004",10]]}]

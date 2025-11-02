@@ -1,0 +1,852 @@
+{
+  "resourcesById": {
+    "1": {
+      "id": "1",
+      "name": "Hex Coin",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Items/HexCoin[,3,10,500].webp",
+      "tier": -1,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "4104": {
+      "id": "4104",
+      "name": "Schematic: Heimlich's House",
+      "iconAssetName": "/icons/GeneratedIcons/Items/SchematicGeneric.webp",
+      "tier": -1,
+      "rarity": 6,
+      "rarityStr": "Mythic"
+    },
+    "11001": {
+      "id": "11001",
+      "name": "Stick",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Stick.webp",
+      "tier": -1,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1030025": {
+      "id": "1030025",
+      "name": "Rough Forester's Pot",
+      "iconAssetName": "/icons/GeneratedIcons/Items/PlantersPot.webp",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1050001": {
+      "id": "1050001",
+      "name": "Ferralith Ingot",
+      "iconAssetName": "/icons/GeneratedIcons/Items/FerralithIngot.webp",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1070001": {
+      "id": "1070001",
+      "name": "Rough Cleaned Pelt",
+      "iconAssetName": "/icons/GeneratedIcons/Items/PreparedPelt.webp",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1100001": {
+      "id": "1100001",
+      "name": "Basic Fertilizer",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Fertilizer.webp",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "2010001": {
+      "id": "2010001",
+      "name": "Simple Wood Log",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Log.webp",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "2090004": {
+      "id": "2090004",
+      "name": "Simple Rope",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Rope.webp",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "3050002": {
+      "id": "3050002",
+      "name": "Emarium Nails",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Nails.webp",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "3070004": {
+      "id": "3070004",
+      "name": "Sturdy Leather",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Leather.webp",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "3210006": {
+      "id": "3210006",
+      "name": "Essential Building Blueprint",
+      "iconAssetName": "/icons/GeneratedIcons/Items/BuildingBlueprint.webp",
+      "tier": 3,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "4010001": {
+      "id": "4010001",
+      "name": "Fine Wood Log",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Log.webp",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "4020003": {
+      "id": "4020003",
+      "name": "Fine Plank",
+      "iconAssetName": "/icons/GeneratedIcons/Items/PlankUntreated.webp",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "4030001": {
+      "id": "4030001",
+      "name": "Fine Pebbles",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Pebbles.webp",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "4030002": {
+      "id": "4030002",
+      "name": "Fine Brick",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Brick.webp",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "4050002": {
+      "id": "4050002",
+      "name": "Elenvar Nails",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Nails.webp",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "4090004": {
+      "id": "4090004",
+      "name": "Fine Rope",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Rope.webp",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "4090008": {
+      "id": "4090008",
+      "name": "Fine Spool Of Thread",
+      "iconAssetName": "/icons/GeneratedIcons/Items/SpoolOfThread.webp",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "4130001": {
+      "id": "4130001",
+      "name": "Fine Plant Fiber",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Plant Fiber.webp",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "4130003": {
+      "id": "4130003",
+      "name": "Fine Clay Lump",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Clay.webp",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "4210006": {
+      "id": "4210006",
+      "name": "Proficient Building Blueprint",
+      "iconAssetName": "/icons/GeneratedIcons/Items/BuildingBlueprint.webp",
+      "tier": 4,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "5010001": {
+      "id": "5010001",
+      "name": "Exquisite Wood Log",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Log.webp",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "5020003": {
+      "id": "5020003",
+      "name": "Exquisite Plank",
+      "iconAssetName": "/icons/GeneratedIcons/Items/PlankUntreated.webp",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "5030001": {
+      "id": "5030001",
+      "name": "Exquisite Pebbles",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Pebbles.webp",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "5030002": {
+      "id": "5030002",
+      "name": "Exquisite Brick",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Brick.webp",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "5050002": {
+      "id": "5050002",
+      "name": "Luminite Nails",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Nails.webp",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "5070004": {
+      "id": "5070004",
+      "name": "Exquisite Leather",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Leather.webp",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "5090002": {
+      "id": "5090002",
+      "name": "Exquisite Cloth",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Cloth.webp",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "5090004": {
+      "id": "5090004",
+      "name": "Exquisite Rope",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Rope.webp",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "5090008": {
+      "id": "5090008",
+      "name": "Exquisite Spool Of Thread",
+      "iconAssetName": "/icons/GeneratedIcons/Items/SpoolOfThread.webp",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "5130001": {
+      "id": "5130001",
+      "name": "Exquisite Plant Fiber",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Plant Fiber.webp",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "5130003": {
+      "id": "5130003",
+      "name": "Exquisite Clay Lump",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Clay.webp",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "5210006": {
+      "id": "5210006",
+      "name": "Advanced Building Blueprint",
+      "iconAssetName": "/icons/GeneratedIcons/Items/BuildingBlueprint.webp",
+      "tier": 5,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "6210006": {
+      "id": "6210006",
+      "name": "Comprehensive Building Blueprint",
+      "iconAssetName": "/icons/GeneratedIcons/Items/BuildingBlueprint.webp",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "46614473": {
+      "id": "46614473",
+      "name": "Astralite Nails",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Nails.webp",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "68791989": {
+      "id": "68791989",
+      "name": "Logcraft Ladder",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/DecoLogSeriesLadder01.webp",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "80954078": {
+      "id": "80954078",
+      "name": "Logcraft Rocking Chair",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/DecoLogSeriesRockingChair01.webp",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "117329467": {
+      "id": "117329467",
+      "name": "Flawless Plank",
+      "iconAssetName": "/icons/GeneratedIcons/Items/PlankUntreated.webp",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "125738596": {
+      "id": "125738596",
+      "name": "Magnificient Clay Lump",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Clay.webp",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "200654583": {
+      "id": "200654583",
+      "name": "Magnificient Wood Log",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Log.webp",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "201002363": {
+      "id": "201002363",
+      "name": "Refined Sturdy Plank",
+      "iconAssetName": "/icons/GeneratedIcons/Items/PlankTreated.webp",
+      "tier": 3,
+      "rarity": 4,
+      "rarityStr": "Epic"
+    },
+    "239339058": {
+      "id": "239339058",
+      "name": "Gothic Lamp Post",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/GothicLampPost.webp",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "257168472": {
+      "id": "257168472",
+      "name": "Refined Pristine Leather",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Leather.webp",
+      "tier": 8,
+      "rarity": 4,
+      "rarityStr": "Epic"
+    },
+    "284733480": {
+      "id": "284733480",
+      "name": "Umbracite Nails",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Nails.webp",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "287862079": {
+      "id": "287862079",
+      "name": "Flawless Pebbles",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Pebbles.webp",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "292950700": {
+      "id": "292950700",
+      "name": "Refined Magnificient Leather",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Leather.webp",
+      "tier": 9,
+      "rarity": 4,
+      "rarityStr": "Epic"
+    },
+    "307061299": {
+      "id": "307061299",
+      "name": "Gothic Cargo Bin",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/GothicChest.webp",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "315153795": {
+      "id": "315153795",
+      "name": "Gothic Table",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/GothicTable.webp",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "333574041": {
+      "id": "333574041",
+      "name": "Refined Pristine Plank",
+      "iconAssetName": "/icons/GeneratedIcons/Items/PlankTreated.webp",
+      "tier": 8,
+      "rarity": 4,
+      "rarityStr": "Epic"
+    },
+    "343860877": {
+      "id": "343860877",
+      "name": "Refined Pristine Brick",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Brick.webp",
+      "tier": 8,
+      "rarity": 4,
+      "rarityStr": "Epic"
+    },
+    "384211022": {
+      "id": "384211022",
+      "name": "Gothic Gate",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/GothicGate.webp",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "471802228": {
+      "id": "471802228",
+      "name": "Magnificient Rope",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Rope.webp",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "483477676": {
+      "id": "483477676",
+      "name": "Fall Flowers and Pumpkins",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/AutumnDecoration1.webp",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "547017087": {
+      "id": "547017087",
+      "name": "Flawless Rope",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Rope.webp",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "579543248": {
+      "id": "579543248",
+      "name": "Refined Sturdy Cloth",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Cloth.webp",
+      "tier": 3,
+      "rarity": 4,
+      "rarityStr": "Epic"
+    },
+    "606557724": {
+      "id": "606557724",
+      "name": "Gothic Chair",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/GothicChair.webp",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "656403554": {
+      "id": "656403554",
+      "name": "Logcraft Table",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/DecoLogSeriesTable01.webp",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "697237367": {
+      "id": "697237367",
+      "name": "Gothic Item Storage",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/GothicCabinet.webp",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "709585317": {
+      "id": "709585317",
+      "name": "Gothic Fence",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/GothicFence.webp",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "730227664": {
+      "id": "730227664",
+      "name": "Logcraft Item Storage",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/DecoLogSeriesWardrobe01.webp",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "779364071": {
+      "id": "779364071",
+      "name": "Refined Celestium Ingot",
+      "iconAssetName": "/icons/GeneratedIcons/Items/CelestiumIngot.webp",
+      "tier": 8,
+      "rarity": 4,
+      "rarityStr": "Epic"
+    },
+    "796930724": {
+      "id": "796930724",
+      "name": "Refined Magnificient Plank",
+      "iconAssetName": "/icons/GeneratedIcons/Items/PlankTreated.webp",
+      "tier": 9,
+      "rarity": 4,
+      "rarityStr": "Epic"
+    },
+    "854653976": {
+      "id": "854653976",
+      "name": "Gothic Tall Chair",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/GothicTallChair.webp",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "884644874": {
+      "id": "884644874",
+      "name": "Fall Pumpkins",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/PumpkinArrangement3.webp",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "897414770": {
+      "id": "897414770",
+      "name": "Flawless Spool Of Thread",
+      "iconAssetName": "/icons/GeneratedIcons/Items/SpoolOfThread.webp",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "931497471": {
+      "id": "931497471",
+      "name": "Flawless Brick",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Brick.webp",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "956604155": {
+      "id": "956604155",
+      "name": "Fall Hay Bale Square",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/HayBailSquare.webp",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "969192473": {
+      "id": "969192473",
+      "name": "Logcraft Sitting Cushion",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/DecoLogSeriesCushion01.webp",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1000905267": {
+      "id": "1000905267",
+      "name": "Alesi Business Voucher",
+      "iconAssetName": "https://bitjita.com/GeneratedIcons/Travelers/Tamer.webp",
+      "tier": 0,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1067849609": {
+      "id": "1067849609",
+      "name": "Refined Sturdy Leather",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Leather.webp",
+      "tier": 3,
+      "rarity": 4,
+      "rarityStr": "Epic"
+    },
+    "1087232904": {
+      "id": "1087232904",
+      "name": "Logcraft Cargo Bin",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/DecoLogSeriesShelf01.webp",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1112980365": {
+      "id": "1112980365",
+      "name": "Magnificient Pebbles",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Pebbles.webp",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1135740828": {
+      "id": "1135740828",
+      "name": "Pumpkin",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Pumpkin.webp",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1143983401": {
+      "id": "1143983401",
+      "name": "Logcraft White Rug",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/DecoLogSeriesRug01.webp",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1182839338": {
+      "id": "1182839338",
+      "name": "Campfire Kit",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/Crafting/FireT1.webp",
+      "tier": -1,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1220548544": {
+      "id": "1220548544",
+      "name": "Logcraft Chair",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/DecoLogSeriesChair01.webp",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1227914325": {
+      "id": "1227914325",
+      "name": "Magnificient Plank",
+      "iconAssetName": "/icons/GeneratedIcons/Items/PlankUntreated.webp",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1252484844": {
+      "id": "1252484844",
+      "name": "Refined Pristine Cloth",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Cloth.webp",
+      "tier": 8,
+      "rarity": 4,
+      "rarityStr": "Epic"
+    },
+    "1325036828": {
+      "id": "1325036828",
+      "name": "Refined Elenvar Ingot",
+      "iconAssetName": "/icons/GeneratedIcons/Items/ElenvarIngot.webp",
+      "tier": 4,
+      "rarity": 4,
+      "rarityStr": "Epic"
+    },
+    "1345922916": {
+      "id": "1345922916",
+      "name": "Fall White Picket Fence",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/WhitePicketFence.webp",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1358191814": {
+      "id": "1358191814",
+      "name": "Flawless Plant Fiber",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Plant Fiber.webp",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1421785594": {
+      "id": "1421785594",
+      "name": "Magnificient Spool Of Thread",
+      "iconAssetName": "/icons/GeneratedIcons/Items/SpoolOfThread.webp",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1459640060": {
+      "id": "1459640060",
+      "name": "Logcraft Hammock",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/DecoLogSeriesHammock01.webp",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1462543495": {
+      "id": "1462543495",
+      "name": "Fall Pumpkin Haybale Arrangement",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/PumpkinArrangement1.webp",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1464553255": {
+      "id": "1464553255",
+      "name": "Rough Cloth Strip",
+      "iconAssetName": "/icons/GeneratedIcons/Items/ClothStrip.webp",
+      "tier": 1,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1475631846": {
+      "id": "1475631846",
+      "name": "Fall Hay Bale",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/HayBail.webp",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1486496030": {
+      "id": "1486496030",
+      "name": "Refined Magnificient Cloth",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Cloth.webp",
+      "tier": 9,
+      "rarity": 4,
+      "rarityStr": "Epic"
+    },
+    "1593688043": {
+      "id": "1593688043",
+      "name": "Gothic Side Table",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/GothicSideTable.webp",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1614190762": {
+      "id": "1614190762",
+      "name": "Magnificient Plant Fiber",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Plant Fiber.webp",
+      "tier": 9,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1661456951": {
+      "id": "1661456951",
+      "name": "Refined Fine Plank",
+      "iconAssetName": "/icons/GeneratedIcons/Items/PlankTreated.webp",
+      "tier": 4,
+      "rarity": 4,
+      "rarityStr": "Epic"
+    },
+    "1666317081": {
+      "id": "1666317081",
+      "name": "Logcraft Couch",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/DecoLogSeriesChair02.webp",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1695230853": {
+      "id": "1695230853",
+      "name": "Gothic Couch",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/GothicCouch.webp",
+      "tier": 6,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1697636656": {
+      "id": "1697636656",
+      "name": "Fall Table Decorations",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/PumpkinArrangement2.webp",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1730727227": {
+      "id": "1730727227",
+      "name": "Flawless Wood Log",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Log.webp",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1759602261": {
+      "id": "1759602261",
+      "name": "Logcraft Shelf",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/DecoLogSeriesShelf02.webp",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1805618148": {
+      "id": "1805618148",
+      "name": "Refined Fine Leather",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Leather.webp",
+      "tier": 4,
+      "rarity": 4,
+      "rarityStr": "Epic"
+    },
+    "1834653146": {
+      "id": "1834653146",
+      "name": "Refined Fine Cloth",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Cloth.webp",
+      "tier": 4,
+      "rarity": 4,
+      "rarityStr": "Epic"
+    },
+    "1893853321": {
+      "id": "1893853321",
+      "name": "Logcraft Side Table",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/DecoLogSeriesTable02.webp",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1913362695": {
+      "id": "1913362695",
+      "name": "Fall Sunflower Pot",
+      "iconAssetName": "/icons/GeneratedIcons/Other/Buildings/SunflowerDecoration.webp",
+      "tier": 2,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "1920352328": {
+      "id": "1920352328",
+      "name": "Refined Fine Brick",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Brick.webp",
+      "tier": 4,
+      "rarity": 4,
+      "rarityStr": "Epic"
+    },
+    "1957838772": {
+      "id": "1957838772",
+      "name": "Refined Emarium Ingot",
+      "iconAssetName": "/icons/GeneratedIcons/Items/EmariumIngot.webp",
+      "tier": 3,
+      "rarity": 4,
+      "rarityStr": "Epic"
+    },
+    "1979722091": {
+      "id": "1979722091",
+      "name": "Refined Umbracite Ingot",
+      "iconAssetName": "/icons/GeneratedIcons/Items/UmbraciteIngot.webp",
+      "tier": 9,
+      "rarity": 4,
+      "rarityStr": "Epic"
+    },
+    "2041298540": {
+      "id": "2041298540",
+      "name": "Refined Sturdy Brick",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Brick.webp",
+      "tier": 3,
+      "rarity": 4,
+      "rarityStr": "Epic"
+    },
+    "2072264421": {
+      "id": "2072264421",
+      "name": "Flawless Clay Lump",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Clay.webp",
+      "tier": 10,
+      "rarity": 1,
+      "rarityStr": "Common"
+    },
+    "2118005285": {
+      "id": "2118005285",
+      "name": "Refined Magnificient Brick",
+      "iconAssetName": "/icons/GeneratedIcons/Items/Brick.webp",
+      "tier": 9,
+      "rarity": 4,
+      "rarityStr": "Epic"
+    }
+  }
+}

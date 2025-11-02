@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"Pristine Smelter","time":2,"stamina":1.64,"lvl":[[1,15]],"tool":[[1,14,1]],"ing":[["1960721032",1],["28056473",10]]}]

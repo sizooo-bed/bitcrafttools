@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"Logcraft Chair","time":2,"stamina":0.75,"lvl":[[1,15]],"tool":[[1,14,1]],"ing":[["1220548544",1]]}]

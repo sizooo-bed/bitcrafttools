@@ -1,0 +1,1 @@
+[{"kind":"construction","name":"Peerless Large Chest","time":2,"stamina":1.41,"lvl":[[1,15]],"tool":[[1,14,1]],"ing":[["6020003",8],["6050002",2],["6090004",2]]}]
